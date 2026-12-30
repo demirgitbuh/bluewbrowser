@@ -17,16 +17,15 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: build-${{ github.ref }}
-  cancel-in-progress: false
-
 jobs:
   compile:
     name: compile ${{ matrix.target }}
     if: github.repository == 'demirgitbuh/pacbweb'
     runs-on: ubuntu-24.04
     timeout-minutes: 358
+    concurrency:
+      group: compile-${{ matrix.target }}-${{ github.ref }}
+      cancel-in-progress: false
     strategy:
       fail-fast: false
       matrix:

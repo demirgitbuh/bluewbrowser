@@ -45,9 +45,6 @@ const EXIT_CODE_CONTENT_CRASHED = 245;
 
 const TABCRASHED_ICON_URI = "chrome://browser/skin/tab-crashed.svg";
 
-const SUBFRAMECRASH_LEARNMORE_URI =
-  "https://support.mozilla.org/kb/firefox-crashes-troubleshoot-prevent-and-get-help";
-
 /**
  * BrowserWeakMap is exactly like a WeakMap, but expects <xul:browser>
  * objects only.
