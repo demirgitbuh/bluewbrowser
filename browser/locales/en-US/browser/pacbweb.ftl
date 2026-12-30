@@ -127,3 +127,10 @@ pacbweb-crashes-warning = If you want to share a report, look at it first. The m
 pacbweb-crashes-folder = Open Folder
 pacbweb-crashes-issue = Open an issue on GitHub
 pacbweb-crashes-delete-description = This deletes every crash report on this computer and cannot be undone.
+
+## Primary password
+
+pacbweb-primary-password-message = Your passwords are saved on this computer. Without a primary password, anyone who can open your files can read them.
+pacbweb-primary-password-button =
+    .label = Set a primary password…
+    .accesskey = p

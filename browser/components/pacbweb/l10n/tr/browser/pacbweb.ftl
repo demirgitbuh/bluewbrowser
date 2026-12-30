@@ -127,3 +127,10 @@ pacbweb-crashes-warning = Bir raporu paylaşacaksanız önce içine bakın. Bell
 pacbweb-crashes-folder = Klasörü aç
 pacbweb-crashes-issue = GitHub’da sorun kaydı aç
 pacbweb-crashes-delete-description = Bu bilgisayardaki bütün çökme raporları silinir. Bu işlem geri alınamaz.
+
+## Ana parola
+
+pacbweb-primary-password-message = Parolalarınız bu bilgisayarda saklanıyor. Ana parola belirlemezseniz dosyalarınıza erişebilen herkes onları okuyabilir.
+pacbweb-primary-password-button =
+    .label = Ana parola belirle…
+    .accesskey = A
