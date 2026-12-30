@@ -1,0 +1,8 @@
+{
+  "Add-ons (AMO)": ["addons.mozilla.org", "services.addons.mozilla.org", "versioncheck.addons.mozilla.org", "versioncheck-bg.addons.mozilla.org"],
+  "Remote Settings": ["firefox.settings.services.mozilla.com", "firefox-settings-attachments.cdn.mozilla.net", "content-signature-2.cdn.mozilla.net"],
+  "uBlock Origin lists": ["ublockorigin.github.io", "ublockorigin.pages.dev", "cdn.jsdelivr.net", "cdn.statically.io", "raw.githubusercontent.com", "easylist.to", "easylist-downloads.adblockplus.org", "pgl.yoyo.org", "malware-filter.gitlab.io", "malware-filter.pages.dev", "curbengh.github.io", "publicsuffix.org"],
+  "DNS over HTTPS": ["dns.quad9.net", "dns.mullvad.net"],
+  "PacBWeb updates": ["github.com", "objects.githubusercontent.com", "release-assets.githubusercontent.com"],
+  "Widevine": ["aus5.mozilla.org", "update.googleapis.com", "redirector.gvt1.com", "edgedl.me.gvt1.com", "dl.google.com"]
+}

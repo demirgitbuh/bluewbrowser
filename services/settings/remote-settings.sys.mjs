@@ -745,6 +745,10 @@ function remoteSettingsFunction() {
    */
   remoteSettings.init = () => {
     lazy.console.info("Initialize Remote Settings");
+    // PacBWeb: rely on the daily timer instead of a permanent push connection.
+    if (Services.prefs.getBoolPref("pacbweb.push.onDemand", false)) {
+      return;
+    }
     // Hook the Push broadcast and RemoteSettings polling.
     // When we start on a new profile there will be no ETag stored.
     // Use an arbitrary ETag that is guaranteed not to occur.

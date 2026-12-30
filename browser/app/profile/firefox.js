@@ -3994,3 +3994,6 @@ pref("distribution.mozillaonline.ignore", true);
 #ifdef XP_MACOSX
   pref("browser.macAppMenu.setAsDefaultShown", false);
 #endif
+
+// PacBWeb defaults override everything above.
+#include ../../components/pacbweb/prefs.js

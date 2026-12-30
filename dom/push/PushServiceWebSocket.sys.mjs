@@ -547,7 +547,22 @@ export var PushServiceWebSocket = {
   connect(broadcastListeners) {
     lazy.console.debug("connect()", broadcastListeners);
     this._broadcastListeners = broadcastListeners;
+    if (Services.prefs.getBoolPref("pacbweb.push.onDemand", false)) {
+      this._connectIfSubscribed();
+      return;
+    }
     this._beginWSSetup();
+  },
+
+  /**
+   * PacBWeb: stay disconnected until a site has a push subscription. The first
+   * registration request opens the connection by itself.
+   */
+  async _connectIfSubscribed() {
+    let records = await this._mainPushService.getAllUnexpired();
+    if (records.length && this._currentState == STATE_SHUT_DOWN) {
+      this._beginWSSetup();
+    }
   },
 
   isConnected() {

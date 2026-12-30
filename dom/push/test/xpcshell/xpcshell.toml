@@ -17,6 +17,8 @@ run-sequentially = ["true"] # This will delete all existing push subscriptions.
 
 ["test_clear_origin_data.js"]
 
+["test_connect_on_demand.js"]
+
 ["test_crypto.js"]
 
 ["test_crypto_encrypt.js"]

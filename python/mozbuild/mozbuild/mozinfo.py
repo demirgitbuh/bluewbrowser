@@ -47,6 +47,10 @@ def build_dict(config, env=os.environ):
     # Application name
     if "MOZ_APP_NAME" in substs:
         d["appname"] = substs["MOZ_APP_NAME"]
+        # Upstream test manifests are keyed on "firefox" ("firefox-appdir",
+        # appname == 'firefox'), and PacBWeb runs those manifests unchanged.
+        if d["appname"] == "pacbweb":
+            d["appname"] = "firefox"
 
     # Build app name
     if "MOZ_BUILD_APP" in substs:
