@@ -7,6 +7,8 @@ browser.jar:
     content/browser/pacbweb/firstrun.css             (content/firstrun.css)
     content/browser/pacbweb/firstrun.mjs             (content/firstrun.mjs)
     content/browser/pacbweb/firstrun.xhtml           (content/firstrun.xhtml)
+    content/browser/pacbweb/fonts/JetBrainsMono.ttf  (content/fonts/JetBrainsMono.ttf)
+    content/browser/pacbweb/fonts/OFL.txt            (content/fonts/OFL.txt)
     content/browser/pacbweb/settings.mjs             (content/settings.mjs)
     content/browser/pacbweb/site-repair.svg          (content/site-repair.svg)
     content/browser/pacbweb/tokens.css               (content/tokens.css)

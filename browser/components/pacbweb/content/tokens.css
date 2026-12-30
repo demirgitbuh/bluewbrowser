@@ -5,6 +5,12 @@
 /* The PacBWeb palette and shape. Every other PacBWeb style uses these names.
  * Theme.sys.mjs overrides the accent variables for a custom accent colour. */
 
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("chrome://browser/content/pacbweb/fonts/JetBrainsMono.ttf") format("truetype");
+  font-weight: 100 var(--font-weight-bold);
+}
+
 :root {
   @media not (forced-colors) {
     --pacbweb-background: light-dark(#f5f9fc, #0b0f14);
@@ -62,6 +68,8 @@
     --tab-border-color-selected-leading: var(--pacbweb-accent);
     --tab-border-color-selected-trailing: var(--pacbweb-accent);
     --toolbar-background-color: var(--pacbweb-background);
+    --toolbarbutton-background-color-hover: var(--pacbweb-hover);
+    --toolbarbutton-background-color-active: var(--pacbweb-active);
     --toolbarbutton-icon-fill: var(--pacbweb-text);
     --toolbar-text-color: var(--pacbweb-text);
     --toolbar-field-background-color: var(--pacbweb-surface);
@@ -80,6 +88,8 @@
   --border-radius-large: var(--pacbweb-radius-panel);
   --button-border-radius: var(--pacbweb-radius-control);
   --input-border-radius: var(--pacbweb-radius-control);
+  --input-search-border-radius: var(--pacbweb-radius-control);
+  --urlbar-border-radius: var(--pacbweb-radius-control);
   --popup-border-radius: var(--pacbweb-radius-panel);
   --card-border-radius: var(--pacbweb-radius-panel);
 }
@@ -89,4 +99,24 @@
   @media not (forced-colors) {
     --toolbox-background-color-inactive: var(--pacbweb-background);
   }
+}
+
+/* The system font shorthands in global-shared.css reset the family. */
+:root:root:root {
+  --pacbweb-font-family: "JetBrains Mono", monospace;
+  font-family: var(--pacbweb-font-family);
+  font-variant-ligatures: none;
+}
+
+:is(menupopup, panel, tooltip, dialog, input, textarea, select, button) {
+  font-family: var(--pacbweb-font-family);
+}
+
+moz-page-nav-button {
+  --page-nav-button-border-radius: var(--pacbweb-radius-control);
+  --page-nav-button-border-radius-focused: var(--pacbweb-radius-control);
+}
+
+moz-input-search {
+  --input-search-border-radius: var(--pacbweb-radius-control);
 }

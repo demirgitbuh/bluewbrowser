@@ -42,3 +42,8 @@
     color: var(--text-color-deemphasized);
   }
 }
+
+/* The frame around page content uses the panel radius. */
+#tabbrowser-tabpanels {
+  --border-radius-medium: var(--pacbweb-radius-panel);
+}
