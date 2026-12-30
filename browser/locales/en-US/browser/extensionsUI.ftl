@@ -28,7 +28,7 @@ webext-quarantine-confirmation-title =
 webext-quarantine-confirmation-line-1 =
     To protect your data, this extension is not allowed on this site.
 webext-quarantine-confirmation-line-2 =
-    Allow this extension if you trust it to read and change your data on sites restricted by { -vendor-short-name }.
+    Allow this extension if you trust it to read and change your data on sites restricted by Mozilla.
 
 webext-quarantine-confirmation-allow =
     .label = Allow

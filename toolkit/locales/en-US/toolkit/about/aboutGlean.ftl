@@ -13,7 +13,7 @@ about-glean-page-title2 = About { -glean-brand-name }
 about-glean-header = About { -glean-brand-name }
 about-glean-interface-description =
   The <a data-l10n-name="glean-sdk-doc-link">{ glean-sdk-brand-name }</a>
-  is a data collection library used in { -vendor-short-name } projects.
+  is a data collection library used in Mozilla projects.
   This interface is designed to be used by developers and testers to manually
   <a data-l10n-name="fog-link">test instrumentation</a>.
 

@@ -328,7 +328,7 @@ discopane-intro3 =
     Extensions and themes let you customize { -brand-product-name }. They can boost privacy,
     enhance productivity, improve media, change the way { -brand-product-name } looks, and
     so much more. These small software programs are often developed by a third party. Here’s
-    a selection Firefox <a data-l10n-name="learn-more-trigger">recommends</a> for
+    a selection Mozilla <a data-l10n-name="learn-more-trigger">recommends</a> for
     exceptional security, performance, and functionality.
 
 # Notice to make user aware that the recommendations are personalized.
@@ -476,7 +476,7 @@ addon-detail-group-label-private-browsing =
 # Used as a description for the option to allow or block an add-on on quarantined domains.
 addon-detail-quarantined-domains-label = Run on sites with restrictions
 # Used as help text part of the quarantined domains UI controls row.
-addon-detail-quarantined-domains-help = When allowed, the extension will have access to sites restricted by { -vendor-short-name }. Allow only if you trust this extension.
+addon-detail-quarantined-domains-help = When allowed, the extension will have access to sites restricted by Mozilla. Allow only if you trust this extension.
 # Used as label and tooltip text on the radio inputs associated to the quarantined domains UI controls.
 addon-detail-quarantined-domains-allow = Allow
 addon-detail-quarantined-domains-disallow = Don’t Allow
@@ -493,7 +493,7 @@ addon-detail-group-label-quarantined-domains =
 # recommendation. As such, we hard code "Firefox" and avoid personalising
 # language like the words "our" or "we".
 addon-badge-recommended4 =
-  .title = Firefox only recommends extensions that meet standards for security and performance
+  .title = Mozilla only recommends extensions that meet standards for security and performance
 # We hard code "Mozilla" in the string below because the extensions are built
 # by Mozilla and we don't want forks to display "by Fork".
 addon-badge-line4 =

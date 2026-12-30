@@ -37,7 +37,7 @@ origin-controls-option-always-on =
 
 origin-controls-state-no-access = Can’t read and change data on this site
 
-origin-controls-state-quarantined = Not allowed by { -vendor-short-name } on this site
+origin-controls-state-quarantined = Not allowed by Mozilla on this site
 
 origin-controls-state-always-on = Can always read and change data on this site
 
@@ -73,4 +73,4 @@ origin-controls-toolbar-button-quarantined =
     .label = { $extensionTitle }
     .tooltiptext =
         { $extensionTitle }
-        Not allowed by { -vendor-short-name } on this site
+        Not allowed by Mozilla on this site

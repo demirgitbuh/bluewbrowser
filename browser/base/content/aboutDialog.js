@@ -12,11 +12,6 @@ var { AppConstants } = ChromeUtils.importESModule(
   "resource://gre/modules/AppConstants.sys.mjs"
 );
 
-const lazy = {};
-ChromeUtils.defineESModuleGetters(lazy, {
-  Referrals: "moz-src:///browser/components/referrals/Referrals.sys.mjs",
-});
-
 if (AppConstants.MOZ_UPDATER) {
   Services.scriptloader.loadSubScript(
     "chrome://browser/content/aboutDialog-appUpdater.js",
@@ -73,9 +68,6 @@ function init() {
     let month = buildID.slice(4, 6);
     let day = buildID.slice(6, 8);
     versionAttributes.isodate = `${year}-${month}-${day}`;
-
-    document.getElementById("experimental").hidden = false;
-    document.getElementById("communityDesc").hidden = true;
   }
 
   // Use Fluent arguments for append version and the architecture of the build
@@ -117,52 +109,6 @@ function init() {
     }
   }
 
-  // contributeDescReferrals contains the Share Firefox link, so we
-  // toggle which description based on the referrals config flag
-  let referralsEnabled = Services.prefs.getBoolPref(
-    "browser.referrals.enabled",
-    false
-  );
-  document.getElementById("contributeDesc").hidden = referralsEnabled;
-  let contributeDescReferrals = document.getElementById(
-    "contributeDescReferrals"
-  );
-  contributeDescReferrals.hidden = !referralsEnabled;
-
-  // An element named directly by aria-describedby is still read out while it
-  // is hidden, so the list has to name whichever blurb is shown. Rewrite
-  // either id to the shown one so this holds whatever state we started from.
-  let shownContributeDescId = referralsEnabled
-    ? "contributeDescReferrals"
-    : "contributeDesc";
-  let describedBy = document.documentElement
-    .getAttribute("aria-describedby")
-    .split(" ")
-    .map(id =>
-      id == "contributeDesc" || id == "contributeDescReferrals"
-        ? shownContributeDescId
-        : id
-    );
-  document.documentElement.setAttribute(
-    "aria-describedby",
-    [...new Set(describedBy)].join(" ")
-  );
-
-  if (referralsEnabled) {
-    contributeDescReferrals.addEventListener(
-      "click",
-      event => {
-        if (
-          event.target.closest('[data-l10n-name="helpus-shareFirefoxLink"]')
-        ) {
-          event.preventDefault();
-          lazy.Referrals.openReferralsTab(window, "about_dialog");
-        }
-      },
-      true
-    );
-  }
-
   if (AppConstants.IS_ESR) {
     document.getElementById("release").hidden = false;
   }
@@ -173,14 +119,6 @@ function init() {
       window.close();
     });
   if (AppConstants.MOZ_UPDATER) {
-    document
-      .getElementById("aboutDialogHelpLink")
-      .addEventListener("click", () => {
-        openHelpLink("firefox-help");
-      });
-    document
-      .getElementById("submit-feedback")
-      .addEventListener("click", openFeedbackPage);
     document
       .getElementById("checkForUpdatesButton")
       .addEventListener("command", () => {

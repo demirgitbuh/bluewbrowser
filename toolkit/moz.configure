@@ -4679,9 +4679,10 @@ set_define(
 # ==============================================================
 with only_when(target_is_windows):
 
+    # PacBWeb: the launcher downloads and installs Firefox, so it is never built.
     @depends(target.abi)
     def desktop_launcher_enabled(abi):
-        return abi == "msvc"
+        return False
 
     set_config("DESKTOP_LAUNCHER_ENABLED", True, when=desktop_launcher_enabled)
     set_define("DESKTOP_LAUNCHER_ENABLED", True, when=desktop_launcher_enabled)
