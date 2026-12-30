@@ -96,3 +96,25 @@ pacbweb-firstrun-skip = Skip setup
 pacbweb-firstrun-back = Back
 pacbweb-firstrun-next = Next
 pacbweb-firstrun-done = Start browsing
+
+## Site repair
+
+pacbweb-site-repair-button =
+    .tooltiptext = Site not working?
+    .aria-label = Site not working?
+pacbweb-site-repair-title = Site not working?
+# Variables:
+#   $host (String) - The address of the site.
+pacbweb-site-repair-offer = One of these protections may be breaking { $host }. You can turn them off for this site only.
+pacbweb-site-repair-relaxed = These protections are off for { $host }:
+pacbweb-site-repair-clean = Every protection that can break { $host } is already off.
+pacbweb-site-repair-tracking = Tracker, cookie and fingerprinter blocking
+pacbweb-site-repair-fingerprinting = Generic time zone, language and window size
+pacbweb-site-repair-webgl = WebGL blocking
+pacbweb-site-repair-ublock = This does not change uBlock Origin. To turn it off for a site, use its own toolbar button.
+pacbweb-site-repair-relax = Turn off and reload
+pacbweb-site-repair-undo = Turn protections back on
+
+## Site permissions
+
+pacbweb-permission-webgl = Use WebGL 3D graphics

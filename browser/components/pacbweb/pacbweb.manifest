@@ -2,4 +2,6 @@ category browser-before-ui-startup moz-src:///browser/components/pacbweb/Privacy
 category browser-before-ui-startup moz-src:///browser/components/pacbweb/Theme.sys.mjs Theme.init
 category browser-before-ui-startup moz-src:///browser/components/pacbweb/FirstRun.sys.mjs FirstRun.init
 category browser-before-ui-startup moz-src:///browser/components/pacbweb/UBlock.sys.mjs UBlock.init
+category browser-before-ui-startup moz-src:///browser/components/pacbweb/SiteRepair.sys.mjs SiteRepair.init
+category browser-window-delayed-startup moz-src:///browser/components/pacbweb/SiteRepair.sys.mjs SiteRepair.addToWindow
 category browser-idle-startup moz-src:///browser/components/pacbweb/FirstRun.sys.mjs FirstRun.showWizard

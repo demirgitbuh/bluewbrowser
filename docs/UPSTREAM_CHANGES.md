@@ -25,3 +25,13 @@ Every edit to a file that comes from Firefox is listed here with its reason. New
 | `dom/canvas/CanvasUtils.*`, `ClientWebGLContext.cpp`, `modules/libpref/init/StaticPrefList.yaml` | `webgl.require-permission` and the `webgl` site permission | The Maximum profile turns WebGL off except on allowed sites |
 | `toolkit/themes/shared/global-shared.css`, `in-content/common-shared.css` | Import `chrome://browser/content/pacbweb/tokens.css` | PacBWeb palette in the browser and its pages |
 | `testing/profiles/common/user.js`, `testing/profiles/xpcshell/user.js` | PacBWeb defaults that upstream tests do not expect are reset | HTTPS-Only, for example, blocks the test server |
+| `testing/mochitest/runtests.py` | The application's distribution extensions are not installed | uBlock Origin would block test resources and download its lists |
+| `browser/installer/package-manifest.in` | `distribution/*` is always packaged | uBlock Origin is bundled there |
+| `browser/modules/SitePermissions.sys.mjs`, `browser/themes/shared/notification-icons.css` | `webgl` permission with a Fluent label | Lets a site use WebGL in the Maximum profile |
+| `browser/themes/shared/browser-shared.css` | Imports `pacbweb/browser.css` | Styles for PacBWeb's own browser elements |
+| `browser/themes/shared/preferences/preferences.css` | Canvas colour override removed | The PacBWeb palette applies to the settings |
+| `browser/components/preferences/config/privacy.mjs`, `appearance.mjs` | Load `pacbweb/settings.mjs`; Safe Browsing and Relay groups replaced or removed | Privacy profile and theme settings; Safe Browsing is off |
+| `browser/components/sidebar/browser-sidebar.js`, `SidebarManager.sys.mjs` | Synced tabs follow `identity.fxaccounts.enabled`; AI chat and synced tabs are not default tools | No Mozilla account or AI |
+| `browser/components/reportbrokensite/ReportBrokenSite.sys.mjs` | The menu item follows `ui.new-webcompat-reporter.enabled` | Reports went to Mozilla |
+| `browser/base/content/utilityOverlay.js`, `browser-menubar.js` | "Switching to a new device" and "Report deceptive site" hidden; help opens the PacBWeb page | Mozilla and Google services |
+| `toolkit/components/nimbus/ExperimentAPI.sys.mjs` | Labs needs `MOZ_NORMANDY` | Labs is part of the disabled experiment system |

@@ -14,6 +14,7 @@ The browser is started directly: Marionette and the mochitest harness disable
 many background services and would hide the connections this test looks for.
 --first-run leaves the setup wizard open and allows no connection at all.
 --control opens a page on example.com and passes only if that is detected.
+An allowlist entry with a path allows only addresses that start with it.
 Exit codes: 0 clean, 1 unexpected connections, 2 the test itself failed.
 """
 
@@ -35,6 +36,7 @@ PATTERNS = (
     re.compile(r"Resolving host \[([^\]\s]+)\]"),
     re.compile(r"\bhost(?:name)?[=:]\s*\[?([a-z0-9-]+(?:\.[a-z0-9-]+)+)", re.I),
 )
+URL = re.compile(r"uri=((?:https?|wss?)://([^/:\s]+)[^\s\]]*)", re.I)
 OFFLINE = re.compile(r"Offline request for host \[([^\]\s]+)\]")
 RESPONSE = "http response ["
 LOCAL = re.compile(r"^(localhost|127\.|\[?::1|.*\.localhost$)")
@@ -50,6 +52,24 @@ def hosts_in(log):
                         if not LOCAL.match(host):
                             found[host.lower().rstrip(".")] += 1
     return found
+
+
+def urls_in(log):
+    found = {}
+    for path in log.parent.glob(log.name + "*"):
+        with open(path, errors="replace") as lines:
+            for line in lines:
+                for url, host in URL.findall(line):
+                    found.setdefault(host.lower(), set()).add(url)
+    return found
+
+
+def is_allowed(host, entries, urls):
+    if host in entries:
+        return True
+    prefixes = tuple(f"https://{e}" for e in entries if e.startswith(host + "/"))
+    # A lookup without a request does not show what it was for.
+    return bool(prefixes and urls.get(host)) and all(u.startswith(prefixes) for u in urls[host])
 
 
 def lookups_in(log):
@@ -82,7 +102,6 @@ def main():
     allowed = json.loads((HERE / "allowlist.json").read_text())
     if args.first_run:
         allowed = {}
-    service_of = {host: name for name, hosts in allowed.items() for host in hosts}
 
     with tempfile.TemporaryDirectory(prefix="pacbweb-nettest-") as tmp:
         tmp = Path(tmp)
@@ -117,6 +136,7 @@ def main():
             return 2
         lookups, responses = lookups_in(log)
         found = lookups if args.first_run else hosts_in(log)
+        urls = urls_in(log)
 
     if args.control:
         ok = "example.com" in found and "example.com" in lookups and responses > 0
@@ -125,6 +145,12 @@ def main():
 
     if args.first_run and responses:
         found["(http responses)"] = responses
+    service_of = {
+        host: name
+        for host in found
+        for name, entries in allowed.items()
+        if is_allowed(host, entries, urls)
+    }
     unexpected = {h: n for h, n in found.items() if h not in service_of}
     result = {
         "minutes": args.minutes,
@@ -132,6 +158,7 @@ def main():
         "first_run": args.first_run,
         "allowed": {h: [service_of[h], n] for h, n in found.items() if h in service_of},
         "unexpected": unexpected,
+        "unexpected_urls": {h: sorted(urls.get(h, ()))[:10] for h in unexpected},
     }
     print(json.dumps(result, indent=2))
     if args.report:

@@ -717,6 +717,13 @@ export var SitePermissions = {
       // The key is the 3rd party origin or site, which we use for the label.
       return key;
     }
+    let { labelL10nId } = gPermissions.get(id);
+    if (labelL10nId) {
+      return new Localization(
+        ["branding/brand.ftl", "browser/pacbweb.ftl"],
+        true
+      ).formatValueSync(labelL10nId);
+    }
     let labelID = gPermissions.get(id).labelID || id;
     return gStringBundle.formatStringFromName(`permission.${labelID}.label`, [
       key,
@@ -1085,6 +1092,14 @@ let gPermissions = {
     canvas: {
       get disabled() {
         return !SitePermissions.resistFingerprinting;
+      },
+    },
+
+    webgl: {
+      labelL10nId: "pacbweb-permission-webgl",
+      states: [SitePermissions.UNKNOWN, SitePermissions.ALLOW],
+      get disabled() {
+        return !Services.prefs.getBoolPref("webgl.require-permission", false);
       },
     },
 

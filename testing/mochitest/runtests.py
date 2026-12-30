@@ -1825,19 +1825,12 @@ toolbar#nav-bar {
     def getExtensionsToInstall(self, options):
         "Return a list of extensions to install in the profile"
         extensions = []
-        appDir = (
-            options.app[: options.app.rfind(os.sep)]
-            if options.app
-            else options.utilityPath
-        )
-
+        # PacBWeb: leave out the application's own extensions. uBlock Origin would
+        # block test resources and try to download its lists.
         extensionDirs = [
             # Extensions distributed with the test harness.
             os.path.normpath(os.path.join(SCRIPT_DIR, "extensions")),
         ]
-        if appDir:
-            # Extensions distributed with the application.
-            extensionDirs.append(os.path.join(appDir, "distribution", "extensions"))
 
         for extensionDir in extensionDirs:
             if os.path.isdir(extensionDir):

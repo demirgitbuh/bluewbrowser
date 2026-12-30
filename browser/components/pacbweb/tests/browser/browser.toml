@@ -1,3 +1,5 @@
 [DEFAULT]
 
 ["browser_firstrun.js"]
+
+["browser_site_repair.js"]

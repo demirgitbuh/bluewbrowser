@@ -1,0 +1,44 @@
+/* This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
+
+#pacbweb-site-repair-button {
+  list-style-image: url("chrome://browser/content/pacbweb/site-repair.svg");
+
+  &[relaxed] > .urlbar-icon {
+    fill: var(--color-accent-primary);
+    fill-opacity: 1;
+  }
+}
+
+.pacbweb-site-repair {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-medium);
+  box-sizing: border-box;
+  /* stylelint-disable-next-line stylelint-plugin-mozilla/use-design-tokens */
+  width: 340px;
+  padding: var(--space-small);
+
+  > h1,
+  > p,
+  > ul {
+    margin: 0;
+  }
+
+  > h1 {
+    font-size: var(--font-size-large);
+  }
+
+  > ul {
+    padding-inline-start: var(--space-large);
+
+    &:empty {
+      display: none;
+    }
+  }
+
+  > p:last-of-type {
+    color: var(--text-color-deemphasized);
+  }
+}

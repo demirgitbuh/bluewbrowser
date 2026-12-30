@@ -208,6 +208,10 @@
   list-style-image: url(chrome://browser/skin/canvas.svg);
 }
 
+.webgl-icon {
+  list-style-image: url(chrome://browser/skin/canvas.svg);
+}
+
 .canvas-icon.blocked-permission-icon {
   list-style-image: url(chrome://browser/skin/canvas-blocked.svg);
 }

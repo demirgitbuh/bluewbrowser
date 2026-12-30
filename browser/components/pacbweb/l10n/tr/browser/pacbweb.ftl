@@ -96,3 +96,25 @@ pacbweb-firstrun-skip = Kurulumu atla
 pacbweb-firstrun-back = Geri
 pacbweb-firstrun-next = İleri
 pacbweb-firstrun-done = Gezinmeye başla
+
+## Site onarımı
+
+pacbweb-site-repair-button =
+    .tooltiptext = Site bozuldu mu?
+    .aria-label = Site bozuldu mu?
+pacbweb-site-repair-title = Site bozuldu mu?
+# Variables:
+#   $host (String) - The address of the site.
+pacbweb-site-repair-offer = { $host } bu korumalardan biri yüzünden bozulmuş olabilir. Korumaları yalnızca bu site için kapatabilirsiniz.
+pacbweb-site-repair-relaxed = { $host } için şu korumalar kapalı:
+pacbweb-site-repair-clean = { $host } sitesini bozabilecek korumaların hepsi zaten kapalı.
+pacbweb-site-repair-tracking = İzleyici, çerez ve parmak izi toplayıcı engelleme
+pacbweb-site-repair-fingerprinting = Genel saat dilimi, dil ve pencere boyutu
+pacbweb-site-repair-webgl = WebGL engelleme
+pacbweb-site-repair-ublock = Bu işlem uBlock Origin’i değiştirmez. Onu bir sitede kapatmak için araç çubuğundaki kendi düğmesini kullanın.
+pacbweb-site-repair-relax = Kapat ve yeniden yükle
+pacbweb-site-repair-undo = Korumaları yeniden aç
+
+## Site izinleri
+
+pacbweb-permission-webgl = WebGL 3B grafiklerini kullanma
