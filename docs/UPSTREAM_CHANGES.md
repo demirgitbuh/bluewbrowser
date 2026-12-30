@@ -19,3 +19,9 @@ Every edit to a file that comes from Firefox is listed here with its reason. New
 | `services/settings/remote-settings.sys.mjs` | With `pacbweb.push.onDemand`, no push broadcast listener | Same; Remote Settings still updates with its daily timer |
 | `python/mozbuild/mozbuild/mozinfo.py` | `appname` is `firefox` for test manifests | The manifests use `firefox-appdir`; without this xpcshell tests run without the browser's files |
 | `dom/push/test/xpcshell/xpcshell.toml` | `test_connect_on_demand.js` added | Test for the push change |
+| `browser/components/moz.build` | `pacbweb` directory added | PacBWeb code |
+| `browser/components/preferences/preferences.js`, `preferences.xhtml` | "Account and sync" is now "General", without the account, sync and referral groups | No Mozilla account or Sync |
+| `toolkit/components/search/SearchEngineSelector.sys.mjs` | `#applyPacBWebDefaults()` | DuckDuckGo by default; no affiliate codes in any engine |
+| `dom/canvas/CanvasUtils.*`, `ClientWebGLContext.cpp`, `modules/libpref/init/StaticPrefList.yaml` | `webgl.require-permission` and the `webgl` site permission | The Maximum profile turns WebGL off except on allowed sites |
+| `toolkit/themes/shared/global-shared.css`, `in-content/common-shared.css` | Import `chrome://browser/content/pacbweb/tokens.css` | PacBWeb palette in the browser and its pages |
+| `testing/profiles/common/user.js`, `testing/profiles/xpcshell/user.js` | PacBWeb defaults that upstream tests do not expect are reset | HTTPS-Only, for example, blocks the test server |

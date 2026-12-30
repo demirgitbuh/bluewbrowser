@@ -1,0 +1,4 @@
+category browser-before-ui-startup moz-src:///browser/components/pacbweb/PrivacyProfiles.sys.mjs PrivacyProfiles.init
+category browser-before-ui-startup moz-src:///browser/components/pacbweb/Theme.sys.mjs Theme.init
+category browser-before-ui-startup moz-src:///browser/components/pacbweb/FirstRun.sys.mjs FirstRun.init
+category browser-idle-startup moz-src:///browser/components/pacbweb/FirstRun.sys.mjs FirstRun.showWizard

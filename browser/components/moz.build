@@ -48,6 +48,7 @@ DIRS += [
     "newtab",
     "nimbus",
     "originattributes",
+    "pacbweb",
     "pagedata",
     "passwordmgr",
     "permissions",

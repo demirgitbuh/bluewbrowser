@@ -1,0 +1,77 @@
+/* This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
+
+/* The PacBWeb palette and shape. Every other PacBWeb style uses these names.
+ * Theme.sys.mjs overrides the accent variables for a custom accent colour. */
+
+:root {
+  @media not (forced-colors) {
+    --pacbweb-background: light-dark(#f5f9fc, #0b0f14);
+    --pacbweb-surface: light-dark(#ffffff, #131a22);
+    --pacbweb-text: light-dark(#0b1620, #e8f1f8);
+    --pacbweb-text-secondary: light-dark(#4f6373, #8fa3b5);
+    --pacbweb-accent: light-dark(var(--pacbweb-accent-light, #0b6fa4), var(--pacbweb-accent-dark, #39b8f5));
+    --pacbweb-on-accent: light-dark(var(--pacbweb-on-accent-light, #ffffff), var(--pacbweb-on-accent-dark, #0b0f14));
+    --pacbweb-border: color-mix(in srgb, var(--pacbweb-text) 14%, transparent);
+    --pacbweb-hover: color-mix(in srgb, var(--pacbweb-text) 8%, transparent);
+    --pacbweb-active: color-mix(in srgb, var(--pacbweb-text) 14%, transparent);
+
+    @media -moz-pref("pacbweb.theme.black") {
+      --pacbweb-background: light-dark(#f5f9fc, #000000);
+      --pacbweb-surface: light-dark(#ffffff, #0a0d11);
+    }
+
+    --background-color-canvas: var(--pacbweb-background);
+    --background-color-box: var(--pacbweb-surface);
+    --background-color-box-info: var(--pacbweb-surface);
+    --text-color: var(--pacbweb-text);
+    --text-color-deemphasized: var(--pacbweb-text-secondary);
+    --border-color: var(--pacbweb-border);
+
+    --color-accent-primary: var(--pacbweb-accent);
+    --color-accent-primary-hover: color-mix(in srgb, var(--pacbweb-accent) 88%, var(--pacbweb-text));
+    --color-accent-primary-active: color-mix(in srgb, var(--pacbweb-accent) 76%, var(--pacbweb-text));
+    --color-accent-primary-selected: var(--pacbweb-accent);
+    --text-color-accent-primary-selected: var(--pacbweb-on-accent);
+    --button-text-color-primary: var(--pacbweb-on-accent);
+    --button-text-color-primary-hover: var(--pacbweb-on-accent);
+    --button-text-color-primary-active: var(--pacbweb-on-accent);
+    --button-text-color: var(--pacbweb-text);
+    --link-color: var(--pacbweb-accent);
+    --link-color-hover: var(--color-accent-primary-hover);
+    --link-color-active: var(--color-accent-primary-active);
+    --focus-outline-color: var(--pacbweb-accent);
+
+    --panel-background-color: var(--pacbweb-surface);
+    --panel-text-color: var(--pacbweb-text);
+    --popup-background-color: var(--pacbweb-surface);
+    --popup-border-color: var(--pacbweb-border);
+    --input-background-color: var(--pacbweb-surface);
+    --input-text-color: var(--pacbweb-text);
+
+    --toolbox-background-color: var(--pacbweb-background);
+    --toolbox-background-color-inactive: var(--pacbweb-background);
+    --toolbox-text-color: var(--pacbweb-text);
+    --toolbox-text-color-inactive: var(--pacbweb-text-secondary);
+    --toolbar-background-color: var(--pacbweb-background);
+    --toolbar-text-color: var(--pacbweb-text);
+    --toolbar-field-background-color: var(--pacbweb-surface);
+    --toolbar-field-background-color-focus: var(--pacbweb-surface);
+    --toolbar-field-text-color: var(--pacbweb-text);
+    --toolbar-field-text-color-focus: var(--pacbweb-text);
+    --toolbar-field-border-color: var(--pacbweb-border);
+    --sidebar-background-color: var(--pacbweb-background);
+    --sidebar-text-color: var(--pacbweb-text);
+    --sidebar-border-color: var(--pacbweb-border);
+  }
+
+  --pacbweb-radius-control: 10px;
+  --pacbweb-radius-panel: 14px;
+  --border-radius-medium: var(--pacbweb-radius-control);
+  --border-radius-large: var(--pacbweb-radius-panel);
+  --button-border-radius: var(--pacbweb-radius-control);
+  --input-border-radius: var(--pacbweb-radius-control);
+  --popup-border-radius: var(--pacbweb-radius-panel);
+  --card-border-radius: var(--pacbweb-radius-panel);
+}

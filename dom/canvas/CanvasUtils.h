@@ -60,6 +60,9 @@ bool IsOffscreenCanvasEnabled(JSContext* aCx, JSObject* aObj);
 // Check if the principal has "canvas" permission.
 uint32_t GetCanvasExtractDataPermission(nsIPrincipal* aPrincipal);
 
+// Check if the principal may use WebGL while webgl.require-permission is set.
+bool HasWebGLPermission(nsIPrincipal* aPrincipal);
+
 // Check site-specific permission and display prompt if appropriate.
 bool IsImageExtractionAllowed(dom::Document* aDocument, JSContext* aCx,
                               nsIPrincipal* aPrincipal);

@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- This Source Code Form is subject to the terms of the Mozilla Public
+   - License, v. 2.0. If a copy of the MPL was not distributed with this
+   - file, You can obtain one at http://mozilla.org/MPL/2.0/. -->
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src chrome:; object-src 'none'"
+    />
+    <meta name="color-scheme" content="light dark" />
+    <title data-l10n-id="pacbweb-firstrun-title"></title>
+    <link rel="stylesheet" href="chrome://global/skin/in-content/common.css" />
+    <link
+      rel="stylesheet"
+      href="chrome://browser/content/pacbweb/firstrun.css"
+    />
+    <link rel="localization" href="branding/brand.ftl" />
+    <link rel="localization" href="browser/pacbweb.ftl" />
+    <script src="chrome://global/content/customElements.js"></script>
+    <script
+      type="module"
+      src="chrome://global/content/elements/moz-button.mjs"
+    ></script>
+    <script
+      type="module"
+      src="chrome://global/content/elements/moz-radio-group.mjs"
+    ></script>
+    <script
+      type="module"
+      src="chrome://global/content/elements/moz-visual-picker.mjs"
+    ></script>
+    <script
+      type="module"
+      src="chrome://global/content/elements/moz-input-color.mjs"
+    ></script>
+    <script
+      type="module"
+      src="chrome://browser/content/pacbweb/firstrun.mjs"
+    ></script>
+  </head>
+  <body>
+    <main>
+      <p id="progress" role="status"></p>
+
+      <section data-step="privacy">
+        <h1 data-l10n-id="pacbweb-firstrun-privacy-heading"></h1>
+        <moz-radio-group
+          id="privacy"
+          name="privacy"
+          data-l10n-id="pacbweb-privacy-profile"
+        >
+          <moz-radio
+            value="balanced"
+            data-l10n-id="pacbweb-privacy-balanced"
+          ></moz-radio>
+          <moz-radio
+            value="strict"
+            data-l10n-id="pacbweb-privacy-strict"
+          ></moz-radio>
+          <moz-radio
+            value="maximum"
+            data-l10n-id="pacbweb-privacy-maximum"
+          ></moz-radio>
+        </moz-radio-group>
+      </section>
+
+      <section data-step="dns" hidden="hidden">
+        <h1 data-l10n-id="pacbweb-firstrun-dns-heading"></h1>
+        <moz-radio-group
+          id="dns"
+          name="dns"
+          data-l10n-id="pacbweb-firstrun-dns"
+        >
+          <moz-radio
+            value="quad9"
+            data-l10n-id="pacbweb-firstrun-dns-quad9"
+          ></moz-radio>
+          <moz-radio
+            value="mullvad"
+            data-l10n-id="pacbweb-firstrun-dns-mullvad"
+          ></moz-radio>
+          <moz-radio
+            value="system"
+            data-l10n-id="pacbweb-firstrun-dns-system"
+          ></moz-radio>
+        </moz-radio-group>
+      </section>
+
+      <section data-step="layout" hidden="hidden">
+        <h1 data-l10n-id="pacbweb-firstrun-layout-heading"></h1>
+        <moz-visual-picker
+          id="layout"
+          name="layout"
+          data-l10n-id="pacbweb-firstrun-layout"
+        >
+          <moz-visual-picker-item
+            value="vertical"
+            imagesrc="chrome://browser/content/preferences/browser-layout-vertical.svg"
+            data-l10n-id="pacbweb-firstrun-layout-vertical"
+          ></moz-visual-picker-item>
+          <moz-visual-picker-item
+            value="horizontal"
+            imagesrc="chrome://browser/content/preferences/browser-layout-horizontal.svg"
+            data-l10n-id="pacbweb-firstrun-layout-horizontal"
+          ></moz-visual-picker-item>
+        </moz-visual-picker>
+      </section>
+
+      <section data-step="theme" hidden="hidden">
+        <h1 data-l10n-id="pacbweb-firstrun-theme-heading"></h1>
+        <moz-radio-group id="theme" name="theme" data-l10n-id="pacbweb-theme">
+          <moz-radio value="dark" data-l10n-id="pacbweb-theme-dark"></moz-radio>
+          <moz-radio
+            value="light"
+            data-l10n-id="pacbweb-theme-light"
+          ></moz-radio>
+          <moz-radio
+            value="black"
+            data-l10n-id="pacbweb-theme-black"
+          ></moz-radio>
+          <moz-radio
+            value="system"
+            data-l10n-id="pacbweb-theme-system"
+          ></moz-radio>
+        </moz-radio-group>
+        <div class="accent">
+          <moz-input-color
+            id="accent"
+            data-l10n-id="pacbweb-theme-accent"
+          ></moz-input-color>
+          <moz-button
+            id="accent-reset"
+            data-l10n-id="pacbweb-theme-accent-reset"
+          ></moz-button>
+        </div>
+      </section>
+
+      <section data-step="import" hidden="hidden">
+        <h1 data-l10n-id="pacbweb-firstrun-import-heading"></h1>
+        <p data-l10n-id="pacbweb-firstrun-import-text"></p>
+        <moz-button
+          id="import"
+          data-l10n-id="pacbweb-firstrun-import-button"
+        ></moz-button>
+      </section>
+    </main>
+    <footer>
+      <moz-button
+        id="skip"
+        type="ghost"
+        data-l10n-id="pacbweb-firstrun-skip"
+      ></moz-button>
+      <span class="spacer"></span>
+      <moz-button id="back" data-l10n-id="pacbweb-firstrun-back"></moz-button>
+      <moz-button
+        id="next"
+        type="primary"
+        data-l10n-id="pacbweb-firstrun-next"
+      ></moz-button>
+    </footer>
+  </body>
+</html>

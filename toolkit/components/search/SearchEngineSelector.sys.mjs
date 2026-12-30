@@ -256,6 +256,7 @@ export class SearchEngineSelector {
         e => !e.optional
       );
     }
+    this.#applyPacBWebDefaults(refinedSearchConfig);
 
     if (
       !refinedSearchConfig.appDefaultEngineId ||
@@ -283,6 +284,38 @@ export class SearchEngineSelector {
     }
 
     return refinedSearchConfig;
+  }
+
+  /**
+   * PacBWeb: applies the default engine from browser.search.appDefaultEngine
+   * and removes partner codes, so that searches carry no affiliate tag.
+   *
+   * @param {RefinedSearchConfig|RefinedSearchConfigV3} config
+   */
+  #applyPacBWebDefaults(config) {
+    let id = Services.prefs.getStringPref(
+      "browser.search.appDefaultEngine",
+      ""
+    );
+    if (!id) {
+      return;
+    }
+    if (config.engines.some(e => e.identifier == id)) {
+      config.appDefaultEngineId = id;
+      config.appPrivateDefaultEngineId = null;
+    }
+    for (let engine of config.engines) {
+      engine.partnerCode = "";
+      engine.partner = undefined;
+      engine.clickUrl = undefined;
+      for (let url of Object.values(engine.urls)) {
+        if (url?.params) {
+          url.params = url.params.filter(
+            param => !/\{partnerCode\}|moz|firefox/i.test(param.value ?? "")
+          );
+        }
+      }
+    }
   }
 
   /**

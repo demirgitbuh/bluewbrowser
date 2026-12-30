@@ -69,3 +69,5 @@ user_pref("places.semanticHistory.featureGate", false);
 // ProfilesDatastoreService to be enabled, which is not initialized by default
 // in xpcshell tests.
 user_pref("nimbus.persistence.enabled", false);
+// PacBWeb: keep Mozilla's search defaults for upstream tests.
+user_pref("browser.search.appDefaultEngine", "");

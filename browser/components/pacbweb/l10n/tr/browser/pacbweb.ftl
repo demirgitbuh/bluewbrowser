@@ -8,3 +8,79 @@ pacbweb-about-origin = { -brand-short-name }, Mozilla Firefox kaynak kodu üzeri
 pacbweb-about-credits = <label data-l10n-name="credits">Firefox’u geliştirenlere</label> teşekkürler.
 pacbweb-about-source = Kaynak kod
 pacbweb-about-issues = Sorun bildir
+
+## Ayarlar
+
+pacbweb-settings-general = Genel
+    .title = Genel
+pacbweb-settings-general-section =
+    .heading = Genel
+
+## Gizlilik profilleri
+
+pacbweb-privacy-profile =
+    .label = Gizlilik profili
+    .description = Üçünde de izleyiciler engellenir ve her sitenin çerezleri ayrı tutulur.
+pacbweb-privacy-balanced =
+    .label = Dengeli
+    .description = Siteler çalışmaya devam ederken parmak izi takibini azaltır. Tarayıcı kapanınca hiçbir şey silinmez.
+pacbweb-privacy-strict =
+    .label = Sıkı
+    .description = Parmak izi takibine direnir: siteler genel bir saat dilimi, dil ve pencere boyutu görür. Kapanışta, izin verdiğiniz siteler dışında çerezler ve site verileri silinir.
+pacbweb-privacy-maximum =
+    .label = Maksimum
+    .description = Sıkı profile ek olarak sayfaların çevresinde boşluk bırakılır, WebGL ve DRM’li video kapalıdır. Kapanışta çerezler, geçmiş, önbellek ve oturum silinir. Bazı siteler bozulur.
+
+## Tema
+
+pacbweb-theme =
+    .label = Tema
+pacbweb-theme-dark =
+    .label = Koyu
+pacbweb-theme-light =
+    .label = Açık
+pacbweb-theme-black =
+    .label = Tam siyah
+pacbweb-theme-system =
+    .label = Sistemi izle
+pacbweb-theme-accent =
+    .label = Vurgu rengi
+pacbweb-theme-accent-reset = Varsayılanı kullan
+
+## Kurulum sihirbazı
+
+pacbweb-firstrun-title = { -brand-short-name } kurulumu
+# Variables:
+#   $step (Number) - Geçerli adım
+#   $total (Number) - Adım sayısı
+pacbweb-firstrun-progress = Adım { $step }/{ $total }
+pacbweb-firstrun-privacy-heading = Ne kadar gizlilik istersiniz?
+pacbweb-firstrun-dns-heading = Site adreslerini kim çözsün?
+pacbweb-firstrun-dns =
+    .label = Şifreli DNS
+    .description = Ağınız şifreli sorguları göremez. Hizmete ulaşılamazsa sayfalar, hizmet geri gelene kadar açılmaz.
+pacbweb-firstrun-dns-quad9 =
+    .label = Quad9
+    .description = Bilinen zararlı siteleri de engeller. İsviçre merkezlidir.
+pacbweb-firstrun-dns-mullvad =
+    .label = Mullvad
+    .description = Filtreleme yapmaz. İsveç merkezlidir.
+pacbweb-firstrun-dns-system =
+    .label = Sistem
+    .description = Bilgisayarınızın kendi ayarlarını kullanır. Sorgular şifresiz olabilir.
+pacbweb-firstrun-layout-heading = Sekmeler nerede dursun?
+pacbweb-firstrun-layout =
+    .label = Sekme düzeni
+    .description = Seçtikçe arkadaki pencere değişir.
+pacbweb-firstrun-layout-vertical =
+    .label = Dikey, solda
+pacbweb-firstrun-layout-horizontal =
+    .label = Yatay, üstte
+pacbweb-firstrun-theme-heading = Renklerinizi seçin
+pacbweb-firstrun-import-heading = Verilerinizi getirin
+pacbweb-firstrun-import-text = Yer imlerini, geçmişi ve diğer verileri bu bilgisayardaki başka bir tarayıcıdan kopyalayın. Diğer tarayıcı değiştirilmez.
+pacbweb-firstrun-import-button = Bitir ve içe aktar…
+pacbweb-firstrun-skip = Kurulumu atla
+pacbweb-firstrun-back = Geri
+pacbweb-firstrun-next = İleri
+pacbweb-firstrun-done = Gezinmeye başla

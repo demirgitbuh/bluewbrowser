@@ -468,18 +468,9 @@ const CONFIG_PANES = Object.freeze({
     module: "chrome://browser/content/preferences/config/search.mjs",
   },
   sync: {
-    l10nId: "account-sync-section",
-    iconSrc: "chrome://browser/skin/fxa/avatar-empty.svg",
-    groupIds: [
-      "defaultBrowserSync",
-      "accountDisabled",
-      "account",
-      "sync",
-      "importBrowserData",
-      "profiles",
-      "backup",
-      "referrals",
-    ],
+    l10nId: "pacbweb-settings-general-section",
+    iconSrc: "chrome://browser/skin/preferences/category-general.svg",
+    groupIds: ["defaultBrowserSync", "importBrowserData", "profiles", "backup"],
     module: "chrome://browser/content/preferences/config/account-sync.mjs",
   },
   moreFromMozilla: {

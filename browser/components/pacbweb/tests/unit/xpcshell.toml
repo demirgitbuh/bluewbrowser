@@ -1,0 +1,9 @@
+[DEFAULT]
+firefox-appdir = "browser"
+skip-if = ["os == 'android'"]
+
+["test_privacy_profiles.js"]
+
+["test_search_default.js"]
+
+["test_theme.js"]

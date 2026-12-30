@@ -8,3 +8,79 @@ pacbweb-about-origin = { -brand-short-name } is built on the Mozilla Firefox sou
 pacbweb-about-credits = Thanks to the <label data-l10n-name="credits">people who make Firefox</label>.
 pacbweb-about-source = Source Code
 pacbweb-about-issues = Report a Problem
+
+## Settings
+
+pacbweb-settings-general = General
+    .title = General
+pacbweb-settings-general-section =
+    .heading = General
+
+## Privacy profiles
+
+pacbweb-privacy-profile =
+    .label = Privacy profile
+    .description = Trackers are blocked and every site gets its own cookie jar in all three.
+pacbweb-privacy-balanced =
+    .label = Balanced
+    .description = Reduces fingerprinting while sites keep working. Nothing is cleared when you close the browser.
+pacbweb-privacy-strict =
+    .label = Strict
+    .description = Resists fingerprinting: sites see a generic time zone, language and window size. Cookies and site data are cleared on close, except for the sites you allow.
+pacbweb-privacy-maximum =
+    .label = Maximum
+    .description = Strict, plus margins around pages, no WebGL and no DRM video. Cookies, history, cache and the session are cleared on close. Some sites will break.
+
+## Theme
+
+pacbweb-theme =
+    .label = Theme
+pacbweb-theme-dark =
+    .label = Dark
+pacbweb-theme-light =
+    .label = Light
+pacbweb-theme-black =
+    .label = Pure black
+pacbweb-theme-system =
+    .label = Follow system
+pacbweb-theme-accent =
+    .label = Accent color
+pacbweb-theme-accent-reset = Use default
+
+## Setup wizard
+
+pacbweb-firstrun-title = Set up { -brand-short-name }
+# Variables:
+#   $step (Number) - Current step
+#   $total (Number) - Number of steps
+pacbweb-firstrun-progress = Step { $step } of { $total }
+pacbweb-firstrun-privacy-heading = How private should browsing be?
+pacbweb-firstrun-dns-heading = Who looks up site addresses?
+pacbweb-firstrun-dns =
+    .label = Encrypted DNS
+    .description = Your network cannot see encrypted lookups. If the service is unreachable, pages do not load until it is back.
+pacbweb-firstrun-dns-quad9 =
+    .label = Quad9
+    .description = Also blocks known malicious sites. Based in Switzerland.
+pacbweb-firstrun-dns-mullvad =
+    .label = Mullvad
+    .description = No filtering. Based in Sweden.
+pacbweb-firstrun-dns-system =
+    .label = System
+    .description = Uses your computer’s own settings. Lookups may be unencrypted.
+pacbweb-firstrun-layout-heading = Where should tabs go?
+pacbweb-firstrun-layout =
+    .label = Tab layout
+    .description = The window behind changes as you choose.
+pacbweb-firstrun-layout-vertical =
+    .label = Vertical, on the left
+pacbweb-firstrun-layout-horizontal =
+    .label = Horizontal, at the top
+pacbweb-firstrun-theme-heading = Pick your colors
+pacbweb-firstrun-import-heading = Bring your data
+pacbweb-firstrun-import-text = Copy bookmarks, history and more from another browser on this computer. The other browser is not changed.
+pacbweb-firstrun-import-button = Finish and import…
+pacbweb-firstrun-skip = Skip setup
+pacbweb-firstrun-back = Back
+pacbweb-firstrun-next = Next
+pacbweb-firstrun-done = Start browsing

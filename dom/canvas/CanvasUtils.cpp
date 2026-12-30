@@ -43,6 +43,7 @@
 #define TOPIC_CANVAS_PERMISSIONS_PROMPT_HIDE_DOORHANGER \
   "canvas-permissions-prompt-hide-doorhanger"
 #define PERMISSION_CANVAS_EXTRACT_DATA "canvas"_ns
+#define PERMISSION_WEBGL "webgl"_ns
 
 using namespace mozilla::gfx;
 
@@ -67,14 +68,19 @@ static bool IsUnrestrictedPrincipal(nsIPrincipal* aPrincipal) {
 
 namespace mozilla::CanvasUtils {
 
+static uint32_t GetPermission(nsIPrincipal* aPrincipal,
+                              const nsLiteralCString& aType);
+
 class OffscreenCanvasPermissionRunnable final
     : public dom::WorkerMainThreadRunnable {
  public:
   OffscreenCanvasPermissionRunnable(dom::WorkerPrivate* aWorkerPrivate,
-                                    nsIPrincipal* aPrincipal)
+                                    nsIPrincipal* aPrincipal,
+                                    const nsLiteralCString& aType)
       : WorkerMainThreadRunnable(aWorkerPrivate,
                                  "OffscreenCanvasPermissionRunnable"_ns),
-        mPrincipal(aPrincipal) {
+        mPrincipal(aPrincipal),
+        mType(aType) {
     MOZ_ASSERT(aWorkerPrivate);
     aWorkerPrivate->AssertIsOnWorkerThread();
   }
@@ -82,7 +88,7 @@ class OffscreenCanvasPermissionRunnable final
   bool MainThreadRun() override {
     AssertIsOnMainThread();
 
-    mResult = GetCanvasExtractDataPermission(mPrincipal);
+    mResult = GetPermission(mPrincipal, mType);
     return true;
   }
 
@@ -90,10 +96,12 @@ class OffscreenCanvasPermissionRunnable final
 
  private:
   nsCOMPtr<nsIPrincipal> mPrincipal;
+  const nsLiteralCString mType;
   uint32_t mResult = nsIPermissionManager::UNKNOWN_ACTION;
 };
 
-uint32_t GetCanvasExtractDataPermission(nsIPrincipal* aPrincipal) {
+static uint32_t GetPermission(nsIPrincipal* aPrincipal,
+                              const nsLiteralCString& aType) {
   if (!aPrincipal) {
     return nsIPermissionManager::UNKNOWN_ACTION;
   }
@@ -109,15 +117,15 @@ uint32_t GetCanvasExtractDataPermission(nsIPrincipal* aPrincipal) {
     NS_ENSURE_SUCCESS(rv, nsIPermissionManager::UNKNOWN_ACTION);
 
     uint32_t permission;
-    rv = permissionManager->TestPermissionFromPrincipal(
-        aPrincipal, PERMISSION_CANVAS_EXTRACT_DATA, &permission);
+    rv = permissionManager->TestPermissionFromPrincipal(aPrincipal, aType,
+                                                        &permission);
     NS_ENSURE_SUCCESS(rv, nsIPermissionManager::UNKNOWN_ACTION);
 
     return permission;
   }
   if (auto* workerPrivate = dom::GetCurrentThreadWorkerPrivate()) {
     RefPtr<OffscreenCanvasPermissionRunnable> runnable =
-        new OffscreenCanvasPermissionRunnable(workerPrivate, aPrincipal);
+        new OffscreenCanvasPermissionRunnable(workerPrivate, aPrincipal, aType);
     ErrorResult rv;
     runnable->Dispatch(workerPrivate, dom::WorkerStatus::Canceling, rv);
     if (rv.Failed()) {
@@ -126,6 +134,15 @@ uint32_t GetCanvasExtractDataPermission(nsIPrincipal* aPrincipal) {
     return runnable->GetResult();
   }
   return nsIPermissionManager::UNKNOWN_ACTION;
+}
+
+uint32_t GetCanvasExtractDataPermission(nsIPrincipal* aPrincipal) {
+  return GetPermission(aPrincipal, PERMISSION_CANVAS_EXTRACT_DATA);
+}
+
+bool HasWebGLPermission(nsIPrincipal* aPrincipal) {
+  return GetPermission(aPrincipal, PERMISSION_WEBGL) ==
+         nsIPermissionManager::ALLOW_ACTION;
 }
 
 /*

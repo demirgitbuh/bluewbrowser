@@ -2,6 +2,8 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
+/* globals pref, locked */
+
 // PacBWeb defaults, included at the end of browser/app/profile/firefox.js.
 // The privacy profiles in PrivacyProfiles.sys.mjs build on these values.
 
@@ -32,10 +34,19 @@ pref("browser.newtabpage.trainhopAddon.xpiBaseURL", "", locked);
 pref("browser.aboutwelcome.enabled", false);
 pref("browser.uitour.enabled", false, locked);
 pref("browser.newtabpage.activity-stream.asrouter.userprefs.cfr.addons", false);
-pref("browser.newtabpage.activity-stream.asrouter.userprefs.cfr.features", false);
+pref(
+  "browser.newtabpage.activity-stream.asrouter.userprefs.cfr.features",
+  false
+);
 pref("browser.newtabpage.activity-stream.asrouter.providers.cfr", "null");
-pref("browser.newtabpage.activity-stream.asrouter.providers.message-groups", "null");
-pref("browser.newtabpage.activity-stream.asrouter.providers.messaging-experiments", "null");
+pref(
+  "browser.newtabpage.activity-stream.asrouter.providers.message-groups",
+  "null"
+);
+pref(
+  "browser.newtabpage.activity-stream.asrouter.providers.messaging-experiments",
+  "null"
+);
 
 // Crash reports stay on this computer.
 pref("browser.crashReports.unsubmittedCheck.enabled", false, locked);
@@ -62,14 +73,24 @@ pref("browser.newtabpage.activity-stream.showSponsoredTopSites", false, locked);
 pref("browser.newtabpage.activity-stream.feeds.section.topstories", false);
 pref("browser.newtabpage.activity-stream.feeds.system.topstories", false);
 pref("browser.newtabpage.activity-stream.showWeather", false);
-pref("browser.newtabpage.activity-stream.unifiedAds.tiles.enabled", false, locked);
-pref("browser.newtabpage.activity-stream.unifiedAds.spocs.enabled", false, locked);
+pref(
+  "browser.newtabpage.activity-stream.unifiedAds.tiles.enabled",
+  false,
+  locked
+);
+pref(
+  "browser.newtabpage.activity-stream.unifiedAds.spocs.enabled",
+  false,
+  locked
+);
 pref("browser.newtabpage.activity-stream.unifiedAds.endpoint", "", locked);
 pref("browser.topsites.contile.enabled", false, locked);
 pref("browser.topsites.contile.endpoint", "", locked);
 pref("browser.topsites.useRemoteSetting", false, locked);
 
-// Search
+// Search. An empty browser.search.appDefaultEngine keeps Mozilla's defaults and
+// partner codes, as the upstream tests expect.
+pref("browser.search.appDefaultEngine", "ddg");
 pref("browser.search.suggest.enabled", false);
 pref("browser.urlbar.suggest.searches", false);
 pref("browser.urlbar.quicksuggest.enabled", false, locked);
@@ -89,6 +110,7 @@ pref("browser.ai.control.smartWindow", "blocked", locked);
 pref("browser.ai.control.speechRecognition", "blocked", locked);
 pref("browser.ai.control.generatedWidgets", "blocked", locked);
 pref("browser.ai.control.translations", "enabled");
+pref("browser.preferences.aiControls", false, locked);
 pref("browser.ml.enable", false, locked);
 pref("browser.ml.chat.enabled", false, locked);
 pref("browser.ml.chat.menu", false, locked);
@@ -129,10 +151,9 @@ pref("pacbweb.push.onDemand", true);
 // OpenH264 comes from a Cisco server that is not on the allow list.
 pref("media.gmp-gmpopenh264.enabled", false);
 
-// Connections and tracking protection
+// Connections. Tracker protection is set by the privacy profile.
 pref("dom.security.https_only_mode", true);
 pref("dom.security.https_only_mode_send_http_background_request", false);
-pref("browser.contentblocking.category", "strict");
 pref("privacy.globalprivacycontrol.enabled", true);
 pref("media.peerconnection.ice.default_address_only", true);
 pref("media.peerconnection.ice.proxy_only_if_behind_proxy", true);
@@ -146,3 +167,13 @@ pref("browser.urlbar.speculativeConnect.enabled", false);
 
 // Site isolation cannot be turned off.
 pref("fission.autostart", true, locked);
+
+// Selected privacy profile: balanced, strict or maximum.
+pref("pacbweb.privacy.profile", "balanced");
+
+// Theme: dark, light, black or system. An empty accent is the default blue.
+pref("pacbweb.theme.mode", "dark");
+pref("pacbweb.theme.black", false);
+pref("pacbweb.theme.accent", "");
+
+pref("pacbweb.firstrun.done", false);

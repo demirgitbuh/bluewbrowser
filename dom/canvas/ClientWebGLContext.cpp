@@ -8,6 +8,7 @@
 
 #include <bitset>
 
+#include "CanvasUtils.h"
 #include "ClientWebGLExtensions.h"
 #include "HostWebGLContext.h"
 #include "TexUnpackBlob.h"
@@ -942,6 +943,10 @@ bool ClientWebGLContext::CreateHostContext(const uvec2& requestedSize) {
   auto res = [&]() -> Result<Ok, std::string> {
     if (!gfx::gfxVars::AllowWebGL()) {
       return Err("WebGL disabled, see about:support for why");
+    }
+    if (StaticPrefs::webgl_require_permission() &&
+        !CanvasUtils::HasWebGLPermission(PrincipalOrNull())) {
+      return Err("WebGL is turned off for this site by the privacy settings.");
     }
 
     auto options = *mInitialOptions;

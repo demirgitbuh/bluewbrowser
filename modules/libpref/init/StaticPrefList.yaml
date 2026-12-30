@@ -20989,6 +20989,12 @@
   value: false
   mirror: always
 
+# PacBWeb: only principals with the "webgl" permission may create a context.
+- name: webgl.require-permission
+  type: RelaxedAtomicBool
+  value: false
+  mirror: always
+
 - name: webgl.enable-debug-renderer-info
   type: RelaxedAtomicBool
   value: true

@@ -65,6 +65,13 @@ jobs:
           if [ "${{ matrix.target }}" = win64 ]; then rustup target add x86_64-pc-windows-msvc; fi
           rustc --version
 
+      # get_vs.py unpacks the Windows SDK with msiextract.
+      - name: Install msitools
+        if: matrix.target == 'win64'
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -q -y --no-install-recommends msitools
+
       - name: Restore sccache
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:

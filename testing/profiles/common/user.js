@@ -121,3 +121,10 @@ user_pref("widget.gtk.overlay-scrollbars.enabled", false);
 user_pref("idle.lastDailyNotification", -1);
 // Honor logging prefs set for certain test suites.
 user_pref("logging.config.clear_on_startup", false);
+// PacBWeb: keep Firefox's tracker protection defaults for upstream tests.
+// PacBWeb's own tests apply a privacy profile explicitly.
+user_pref("pacbweb.privacy.appliedProfile", "balanced");
+user_pref("browser.search.appDefaultEngine", "");
+user_pref("pacbweb.firstrun.done", true);
+user_pref("pacbweb.theme.mode", "system");
+user_pref("dom.security.https_only_mode", false);
