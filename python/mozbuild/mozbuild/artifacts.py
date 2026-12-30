@@ -765,6 +765,11 @@ class LinuxArtifactJob(ArtifactJob):
                     destpath = mozpath.join(
                         "bin", mozpath.relpath(info.name, self.product)
                     )
+                    # PacBWeb: name the main binaries as this build expects.
+                    if destpath in ("bin/firefox", "bin/firefox-bin"):
+                        destpath = destpath.replace(
+                            "firefox", self._substs["MOZ_APP_NAME"]
+                        )
                     self.log(
                         logging.DEBUG,
                         "artifact",
