@@ -1,0 +1,5 @@
+# Local front-end development: downloads Mozilla's compiled binaries.
+# C++, Rust and WebIDL changes are not picked up here; CI compiles them.
+ac_add_options --enable-project=browser
+ac_add_options --enable-artifact-builds
+mk_add_options MOZ_OBJDIR=@TOPSRCDIR@/obj-pacbweb-artifact

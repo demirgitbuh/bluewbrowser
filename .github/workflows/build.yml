@@ -1,0 +1,135 @@
+name: PacBWeb build
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Which target to build
+        type: choice
+        options: [all, linux64, win64]
+        default: all
+  push:
+    branches: [pacbweb]
+    paths:
+      - .github/workflows/build.yml
+      - browser/config/mozconfigs/pacbweb/**
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  compile:
+    name: compile ${{ matrix.target }}
+    if: github.repository == 'demirgitbuh/pacbweb'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 358
+    strategy:
+      fail-fast: false
+      matrix:
+        target: ${{ (inputs.target == '' || inputs.target == 'all') && fromJSON('["linux64","win64"]') || fromJSON(format('["{0}"]', inputs.target)) }}
+    env:
+      MOZCONFIG: ${{ github.workspace }}/browser/config/mozconfigs/pacbweb/${{ matrix.target }}
+      MOZBUILD_STATE_PATH: /home/runner/mozbuild
+      DISABLE_TELEMETRY: "1"
+      CCACHE: sccache
+      SCCACHE_DIR: /home/runner/sccache
+      SCCACHE_CACHE_SIZE: 4G
+      SCCACHE_IDLE_TIMEOUT: "0"
+      RUST_VERSION: "1.95.0"
+      OBJDIR: obj-pacbweb-${{ matrix.target }}
+    steps:
+      - name: Free disk space
+        run: |
+          df -h / | tee disk-before.txt
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup \
+            /usr/share/swift /opt/hostedtoolcache /usr/local/share/powershell \
+            /usr/local/share/chromium /usr/local/share/boost /opt/google /opt/microsoft \
+            /usr/local/julia* /usr/share/miniconda /opt/az /usr/lib/google-cloud-sdk
+          sudo docker image prune --all --force > /dev/null || true
+          { echo "### ${{ matrix.target }} disk"; echo '```'; cat disk-before.txt; df -h /; nproc; free -h; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          rm disk-before.txt
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Install Rust
+        run: |
+          rustup toolchain install "$RUST_VERSION" --profile minimal
+          rustup default "$RUST_VERSION"
+          if [ "${{ matrix.target }}" = win64 ]; then rustup target add x86_64-pc-windows-msvc; fi
+          rustc --version
+
+      - name: Restore sccache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: /home/runner/sccache
+          key: sccache-${{ matrix.target }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: sccache-${{ matrix.target }}-
+
+      - name: Configure
+        run: |
+          mkdir -p "$MOZBUILD_STATE_PATH" "$SCCACHE_DIR"
+          ./mach --no-interactive configure
+
+      # Stop early enough to save the compiler cache, so that a rerun resumes.
+      - name: Compile
+        run: |
+          start=$(date +%s)
+          status=0
+          timeout --signal=INT --kill-after=120 310m ./mach --no-interactive build || status=$?
+          { echo "### ${{ matrix.target }} compile"; echo "- exit: $status"; echo "- minutes: $(( ($(date +%s) - start) / 60 ))"; echo '```'; df -h /; du -sh "$OBJDIR" "$SCCACHE_DIR" "$MOZBUILD_STATE_PATH"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          exit "$status"
+
+      - name: Save sccache
+        if: always()
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: /home/runner/sccache
+          key: sccache-${{ matrix.target }}-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Bundle
+        run: |
+          ./mach --no-interactive package
+          mkdir out
+          find "$OBJDIR/dist" -maxdepth 1 -type f \( -name '*.en-US.linux-x86_64.tar.*' -o -name '*.en-US.win64.zip' \) -exec cp -v {} out/ \;
+          if [ -d "$OBJDIR/dist/install/sea" ]; then cp -v "$OBJDIR"/dist/install/sea/*.exe out/; fi
+          ls -la out
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: bundle-${{ matrix.target }}
+          path: out/
+          if-no-files-found: error
+          retention-days: 14
+
+  smoke:
+    name: smoke test linux64
+    needs: compile
+    if: ${{ !cancelled() && inputs.target != 'win64' && github.repository == 'demirgitbuh/pacbweb' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: bundle-linux64
+          path: bundle
+      - name: Start the browser and take a screenshot
+        run: |
+          mkdir app && tar -xf bundle/*.tar.* -C app --strip-components=1
+          printf '<!doctype html><title>smoke</title><h1>PacBWeb smoke test</h1>' > page.html
+          timeout 120 "./app/$(test -x app/pacbweb && echo pacbweb || echo firefox)" \
+            --headless --no-remote --profile "$(mktemp -d)" \
+            --screenshot "$PWD/smoke.png" "file://$PWD/page.html"
+          test -s smoke.png
+          (cd bundle && sha256sum *) | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: smoke-linux64
+          path: smoke.png
+          retention-days: 14
