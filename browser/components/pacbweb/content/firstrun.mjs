@@ -8,12 +8,11 @@ const { FirstRun } = ChromeUtils.importESModule(
 const { PrivacyProfiles } = ChromeUtils.importESModule(
   "moz-src:///browser/components/pacbweb/PrivacyProfiles.sys.mjs"
 );
-const { Theme } = ChromeUtils.importESModule(
+const { DEFAULT_ACCENT, Theme } = ChromeUtils.importESModule(
   "moz-src:///browser/components/pacbweb/Theme.sys.mjs"
 );
 
 const PREF_VERTICAL = "sidebar.verticalTabs";
-const DEFAULT_ACCENT = "#39b8f5";
 
 const $ = id => document.getElementById(id);
 const result = window.arguments?.[0] ?? {};

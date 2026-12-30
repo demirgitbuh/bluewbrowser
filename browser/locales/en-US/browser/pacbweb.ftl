@@ -31,7 +31,19 @@ pacbweb-privacy-maximum =
     .label = Maximum
     .description = Strict, plus margins around pages, no WebGL and no DRM video. Cookies, history, cache and the session are cleared on close. Some sites will break.
 
+pacbweb-settings-privacy =
+    .label = Privacy
+pacbweb-privacy-customized =
+    .message = You changed some of this profile’s settings.
+pacbweb-privacy-restore = Restore profile settings
+pacbweb-malicious-sites =
+    .label = Malicious sites are blocked by uBlock Origin
+    .description = { -brand-short-name } does not use Google Safe Browsing, so no address is checked with Google. If you turn off or remove uBlock Origin, known malicious sites are no longer blocked.
+
 ## Theme
+
+pacbweb-settings-theme =
+    .label = Theme and color
 
 pacbweb-theme =
     .label = Theme

@@ -6,4 +6,5 @@ browser.jar:
     content/browser/pacbweb/firstrun.css             (content/firstrun.css)
     content/browser/pacbweb/firstrun.mjs             (content/firstrun.mjs)
     content/browser/pacbweb/firstrun.xhtml           (content/firstrun.xhtml)
+    content/browser/pacbweb/settings.mjs             (content/settings.mjs)
     content/browser/pacbweb/tokens.css               (content/tokens.css)

@@ -5,6 +5,8 @@
 /* global gSubDialog, gotoPref, confirmRestartPrompt, CONFIRM_RESTART_PROMPT_RESTART_NOW */
 
 import { ADDITIONAL_LOCATIONS_AVAILABLE } from "chrome://browser/content/ipprotection/ipprotection-constants.mjs";
+// eslint-disable-next-line import-x/no-unassigned-import
+import "chrome://browser/content/pacbweb/settings.mjs";
 import { DefaultBrowserHelper } from "chrome://browser/content/preferences/DefaultBrowserHelper.mjs";
 import { SettingGroupManager } from "chrome://browser/content/preferences/config/SettingGroupManager.mjs";
 import { Preferences } from "chrome://global/content/preferences/Preferences.mjs";
@@ -586,30 +588,9 @@ SettingGroupManager.registerGroups({
     headingLevel: 2,
     items: [
       {
-        id: "enableSafeBrowsing",
-        l10nId: "security-enable-safe-browsing",
-        supportPage: "phishing-malware",
-        control: "moz-checkbox",
-        items: [
-          {
-            id: "blockDownloads",
-            l10nId: "security-block-downloads",
-          },
-          {
-            id: "blockUncommonUnwanted",
-            l10nId: "security-block-uncommon-software",
-          },
-        ],
-      },
-      {
-        id: "safeBrowsingWarningMessageBox",
-        l10nId: "security-safe-browsing-warning",
-        control: "moz-message-bar",
-        controlAttrs: {
-          type: "warning",
-          dismissable: true,
-          role: "status",
-        },
+        id: "pacbwebMaliciousSites",
+        l10nId: "pacbweb-malicious-sites",
+        control: "moz-box-item",
       },
     ],
   },
@@ -625,11 +606,6 @@ SettingGroupManager.registerGroups({
         controlAttrs: {
           "search-l10n-ids": "global-privacy-control-search",
         },
-      },
-      {
-        id: "relayIntegration",
-        l10nId: "preferences-privacy-relay-available",
-        supportPage: "firefox-relay-integration",
       },
       {
         id: "dntRemoval",

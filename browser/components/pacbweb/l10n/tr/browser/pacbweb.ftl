@@ -31,7 +31,19 @@ pacbweb-privacy-maximum =
     .label = Maksimum
     .description = Sıkı profile ek olarak sayfaların çevresinde boşluk bırakılır, WebGL ve DRM’li video kapalıdır. Kapanışta çerezler, geçmiş, önbellek ve oturum silinir. Bazı siteler bozulur.
 
+pacbweb-settings-privacy =
+    .label = Gizlilik
+pacbweb-privacy-customized =
+    .message = Bu profilin bazı ayarlarını değiştirdiniz.
+pacbweb-privacy-restore = Profil ayarlarını geri yükle
+pacbweb-malicious-sites =
+    .label = Zararlı siteleri uBlock Origin engeller
+    .description = { -brand-short-name }, Google Güvenli Gezinti’yi kullanmaz; hiçbir adres Google’a sorulmaz. uBlock Origin’i kapatır veya kaldırırsanız bilinen zararlı siteler artık engellenmez.
+
 ## Tema
+
+pacbweb-settings-theme =
+    .label = Tema ve renk
 
 pacbweb-theme =
     .label = Tema

@@ -57,6 +57,7 @@ function readPref(name) {
  */
 export const PrivacyProfiles = {
   names: Object.keys(PROFILES),
+  prefs: [PREF_PROFILE, ...Object.keys(BALANCED)],
 
   /** The selected profile. Unknown values fall back to "balanced". */
   get current() {

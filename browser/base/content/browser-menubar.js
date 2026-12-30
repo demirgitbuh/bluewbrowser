@@ -76,7 +76,7 @@ document.addEventListener(
         // == menu_HelpPopup ==
         // (Duplicated in PanelUI._onHelpCommand)
         case "menu_openHelp":
-          openHelpLink("firefox-help");
+          openTrustedLinkIn("https://github.com/demirgitbuh/pacbweb#readme", "tab");
           break;
         case "menu_layout_debugger":
           toOpenWindowByType(

@@ -48,13 +48,16 @@ pref(
   "null"
 );
 
-// Crash reports stay on this computer.
+// Crash reports and reports about broken sites stay on this computer.
 pref("browser.crashReports.unsubmittedCheck.enabled", false, locked);
 pref("browser.crashReports.unsubmittedCheck.autoSubmit2", false, locked);
+pref("ui.new-webcompat-reporter.enabled", false, locked);
+pref("browser.preferences.experimental.hidden", true);
 pref("browser.tabs.crashReporting.sendReport", false, locked);
 pref("breakpad.reportURL", "", locked);
 
 // Mozilla accounts and services
+pref("sidebar.verticalTabs.dragToPinPromo.dismissed", true);
 pref("identity.fxaccounts.enabled", false, locked);
 pref("identity.fxaccounts.toolbar.enabled", false, locked);
 pref("signon.firefoxRelay.feature", "disabled", locked);
@@ -172,6 +175,8 @@ pref("fission.autostart", true, locked);
 pref("pacbweb.privacy.profile", "balanced");
 
 // Theme: dark, light, black or system. An empty accent is the default blue.
+// The GTK theme would replace the PacBWeb palette.
+pref("browser.theme.native-theme", false);
 pref("pacbweb.theme.mode", "dark");
 pref("pacbweb.theme.black", false);
 pref("pacbweb.theme.accent", "");

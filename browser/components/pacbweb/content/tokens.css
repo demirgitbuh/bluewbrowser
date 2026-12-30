@@ -25,6 +25,11 @@
     --background-color-canvas: var(--pacbweb-background);
     --background-color-box: var(--pacbweb-surface);
     --background-color-box-info: var(--pacbweb-surface);
+    --background-color-information: color-mix(in srgb, var(--pacbweb-accent) 16%, var(--pacbweb-surface));
+    --button-background-color-primary-disabled: color-mix(in srgb, var(--pacbweb-accent) 45%, var(--pacbweb-surface));
+    --icon-color-accent-primary-desaturated: var(--pacbweb-text-secondary);
+    --icon-color-information: var(--pacbweb-accent);
+    --info-bar-border-color: var(--pacbweb-border);
     --text-color: var(--pacbweb-text);
     --text-color-deemphasized: var(--pacbweb-text-secondary);
     --border-color: var(--pacbweb-border);
@@ -51,10 +56,13 @@
     --input-text-color: var(--pacbweb-text);
 
     --toolbox-background-color: var(--pacbweb-background);
-    --toolbox-background-color-inactive: var(--pacbweb-background);
     --toolbox-text-color: var(--pacbweb-text);
     --toolbox-text-color-inactive: var(--pacbweb-text-secondary);
+    --toolbox-background-gradient: image(transparent);
+    --tab-border-color-selected-leading: var(--pacbweb-accent);
+    --tab-border-color-selected-trailing: var(--pacbweb-accent);
     --toolbar-background-color: var(--pacbweb-background);
+    --toolbarbutton-icon-fill: var(--pacbweb-text);
     --toolbar-text-color: var(--pacbweb-text);
     --toolbar-field-background-color: var(--pacbweb-surface);
     --toolbar-field-background-color-focus: var(--pacbweb-surface);
@@ -74,4 +82,11 @@
   --input-border-radius: var(--pacbweb-radius-control);
   --popup-border-radius: var(--pacbweb-radius-panel);
   --card-border-radius: var(--pacbweb-radius-panel);
+}
+
+/* browser-colors.css sets this one with a higher specificity. */
+:root:root:not([lwtheme]) {
+  @media not (forced-colors) {
+    --toolbox-background-color-inactive: var(--pacbweb-background);
+  }
 }

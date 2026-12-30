@@ -1,0 +1,123 @@
+/* This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
+
+/** Settings groups that PacBWeb adds to about:preferences. */
+
+import { Preferences } from "chrome://global/content/preferences/Preferences.mjs";
+import { SettingGroupManager } from "chrome://browser/content/preferences/config/SettingGroupManager.mjs";
+
+const { PrivacyProfiles } = ChromeUtils.importESModule(
+  "moz-src:///browser/components/pacbweb/PrivacyProfiles.sys.mjs"
+);
+const { DEFAULT_ACCENT, Theme } = ChromeUtils.importESModule(
+  "moz-src:///browser/components/pacbweb/Theme.sys.mjs"
+);
+
+function observePrefs(prefs) {
+  return emitChange => {
+    let observer = () => emitChange();
+    for (let pref of prefs) {
+      Services.prefs.addObserver(pref, observer);
+    }
+    return () => {
+      for (let pref of prefs) {
+        Services.prefs.removeObserver(pref, observer);
+      }
+    };
+  };
+}
+
+Preferences.addSetting({
+  id: "pacbwebPrivacyProfile",
+  setup: observePrefs(PrivacyProfiles.prefs),
+  get: () => PrivacyProfiles.current,
+  set: value => PrivacyProfiles.apply(value),
+});
+Preferences.addSetting({
+  id: "pacbwebPrivacyCustomized",
+  deps: ["pacbwebPrivacyProfile"],
+  visible: () => PrivacyProfiles.isCustomized,
+});
+Preferences.addSetting({
+  id: "pacbwebPrivacyRestore",
+  deps: ["pacbwebPrivacyProfile"],
+  visible: () => PrivacyProfiles.isCustomized,
+  onUserClick: () => PrivacyProfiles.apply(PrivacyProfiles.current),
+});
+Preferences.addSetting({ id: "pacbwebMaliciousSites" });
+
+Preferences.addSetting({
+  id: "pacbwebThemeMode",
+  setup: observePrefs(["pacbweb.theme.mode"]),
+  get: () => Theme.mode,
+  set: value => (Theme.mode = value),
+});
+Preferences.addSetting({
+  id: "pacbwebThemeAccent",
+  setup: observePrefs(["pacbweb.theme.accent"]),
+  get: () => Theme.accent || DEFAULT_ACCENT,
+  set: value => (Theme.accent = value),
+});
+Preferences.addSetting({
+  id: "pacbwebThemeAccentReset",
+  deps: ["pacbwebThemeAccent"],
+  visible: () => !!Theme.accent,
+  onUserClick: () => (Theme.accent = ""),
+});
+
+SettingGroupManager.registerGroups({
+  pacbwebPrivacy: {
+    l10nId: "pacbweb-settings-privacy",
+    iconSrc: "chrome://browser/skin/preferences/category-privacy-security.svg",
+    headingLevel: 2,
+    items: [
+      {
+        id: "pacbwebPrivacyProfile",
+        control: "moz-radio-group",
+        l10nId: "pacbweb-privacy-profile",
+        options: PrivacyProfiles.names.map(profile => ({
+          value: profile,
+          l10nId: `pacbweb-privacy-${profile}`,
+        })),
+      },
+      {
+        id: "pacbwebPrivacyCustomized",
+        control: "moz-message-bar",
+        l10nId: "pacbweb-privacy-customized",
+        controlAttrs: { role: "status" },
+      },
+      {
+        id: "pacbwebPrivacyRestore",
+        control: "moz-button",
+        l10nId: "pacbweb-privacy-restore",
+      },
+    ],
+  },
+  pacbwebTheme: {
+    l10nId: "pacbweb-settings-theme",
+    iconSrc: "chrome://browser/skin/customize.svg",
+    headingLevel: 2,
+    items: [
+      {
+        id: "pacbwebThemeMode",
+        control: "moz-radio-group",
+        l10nId: "pacbweb-theme",
+        options: Theme.modes.map(mode => ({
+          value: mode,
+          l10nId: `pacbweb-theme-${mode}`,
+        })),
+      },
+      {
+        id: "pacbwebThemeAccent",
+        control: "moz-input-color",
+        l10nId: "pacbweb-theme-accent",
+      },
+      {
+        id: "pacbwebThemeAccentReset",
+        control: "moz-button",
+        l10nId: "pacbweb-theme-accent-reset",
+      },
+    ],
+  },
+});

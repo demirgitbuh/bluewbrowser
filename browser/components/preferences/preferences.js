@@ -271,9 +271,9 @@ const CONFIG_PANES = Object.freeze({
   appearance: {
     l10nId: "preferences-appearance-header",
     groupIds: [
+      "pacbwebTheme",
       "appearance",
       "browserTheme",
-      "browserIconEntry",
       "windowDensity",
       "relatedSettings",
     ],
@@ -398,7 +398,7 @@ const CONFIG_PANES = Object.freeze({
   permissionsData: {
     l10nId: "permissions-data-section",
     iconSrc: "chrome://browser/skin/permissions.svg",
-    groupIds: ["notificationsEntry", "permissions", "dataCollection"],
+    groupIds: ["notificationsEntry", "permissions"],
     module: "chrome://browser/content/preferences/config/permissions-data.mjs",
     visible: () => srdSectionEnabled("permissionsData"),
   },
@@ -445,8 +445,8 @@ const CONFIG_PANES = Object.freeze({
     groupIds: [
       "securityPrivacyStatus",
       "securityPrivacyWarnings",
+      "pacbwebPrivacy",
       "etpStatus",
-      "ipprotection",
       "cookiesAndSiteData",
       "history",
       "nonTechnicalPrivacy",

@@ -548,6 +548,8 @@ function buildHelpMenu() {
   document.getElementById("feedbackPage").disabled =
     !Services.policies.isAllowed("feedbackCommands");
 
+  document.getElementById("helpSwitchDevice").hidden = true;
+
   document.getElementById("helpSafeMode").disabled =
     !Services.policies.isAllowed("safeMode");
 
@@ -569,7 +571,10 @@ function buildHelpMenu() {
   }
 
   // Enable/disable the "Report Web Forgery" menu item.
-  if (typeof gSafeBrowsing != "undefined") {
+  if (
+    typeof gSafeBrowsing != "undefined" &&
+    Services.prefs.getBoolPref("browser.safebrowsing.phishing.enabled")
+  ) {
     gSafeBrowsing.setReportPhishingMenu();
   }
 }

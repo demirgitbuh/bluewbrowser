@@ -4,6 +4,8 @@
 
 import { XPCOMUtils } from "resource://gre/modules/XPCOMUtils.sys.mjs";
 
+export const DEFAULT_ACCENT = "#39b8f5";
+
 const PREF_MODE = "pacbweb.theme.mode";
 const PREF_ACCENT = "pacbweb.theme.accent";
 const PREF_BLACK = "pacbweb.theme.black";
