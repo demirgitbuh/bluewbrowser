@@ -1,4 +1,5 @@
 # Shared by every compiled PacBWeb build.
+. "$topsrcdir/browser/config/mozconfigs/pacbweb/branding"
 ac_add_options --enable-project=browser
 ac_add_options --enable-bootstrap
 ac_add_options --enable-release

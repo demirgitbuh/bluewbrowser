@@ -1,0 +1,4 @@
+<!-- This Source Code Form is subject to the terms of the Mozilla Public
+   - License, v. 2.0. If a copy of the MPL was not distributed with this
+   - file, You can obtain one at http://mozilla.org/MPL/2.0/. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M112 16h200l104 104v344a32 32 0 0 1-32 32H112a32 32 0 0 1-32-32V48a32 32 0 0 1 32-32z" fill="#FFFFFF" stroke="#8FA3B5" stroke-width="12"/><path d="M312 16v72a32 32 0 0 0 32 32h72z" fill="#C9D6E0"/><rect x="136" y="300" width="224" height="112" rx="28" fill="#5CC8FA"/><g fill="none" stroke="#05080B" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><path d="M168 384v-56h16a16 16 0 0 1 0 34h-16M228 328v56h8a28 28 0 0 0 0-56zM304 384v-56h32M304 358h24"/></g></svg>

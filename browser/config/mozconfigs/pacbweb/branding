@@ -1,0 +1,5 @@
+ac_add_options --with-branding=browser/branding/pacbweb
+ac_add_options --with-app-name=pacbweb
+ac_add_options --with-app-basename=PacBWeb
+ac_add_options --with-distribution-id=io.github.demirgitbuh.pacbweb
+export MOZ_APP_REMOTINGNAME=pacbweb
