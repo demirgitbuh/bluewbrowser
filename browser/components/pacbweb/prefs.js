@@ -8,6 +8,11 @@
 // The privacy profiles in PrivacyProfiles.sys.mjs build on these values.
 
 pref("app.feedback.baseURL", "https://github.com/demirgitbuh/pacbweb/issues");
+pref("pacbweb.help.url", "https://github.com/demirgitbuh/pacbweb#readme");
+pref(
+  "browser.backup.template.fallback-download.release",
+  "https://github.com/demirgitbuh/pacbweb/releases"
+);
 
 // Telemetry, studies and remote messages
 pref("datareporting.healthreport.uploadEnabled", false, locked);
@@ -63,6 +68,10 @@ pref("identity.fxaccounts.toolbar.enabled", false, locked);
 pref("signon.firefoxRelay.feature", "disabled", locked);
 pref("signon.management.page.breach-alerts.enabled", false);
 pref("browser.contentblocking.report.lockwise.enabled", false);
+pref("browser.contentblocking.report.monitor.enabled", false, locked);
+pref("browser.contentblocking.report.show_mobile_app", false, locked);
+pref("browser.contentblocking.report.hide_vpn_banner", true, locked);
+pref("browser.referrals.enabled", false, locked);
 pref("browser.preferences.moreFromMozilla", false, locked);
 pref("browser.vpn_promo.enabled", false, locked);
 pref("browser.ipProtection.enabled", false, locked);

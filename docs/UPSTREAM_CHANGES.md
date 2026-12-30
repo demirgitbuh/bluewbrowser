@@ -40,3 +40,4 @@ Every edit to a file that comes from Firefox is listed here with its reason. New
 | `toolkit/components/crashes/CrashManager.in.sys.mjs` | No crash pings; reports older than 180 days are deleted | Same |
 | `browser/modules/ContentCrashHandlers.sys.mjs`, `browser/actors/PluginParent.sys.mjs` | No "submit report" buttons | Same |
 | `build/application.ini.in` | `ServerURL` removed | Same |
+| `browser/base/content/utilityOverlay.js` (`openHelpLink`) | "Get Help" opens the PacBWeb page | Not a Firefox product page |

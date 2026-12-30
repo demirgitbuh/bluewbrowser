@@ -601,5 +601,9 @@ function getHelpLinkURL(aHelpTopic) {
 }
 
 function openHelpLink(aHelpTopic) {
+  if (aHelpTopic == "firefox-help") {
+    openTrustedLinkIn(Services.prefs.getCharPref("pacbweb.help.url"), "tab");
+    return;
+  }
   openTrustedLinkIn(getHelpLinkURL(aHelpTopic), "tab");
 }

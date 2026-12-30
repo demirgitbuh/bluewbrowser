@@ -12,3 +12,6 @@ pref("app.update.url.details", "https://github.com/demirgitbuh/pacbweb/releases"
 pref("app.update.checkInstallTime.days", 2);
 pref("app.update.badgeWaitTime", 0);
 pref("devtools.selfxss.count", 5);
+pref("app.releaseNotesURL", "https://github.com/demirgitbuh/pacbweb/releases");
+pref("app.releaseNotesURL.aboutDialog", "https://github.com/demirgitbuh/pacbweb/releases");
+pref("app.releaseNotesURL.prompt", "https://github.com/demirgitbuh/pacbweb/releases");
