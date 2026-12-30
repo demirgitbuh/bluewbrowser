@@ -15,7 +15,10 @@ MOZ_SRC_FILES += [
     "FirstRun.sys.mjs",
     "PrivacyProfiles.sys.mjs",
     "Theme.sys.mjs",
+    "UBlock.sys.mjs",
 ]
+
+DIRS += ["ublock"]
 
 BROWSER_CHROME_MANIFESTS += ["tests/browser/browser.toml"]
 

@@ -128,3 +128,4 @@ user_pref("browser.search.appDefaultEngine", "");
 user_pref("pacbweb.firstrun.done", true);
 user_pref("pacbweb.theme.mode", "system");
 user_pref("dom.security.https_only_mode", false);
+user_pref("extensions.installDistroAddons", false);
