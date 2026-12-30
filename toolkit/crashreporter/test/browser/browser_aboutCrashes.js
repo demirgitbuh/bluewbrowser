@@ -1,103 +1,74 @@
 add_task(async function test() {
-  const appD = make_fake_appdir();
-  const crD = appD.clone();
+  let appD = make_fake_appdir();
+  let crD = appD.clone();
   crD.append("Crash Reports");
-  const crashes = add_fake_crashes(crD, 5);
-  // sanity check
-  const appDtest = Services.dirsvc.get("UAppData", Ci.nsIFile);
-  ok(appD.equals(appDtest), "directory service provider registered ok");
+  let recent = addPendingCrashreport(crD, Date.now() - 1000);
+  let old = addPendingCrashreport(crD, Date.now() - 2000000);
 
-  await BrowserTestUtils.withNewTab(
-    { gBrowser, url: "about:crashes" },
-    browser => {
-      info("about:crashes loaded");
-      return SpecialPowers.spawn(browser, [crashes], crashes => {
-        const doc = content.document;
-
-        const submitted = doc.getElementById("reportListSubmitted");
-        Assert.ok(
-          !submitted.classList.contains("hidden"),
-          "the submitted crash list is visible"
-        );
-        const unsubmitted = doc.getElementById("reportListUnsubmitted");
-        Assert.ok(
-          unsubmitted.classList.contains("hidden"),
-          "the unsubmitted crash list is hidden"
-        );
-
-        const crashIds = doc.getElementsByClassName("crash-id");
-        Assert.equal(
-          crashIds.length,
-          crashes.length,
-          "about:crashes lists correct number of crash reports"
-        );
-        for (let i = 0; i < crashes.length; i++) {
-          Assert.equal(
-            crashIds[i].textContent,
-            crashes[i].id,
-            i + ": crash ID is correct"
-          );
-        }
-      });
-    }
+  const { CrashSubmit } = ChromeUtils.importESModule(
+    "moz-src:///toolkit/crashreporter/CrashSubmit.sys.mjs"
+  );
+  await Assert.rejects(
+    CrashSubmit.submit(recent.id),
+    /not sent/,
+    "A report cannot be submitted"
   );
 
-  clear_fake_crashes(crD, crashes);
-  const pendingCrash = addPendingCrashreport(crD, Date.now(), { foo: "bar" });
-  const ignoredCrash = addPendingCrashreport(
-    crD,
-    Date.now(),
-    { foo: "baz" },
-    "",
-    true
-  );
-  await BrowserTestUtils.withNewTab(
-    { gBrowser, url: "about:crashes" },
-    browser => {
-      info("about:crashes loaded");
-      return SpecialPowers.spawn(
-        browser,
-        [pendingCrash, ignoredCrash],
-        (pendingCrash, ignoredCrash) => {
-          const doc = content.document;
+  await BrowserTestUtils.withNewTab("about:crashes", async browser => {
+    await SpecialPowers.spawn(
+      browser,
+      [[recent.id, old.id]],
+      async function (ids) {
+        Assert.deepEqual(
+          Array.from(
+            content.document.querySelectorAll("#reports > tr"),
+            row => row.id
+          ),
+          ids,
+          "The reports are listed, newest first"
+        );
+        ok(
+          !content.document.getElementById("reportList").hidden,
+          "The folder and issue actions are shown"
+        );
+      }
+    );
 
-          const submitted = doc.getElementById("reportListSubmitted");
-          Assert.ok(
-            submitted.classList.contains("hidden"),
-            "the submitted crash list is hidden"
-          );
-          const unsubmitted = doc.getElementById("reportListUnsubmitted");
-          Assert.ok(
-            !unsubmitted.classList.contains("hidden"),
-            "the unsubmitted crash list is visible"
-          );
+    await CrashSubmit.prune(new Date(Date.now() - 1000000));
+    let pending = crD.clone();
+    pending.append("pending");
+    let names = (await IOUtils.getChildren(pending.path)).map(path =>
+      PathUtils.filename(path)
+    );
+    ok(
+      names.some(name => name.startsWith(recent.id)),
+      "A recent report is kept"
+    );
+    ok(
+      !names.some(name => name.startsWith(old.id)),
+      "An old report is deleted"
+    );
 
-          const crashIds = doc.getElementsByClassName("crash-id");
-          Assert.equal(
-            crashIds.length,
-            2,
-            "about:crashes lists correct number of crash reports"
-          );
-          const pendingRow = doc.getElementById(pendingCrash.id);
-          Assert.equal(
-            pendingRow.cells[0].textContent,
-            pendingCrash.id,
-            "about:crashes lists pending crash IDs correctly"
-          );
-          const ignoredRow = doc.getElementById(ignoredCrash.id);
-          Assert.equal(
-            ignoredRow.cells[0].textContent,
-            ignoredCrash.id,
-            "about:crashes lists ignored crash IDs correctly"
-          );
-          Assert.ok(
-            ignoredRow.classList.contains("ignored"),
-            "Ignored pending crashes are correctly identified"
-          );
-        }
+    let dialog = BrowserTestUtils.promiseAlertDialogOpen("accept");
+    await SpecialPowers.spawn(browser, [], async function () {
+      let cleared = ContentTaskUtils.waitForEvent(
+        content.document,
+        "CrashReportsCleared"
       );
-    }
-  );
+      content.document.getElementById("clearReports").click();
+      await cleared;
+      ok(
+        !content.document.getElementById("noReports").hidden,
+        "The page says that there are no reports"
+      );
+    });
+    await dialog;
+    is(
+      (await IOUtils.getChildren(pending.path)).length,
+      0,
+      "Every file is deleted"
+    );
+  });
 
   cleanup_fake_appdir();
 });

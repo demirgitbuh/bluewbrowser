@@ -118,3 +118,12 @@ pacbweb-site-repair-undo = Turn protections back on
 ## Site permissions
 
 pacbweb-permission-webgl = Use WebGL 3D graphics
+
+## Crash reports
+
+pacbweb-crashes-local = { -brand-short-name } keeps crash reports on this computer and never sends them. Reports older than 180 days are deleted.
+pacbweb-crashes-none = There are no crash reports.
+pacbweb-crashes-warning = If you want to share a report, look at it first. The memory dump can contain personal data, such as page contents, addresses and passwords. Nothing is attached to the issue for you.
+pacbweb-crashes-folder = Open Folder
+pacbweb-crashes-issue = Open an issue on GitHub
+pacbweb-crashes-delete-description = This deletes every crash report on this computer and cannot be undone.

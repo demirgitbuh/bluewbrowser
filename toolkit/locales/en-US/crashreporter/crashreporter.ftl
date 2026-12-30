@@ -7,6 +7,10 @@ crashreporter-branded-title = { -brand-short-name } Crash Reporter
 crashreporter-apology = We’re Sorry
 crashreporter-crashed-and-restore = { -brand-short-name } had a problem and crashed. We’ll try to restore your tabs and windows when it restarts.
 crashreporter-plea = To help us diagnose and fix the problem, you can send us a crash report.
+crashreporter-local-report = The crash report stays on this computer. Nothing is sent.
+crashreporter-local-warning = If you want to share it, look at it first: the memory dump can contain personal data, such as page contents, addresses and passwords.
+crashreporter-button-open-folder = Open Report Folder
+crashreporter-button-open-issue = Open an Issue on GitHub
 
 crashreporter-information = This application is run after a crash to report the problem to { -vendor-short-name }. It should not be run directly.
 

@@ -35,3 +35,8 @@ Every edit to a file that comes from Firefox is listed here with its reason. New
 | `browser/components/reportbrokensite/ReportBrokenSite.sys.mjs` | The menu item follows `ui.new-webcompat-reporter.enabled` | Reports went to Mozilla |
 | `browser/base/content/utilityOverlay.js`, `browser-menubar.js` | "Switching to a new device" and "Report deceptive site" hidden; help opens the PacBWeb page | Mozilla and Google services |
 | `toolkit/components/nimbus/ExperimentAPI.sys.mjs` | Labs needs `MOZ_NORMANDY` | Labs is part of the disabled experiment system |
+| `toolkit/crashreporter/client/app/src/**`, `toolkit/locales/en-US/crashreporter/crashreporter.ftl` | HTTP, report and ping code deleted; the dialog opens the report folder or a GitHub issue | Crash reports never leave the computer |
+| `toolkit/crashreporter/CrashSubmit.sys.mjs`, `CrashReports.sys.mjs`, `content/crashes.*` | Submission removed, `prune()` added, local-only `about:crashes` | Same |
+| `toolkit/components/crashes/CrashManager.in.sys.mjs` | No crash pings; reports older than 180 days are deleted | Same |
+| `browser/modules/ContentCrashHandlers.sys.mjs`, `browser/actors/PluginParent.sys.mjs` | No "submit report" buttons | Same |
+| `build/application.ini.in` | `ServerURL` removed | Same |

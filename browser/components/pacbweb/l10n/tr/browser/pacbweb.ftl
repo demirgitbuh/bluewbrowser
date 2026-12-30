@@ -118,3 +118,12 @@ pacbweb-site-repair-undo = Korumaları yeniden aç
 ## Site izinleri
 
 pacbweb-permission-webgl = WebGL 3B grafiklerini kullanma
+
+## Çökme raporları
+
+pacbweb-crashes-local = { -brand-short-name } çökme raporlarını bu bilgisayarda tutar, hiçbir yere göndermez. 180 günden eski raporlar silinir.
+pacbweb-crashes-none = Çökme raporu yok.
+pacbweb-crashes-warning = Bir raporu paylaşacaksanız önce içine bakın. Bellek dökümünde sayfa içerikleri, adresler ve parolalar gibi kişisel veriler bulunabilir. GitHub kaydına sizin yerinize hiçbir dosya eklenmez.
+pacbweb-crashes-folder = Klasörü aç
+pacbweb-crashes-issue = GitHub’da sorun kaydı aç
+pacbweb-crashes-delete-description = Bu bilgisayardaki bütün çökme raporları silinir. Bu işlem geri alınamaz.

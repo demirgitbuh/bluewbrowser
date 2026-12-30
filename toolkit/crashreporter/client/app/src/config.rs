@@ -143,8 +143,6 @@ pub struct Config {
     pub restart_command: Option<OsString>,
     /// The arguments to pass if restarting the application.
     pub restart_args: Vec<OsString>,
-    /// The URL to which to send reports.
-    pub report_url: Option<OsString>,
     /// The localized strings to use.
     pub strings: Option<lang::LangStrings>,
     /// The log target.
@@ -209,7 +207,6 @@ impl Config {
             .filter(|s| !s.is_empty())
             .collect();
 
-        self.report_url = std::env::var_os(ekey!("URL"));
 
         let mut args = std::env::args_os()
             // skip program name
@@ -263,13 +260,6 @@ impl Config {
                     .arg("path", extra_file.display().to_string())
                     .get()
             })?;
-
-        // Set report url if not already set.
-        if self.report_url.is_none() {
-            if let Some(url) = extra["ServerURL"].as_str() {
-                self.report_url = Some(url.into());
-            }
-        }
 
         // Set the data dir if not already set.
         // TODO bug 1910736: if we don't need to support VENDOR_KEY and PRODUCT_KEY in the extra
@@ -413,16 +403,6 @@ impl Config {
         self.dump_file = Some(new_dump_file);
 
         Ok(())
-    }
-
-    /// Form the path which signals EOL for a particular version.
-    pub fn version_eol_file(&self, version: &str) -> PathBuf {
-        self.data_dir().join(format!("EndOfLife{version}"))
-    }
-
-    /// Return the path used to store submitted crash ids.
-    pub fn submitted_crash_dir(&self) -> PathBuf {
-        self.data_dir().join("submitted")
     }
 
     /// Delete files related to the crash report.

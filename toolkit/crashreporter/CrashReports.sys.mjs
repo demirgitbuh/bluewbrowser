@@ -10,13 +10,6 @@ export var CrashReports = {
     let reports = {};
     let ignored = [];
 
-    try {
-      // Ignore any non http/https urls
-      if (!/^https?:/i.test(Services.prefs.getCharPref("breakpad.reportURL"))) {
-        return [];
-      }
-    } catch (e) {}
-
     if (this.submittedDir.exists() && this.submittedDir.isDirectory()) {
       let entries = this.submittedDir.directoryEntries;
       while (entries.hasMoreElements()) {

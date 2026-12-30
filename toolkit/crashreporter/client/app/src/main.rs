@@ -31,10 +31,10 @@
 // Use the WINDOWS windows subsystem. This prevents a console window from opening with the
 // application.
 #![cfg_attr(windows, windows_subsystem = "windows")]
+// PacBWeb removes the code that sends reports, which leaves helpers without a caller.
+#![allow(dead_code)]
 
 use crate::std::sync::Arc;
-#[cfg(not(test))]
-use anyhow::Context;
 use config::Config;
 
 // A few macros are defined here to allow use in all submodules via textual scope lookup.
@@ -63,22 +63,15 @@ mod analyze;
 mod async_task;
 mod config;
 mod data;
-mod glean;
 mod lang;
 mod logging;
 mod logic;
 mod memory_test;
-mod net;
 mod prefs;
 mod process;
-mod send_ping;
-mod settings;
 mod std;
 mod thread_bound;
 mod ui;
-
-#[cfg(test)]
-mod test;
 
 fn main() {
     // Determine the mode in which to run. This is very simplistic, but need not be more permissive
@@ -87,8 +80,8 @@ fn main() {
     match ::std::env::args_os().nth(1) {
         Some(s) if s == "--analyze" => analyze::main(),
         Some(s) if s == "--memtest" => memory_test::main(),
-        Some(s) if s == "--send-ping" => send_ping::main(),
-        Some(s) if s == "--ping-cleanup" => send_ping::cleanup_main(),
+        // PacBWeb does not send crash pings.
+        Some(s) if s == "--send-ping" || s == "--ping-cleanup" => (),
         _ => report_main(),
     }
 }
@@ -148,8 +141,6 @@ fn report_main() {
                             "BuildID": "1234",
                             "StackTraces": "{}",
                             "Version": "100.0",
-                            "ServerURL": "https://reports.example",
-                            "TelemetryServerURL": "https://telemetry.example",
                             "TelemetryClientId": "telemetry_client",
                             "TelemetryProfileGroupId": "telemetry_profile_group",
                             "TelemetrySessionId": "telemetry_session",
@@ -159,7 +150,6 @@ fn report_main() {
     // Actual content doesn't matter, aside from the hash that is generated.
     const MOCK_MINIDUMP_FILE: &[u8] = &[1, 2, 3, 4];
     const MOCK_CURRENT_TIME: &str = "2004-11-09T12:34:56Z";
-    const MOCK_REMOTE_CRASH_ID: &str = "8cbb847c-def2-4f68-be9e-000000000000";
 
     // Initialize logging but don't set it in the configuration, so that it won't be redirected to
     // a file (only shown on stderr).
@@ -177,16 +167,6 @@ fn report_main() {
         Command::mock("work_dir/pingsender"),
         Box::new(|_| Ok(crate::std::process::success_output())),
     )
-    .set(
-        Command::mock("curl"),
-        Box::new(|_| {
-            let mut output = crate::std::process::success_output();
-            output.stdout = format!("CrashID={MOCK_REMOTE_CRASH_ID}").into();
-            // Network latency.
-            std::thread::sleep(std::time::Duration::from_secs(2));
-            Ok(output)
-        }),
-    )
     .set(MockFS, mock_files.clone())
     .set(
         crate::std::env::MockCurrentExe,
@@ -201,8 +181,7 @@ fn report_main() {
         )
         .unwrap()
         .into(),
-    )
-    .set(mock::MockHook::new("enable_glean_pings"), false);
+    );
 
     let result = mock.run(|| {
         let mut cfg = Config::new();
@@ -258,21 +237,7 @@ fn try_run(config: &mut Arc<Config>) -> anyhow::Result<bool> {
             extra
         };
 
-        // Initialize glean here since it relies on the data directory (which will not change after
-        // this point). We could potentially initialize it even later (only just before we need
-        // it), however we may use it for more than just the crash ping in the future, in which
-        // case it makes more sense to do it as early as possible.
-        //
-        // When we are testing, glean will already be initialized (if needed).
-        #[cfg(not(test))]
-        let glean_handle = glean::InitOptions::from_config(&config)
-            .init()
-            .context("failed to acquire Glean store")?;
-
-        let report_crash = logic::ReportCrash::new(config.clone(), extra)?;
-        #[cfg(not(test))]
-        let report_crash = report_crash.with_glean_handle(glean_handle);
-        report_crash.run()
+        logic::ReportCrash::new(config.clone(), extra).run()
     }
 }
 

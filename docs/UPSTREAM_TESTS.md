@@ -7,7 +7,16 @@ until it has an entry here.
 | --- | --- |
 | `browser/components/sidebar/tests/browser/browser_sidebar_prefs.js` | Expects the AI chat and synced tabs panels, which PacBWeb removes |
 | `browser/components/migration/tests/browser/browser_permissions.js` | Waits for a telemetry histogram; telemetry is not compiled in |
+| `toolkit/components/crashes/tests/xpcshell/test_crash_manager.js` (`test_main_crash_event_file`) | Expects a crash ping |
 
 `browser/base/content/test/browser-protectionsUI/browser_protectionsUI.js` cannot
 run headless ("openProtectionsPanel cannot be used in headless mode"), so it has
 not been checked yet.
+
+Removed with the code they tested: the crash reporter client's `test.rs`, and
+`browser_aboutCrashesResubmit.js`, `browser_bug471404.js` and
+`browser_clearReports.js` in `toolkit/crashreporter/test/browser`.
+`browser_aboutCrashes.js` now tests the local-only page. The submission tests in
+`browser/modules/test/browser/browser_UnsubmittedCrashHandler.js` and
+`browser/base/content/test/browser-tabcrashed` have not been run and are expected
+to fail for the same reason.

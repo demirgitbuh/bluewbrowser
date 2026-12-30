@@ -126,8 +126,6 @@ export var TabCrashHandler = {
         if (!dumpID) {
           Glean.browserContentCrash.dumpUnavailable.add(1);
         } else if (AppConstants.MOZ_CRASHREPORTER) {
-          this.childMap.set(childID, dumpID);
-
           // If this is a subframe crash, show the crash notification. Only
           // show subframe notifications when there is a minidump available.
           if (subframeCrashItem) {
@@ -408,27 +406,6 @@ export var TabCrashHandler = {
       "browser/contentCrash.ftl"
     );
 
-    let buttons = [
-      {
-        "l10n-id": "crashed-subframe-learnmore-link",
-        popup: null,
-        link: SUBFRAMECRASH_LEARNMORE_URI,
-      },
-      {
-        "l10n-id": "crashed-subframe-submit",
-        popup: null,
-        callback: async () => {
-          if (dumpID) {
-            UnsubmittedCrashHandler.submitReports(
-              [dumpID],
-              lazy.CrashSubmit.SUBMITTED_FROM_CRASH_TAB
-            );
-          }
-          closeAllNotifications();
-        },
-      },
-    ];
-
     notification = await notificationBox.appendNotification(
       value,
       {
@@ -458,7 +435,7 @@ export var TabCrashHandler = {
           }
         },
       },
-      buttons
+      []
     );
 
     let existingItem = this.notificationsMap.get(childID);

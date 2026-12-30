@@ -8,10 +8,8 @@ import { setTimeout } from "resource://gre/modules/Timer.sys.mjs";
 const lazy = {};
 
 ChromeUtils.defineESModuleGetters(lazy, {
-  AsyncShutdown: "resource://gre/modules/AsyncShutdown.sys.mjs",
-  CrashServiceUtils: "resource://gre/modules/CrashService.sys.mjs",
+  CrashSubmit: "moz-src:///toolkit/crashreporter/CrashSubmit.sys.mjs",
   Log: "resource://gre/modules/Log.sys.mjs",
-  Subprocess: "resource://gre/modules/Subprocess.sys.mjs",
 });
 
 /**
@@ -31,138 +29,13 @@ export function dateToDays(date) {
   return Math.floor(date.getTime() / MILLISECONDS_IN_DAY);
 }
 
-// Used by sendGleanPing to sequence calls so that we only have one crash
-// reporter spawned at a time.
-let lastSendPing = Promise.resolve();
-
-/**
- * Send a glean ping with the given reason and annotations.
- *
- * This sends pings through the crashreporter client. The client requires
- * exclusive access to its Glean store, so if there are multiple clients
- * launched, only one will run at a time (the client manages this itself).
- * However, since we know this requirement, this function sequences the
- * submissions so that only one crashreporter client will be spawned at a time.
- *
- * A `sendTelemetry` shutdown blocker is attached to the subprocess spawn,
- * allowing a 1 second period before killing the process.
- *
- * @returns whether the ping was successfully handed to the crashreporter
- * client. This does _not_ mean the ping was submitted to the Glean server, it
- * just means that the client now owns the ping submission process (at least
- * persisted by Glean).
- */
-function sendGleanPing(reason, annotations) {
-  const doSendPing = async () => {
-    // If we're shutting down, return false immediately so that the ping
-    // submission is retried in the future.
-    if (Services.startup.shuttingDown) {
-      return false;
-    }
-
-    const uAppDataPath = Services.dirsvc.get("UAppData", Ci.nsIFile).path;
-    const crashDataPath = PathUtils.join(uAppDataPath, "Crash Reports");
-
-    const process = await lazy.Subprocess.call({
-      command: lazy.CrashServiceUtils.getCrashReporterPath().path,
-      arguments: ["--send-ping", crashDataPath, reason],
-      stderr: "stdout",
-    });
-
-    // If we begin to shutdown, allow 1 second for the process to finish.
-    const blocker = () => process.kill(1000);
-    lazy.AsyncShutdown.sendTelemetry.addBlocker(
-      "CrashManager: submitting Glean crash ping(s)",
-      blocker
-    );
-
-    await process.stdin.write(JSON.stringify(annotations));
-    await process.stdin.close();
-    const { exitCode } = await process.wait();
-
-    if (exitCode !== 0) {
-      let output = "";
-      let s;
-      while ((s = await process.stdout.readString())) {
-        output += s;
-      }
-      console.error(`failed to send ping: ${output}`);
-    }
-    // Flush stdout so any pending data is consumed. process.stdout.close()
-    // should have the same effect, but it doesn't seem to behave well (reporting
-    // that the file is closed).
-    while ((await process.stdout.read()).byteLength) {
-      // We don't need to do anything, just wait for an empty read
-    }
-
-    lazy.AsyncShutdown.sendTelemetry.removeBlocker(blocker);
-
-    // The ping submission code will only return non-zero values on fatal
-    // errors. For example:
-    // - on windows, -9 is returned if the process is killed.
-    // - on unix, SIGKILL returns -9, and SIGTERM returns -15.
-    // - if a panic occurs, 101 is returned.
-    //
-    // The kill/term values are expected if the process is killed (by the
-    // shutdown blocker or otherwise). Panics are not expected. But in either
-    // case, we do not know whether the ping was persisted to the Glean store,
-    // so we should retry submission in the future. There are no non-zero exit
-    // codes that indicate a handled logic error for which we know the Glean
-    // store would have shut down properly.
-    return exitCode === 0;
-  };
-
-  // `Promise.prototype.finally()` will resolve to the prior Promise state, so
-  // we use `.then()`, since we want to sequence calls but return the error
-  // from this `doSendPing()`.
-  return (lastSendPing = lastSendPing.then(doSendPing, doSendPing));
+// PacBWeb does not send crash pings.
+async function sendGleanPing() {
+  return true;
 }
 
-/*
- * Clean up pending Glean pings.
- *
- * We don't care about synchronizing with lastSendPing here because this will
- * only occur once per application session, and the crashreporter already
- * handles its own exclusive locking.
- *
- * Returns whether the crashreporter exited without error.
- */
 async function cleanupPings() {
-  const uAppDataPath = Services.dirsvc.get("UAppData", Ci.nsIFile).path;
-  let profPath;
-  try {
-    profPath = Services.dirsvc.get("ProfD", Ci.nsIFile).path;
-  } catch (e) {
-    // If there is no profile dir, leave the path undefined.
-  }
-  const crashDataPath = PathUtils.join(uAppDataPath, "Crash Reports");
-
-  const args = ["--ping-cleanup", crashDataPath];
-  if (profPath !== undefined) {
-    args.push(profPath);
-  }
-
-  const process = await lazy.Subprocess.call({
-    command: lazy.CrashServiceUtils.getCrashReporterPath().path,
-    arguments: args,
-  });
-
-  const blocker = () => process.kill();
-
-  lazy.AsyncShutdown.profileBeforeChange.addBlocker(
-    "CrashManager: killing ping cleanup process",
-    blocker
-  );
-
-  await process.stdin.close();
-  // This is best-effort: we don't care about failure.
-  const { exitCode } = await process.wait();
-  lazy.AsyncShutdown.profileBeforeChange.removeBlocker(blocker);
-  while ((await process.stdout.read()).byteLength) {
-    // Flush stdout to avoid leaking buffered data.
-  }
-
-  return exitCode === 0;
+  return true;
 }
 
 /**
@@ -514,7 +387,9 @@ CrashManager.prototype = Object.freeze({
       await this.sendUnsubmittedPings();
 
       let offset = this.PURGE_OLDER_THAN_DAYS * MILLISECONDS_IN_DAY;
-      await this.pruneOldCrashes(new Date(Date.now() - offset));
+      let oldest = new Date(Date.now() - offset);
+      await this.pruneOldCrashes(oldest);
+      await lazy.CrashSubmit.prune(oldest);
 
       if (AppConstants.platform !== "android" && !this._disableGleanPing) {
         this._cleanupPingsResult = await cleanupPings().catch(error => {
