@@ -50,6 +50,8 @@
     --button-text-color-primary-active: var(--pacbweb-on-accent);
     --button-text-color: var(--pacbweb-text);
     --link-color: var(--pacbweb-accent);
+    --table-background-color: var(--pacbweb-surface);
+    --table-border-color: var(--pacbweb-border);
     --link-color-hover: var(--color-accent-primary-hover);
     --link-color-active: var(--color-accent-primary-active);
     --focus-outline-color: var(--pacbweb-accent);
@@ -108,7 +110,7 @@
   font-variant-ligatures: none;
 }
 
-:is(menupopup, panel, tooltip, dialog, input, textarea, select, button) {
+:is(menupopup, panel, tooltip, dialog, input, textarea, select, button, table) {
   font-family: var(--pacbweb-font-family);
 }
 

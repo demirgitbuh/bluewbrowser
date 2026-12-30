@@ -1100,7 +1100,7 @@ export class MozTabbrowserTabs extends MozElements.TabsBase {
     for (let child of unpinnedChildren) {
       if (isTab(child) && child.visible) {
         focusableItems.push(child);
-      } else if (isTabGroup(child)) {
+      } else if (isTabGroup(child) && !child.hidden) {
         focusableItems.push(child.labelElement);
 
         let visibleTabsInGroup = child.tabs.filter(tab => tab.visible);
@@ -1138,7 +1138,7 @@ export class MozTabbrowserTabs extends MozElements.TabsBase {
       if (
         !(
           (isTab(child) && child.visible) ||
-          isTabGroup(child) ||
+          (isTabGroup(child) && !child.hidden) ||
           (isSplitViewWrapper(child) && child.visible)
         )
       ) {

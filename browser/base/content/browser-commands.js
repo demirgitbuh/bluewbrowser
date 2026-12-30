@@ -269,6 +269,10 @@ var BrowserCommands = {
             relatedToCurrent,
             resolveOnNewTabCreated: resolve,
           };
+          let container = Workspaces.containerFor(window);
+          if (container && where != "window") {
+            options.userContextId = container;
+          }
           if (!werePassedURL && searchClipboard) {
             let clipboard = readFromClipboard();
             clipboard =

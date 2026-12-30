@@ -124,3 +124,10 @@ customkeys-nav-select-tab-7 = Go to Tab 7
 customkeys-nav-select-tab-8 = Go to Tab 8
 customkeys-nav-select-last-tab = Go to Last Tab
 customkeys-nav-toggle-mute = Mute/Unmute Audio
+
+## PacBWeb
+
+customkeys-category-pacbweb =
+  .heading = PacBWeb
+customkeys-pacbweb-next-workspace = Next Workspace
+customkeys-pacbweb-previous-workspace = Previous Workspace

@@ -41,3 +41,8 @@ Every edit to a file that comes from Firefox is listed here with its reason. New
 | `browser/modules/ContentCrashHandlers.sys.mjs`, `browser/actors/PluginParent.sys.mjs` | No "submit report" buttons | Same |
 | `build/application.ini.in` | `ServerURL` removed | Same |
 | `browser/base/content/utilityOverlay.js` (`openHelpLink`) | "Get Help" opens the PacBWeb page | Not a Firefox product page |
+| `browser/components/tabbrowser/Tabbrowser.sys.mjs` | Closing the last visible tab keeps the window while other workspaces have tabs; its replacement uses the workspace container | Workspaces |
+| `browser/components/tabbrowser/content/tabs.mjs` | A hidden tab group is skipped by keyboard focus and dragging | Workspaces |
+| `browser/base/content/browser-commands.js`, `browser.js` | New tabs open in the workspace container | Workspaces |
+| `browser/base/content/browser-sets.inc.xhtml`, `browser/components/customkeys/CustomKeysParent.sys.mjs`, `browser/locales/en-US/browser/customkeys.ftl` | PacBWeb commands and shortcuts, listed in `about:keyboard` | Editable shortcuts |
+| `browser/base/content/overrides/app-license.html` | PacBWeb, font and uBlock Origin licences | Not a Mozilla binary |

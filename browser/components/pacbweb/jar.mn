@@ -12,3 +12,4 @@ browser.jar:
     content/browser/pacbweb/settings.mjs             (content/settings.mjs)
     content/browser/pacbweb/site-repair.svg          (content/site-repair.svg)
     content/browser/pacbweb/tokens.css               (content/tokens.css)
+    content/browser/pacbweb/workspace-editor.mjs     (content/workspace-editor.mjs)

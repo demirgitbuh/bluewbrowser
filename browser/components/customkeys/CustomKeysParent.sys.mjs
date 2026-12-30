@@ -213,6 +213,10 @@ export class CustomKeysParent extends JSWindowActorParent {
     }
     add(cat, "key_selectLastTab", "customkeys-nav-select-last-tab");
     add(cat, "key_toggleMute", "customkeys-nav-toggle-mute");
+    cat = keys["customkeys-category-pacbweb"] = {};
+    for (let key of ["next-workspace", "previous-workspace"]) {
+      add(cat, `pacbweb-key-${key}`, `customkeys-pacbweb-${key}`);
+    }
 
     return keys;
   }

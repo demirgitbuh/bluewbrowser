@@ -76,6 +76,7 @@ const lazy = XPCOMUtils.declareLazy({
   UrlbarProviderOpenTabs:
     "moz-src:///browser/components/urlbar/UrlbarProviderOpenTabs.sys.mjs",
   UrlbarUtils: "moz-src:///browser/components/urlbar/UrlbarUtils.sys.mjs",
+  Workspaces: "moz-src:///browser/components/pacbweb/Workspaces.sys.mjs",
   webrtcUI: "resource:///modules/webrtcUI.sys.mjs",
 });
 
@@ -6628,6 +6629,9 @@ export class Tabbrowser {
    * @returns {boolean}
    */
   get #shouldCloseWindowWithLastTab() {
+    if (lazy.Workspaces.hasHiddenTabs(this.documentGlobal)) {
+      return false;
+    }
     return (
       !this.documentGlobal.toolbar.visible ||
       Services.prefs.getBoolPref("browser.tabs.closeWindowWithLastTab")
@@ -6862,6 +6866,7 @@ export class Tabbrowser {
     if (newTab) {
       this.addTrustedTab(this.documentGlobal.BROWSER_NEW_TAB_URL, {
         skipAnimation: true,
+        userContextId: lazy.Workspaces.containerFor(this.documentGlobal),
         // In the event that insertAfterCurrent is set and the current tab is
         // inside a group that is being closed we want to avoid creating the
         // new tab inside that group.
@@ -7411,7 +7416,9 @@ export class Tabbrowser {
     if (
       !remoteBrowser.#beginRemoveTab(aOtherTab, {
         adoptedByTab: aOurTab,
-        closeWindowWithLastTab: true,
+        closeWindowWithLastTab: !lazy.Workspaces.hasHiddenTabs(
+          aOtherTab.documentGlobal
+        ),
       })
     ) {
       return false;

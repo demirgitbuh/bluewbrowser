@@ -3,6 +3,11 @@ category browser-before-ui-startup moz-src:///browser/components/pacbweb/Theme.s
 category browser-before-ui-startup moz-src:///browser/components/pacbweb/FirstRun.sys.mjs FirstRun.init
 category browser-before-ui-startup moz-src:///browser/components/pacbweb/UBlock.sys.mjs UBlock.init
 category browser-before-ui-startup moz-src:///browser/components/pacbweb/SiteRepair.sys.mjs SiteRepair.init
+category browser-before-ui-startup moz-src:///browser/components/pacbweb/Motion.sys.mjs Motion.init
+category browser-before-ui-startup moz-src:///browser/components/pacbweb/Workspaces.sys.mjs Workspaces.init
+category browser-window-delayed-startup moz-src:///browser/components/pacbweb/Motion.sys.mjs Motion.addToWindow
+category browser-window-delayed-startup moz-src:///browser/components/pacbweb/Workspaces.sys.mjs Workspaces.addToWindow
+category browser-window-delayed-startup moz-src:///browser/components/pacbweb/WorkspacesUI.sys.mjs WorkspacesUI.addToWindow
 category browser-window-delayed-startup moz-src:///browser/components/pacbweb/SiteRepair.sys.mjs SiteRepair.addToWindow
 category browser-idle-startup moz-src:///browser/components/pacbweb/PasswordHint.sys.mjs PasswordHint.init
 category browser-idle-startup moz-src:///browser/components/pacbweb/FirstRun.sys.mjs FirstRun.showWizard

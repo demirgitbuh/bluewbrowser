@@ -13,11 +13,14 @@ JAR_MANIFESTS += ["jar.mn"]
 
 MOZ_SRC_FILES += [
     "FirstRun.sys.mjs",
+    "Motion.sys.mjs",
     "PasswordHint.sys.mjs",
     "PrivacyProfiles.sys.mjs",
     "SiteRepair.sys.mjs",
     "Theme.sys.mjs",
     "UBlock.sys.mjs",
+    "Workspaces.sys.mjs",
+    "WorkspacesUI.sys.mjs",
 ]
 
 DIRS += ["ublock"]

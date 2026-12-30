@@ -134,3 +134,44 @@ pacbweb-primary-password-message = Your passwords are saved on this computer. Wi
 pacbweb-primary-password-button =
     .label = Set a primary password…
     .accesskey = p
+
+## Workspaces
+
+pacbweb-workspaces =
+    .aria-label = Workspaces
+# Variables:
+#   $name (String) - The name the user gave the workspace.
+pacbweb-workspace-button =
+    .tooltiptext = { $name }
+    .aria-label = { $name }
+pacbweb-workspace-button-first =
+    .tooltiptext = Main
+    .aria-label = Main
+# Variables:
+#   $name (String) - The name the user gave the workspace.
+pacbweb-workspace-item =
+    .label = { $name }
+pacbweb-workspace-item-first =
+    .label = Main
+pacbweb-workspace-first-name = Main
+pacbweb-workspace-add =
+    .tooltiptext = New workspace
+    .aria-label = New workspace
+pacbweb-workspace-edit =
+    .label = Edit workspace…
+pacbweb-workspace-move-back =
+    .label = Move back
+pacbweb-workspace-move-forward =
+    .label = Move forward
+pacbweb-workspace-delete =
+    .label = Delete workspace, keep its tabs
+pacbweb-workspace-move-tab =
+    .label = Move to workspace
+pacbweb-workspace-new-title = New workspace
+pacbweb-workspace-edit-title = Edit workspace
+pacbweb-workspace-container =
+    .label = Open new tabs in
+pacbweb-workspace-no-container =
+    .label = No container
+pacbweb-workspace-save = Save
+pacbweb-workspace-cancel = Cancel
