@@ -18,6 +18,7 @@ MOZ_SRC_FILES += [
     "PasswordHint.sys.mjs",
     "PrivacyProfiles.sys.mjs",
     "SiteRepair.sys.mjs",
+    "SplitLayout.sys.mjs",
     "Theme.sys.mjs",
     "UBlock.sys.mjs",
     "Workspaces.sys.mjs",

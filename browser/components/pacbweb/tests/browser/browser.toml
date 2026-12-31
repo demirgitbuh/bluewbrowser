@@ -9,6 +9,8 @@ support-files = ["head.js"]
 
 ["browser_site_repair.js"]
 
+["browser_split_layout.js"]
+
 ["browser_workspaces.js"]
 
 ["browser_workspaces_ui.js"]

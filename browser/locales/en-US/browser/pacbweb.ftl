@@ -205,3 +205,25 @@ pacbweb-palette-theme-dark = Theme: dark
 pacbweb-palette-theme-light = Theme: light
 pacbweb-palette-theme-black = Theme: pure black
 pacbweb-palette-theme-system = Theme: follow the system
+
+## Split view
+
+pacbweb-split-add =
+    .label = Add another site
+pacbweb-split-add-tab =
+    .label = Add to split view
+pacbweb-split-columns =
+    .label = Side by side
+pacbweb-split-rows =
+    .label = One above the other
+pacbweb-split-grid =
+    .label = Grid
+pacbweb-split-close-all =
+    .label = Close all tabs
+pacbweb-split-handle =
+    .aria-label = Resize split view tabs
+# Variables:
+#   $label (String): the title of the tab
+#   $index (Number): the position of the tab in the split view
+#   $total (Number): the number of tabs in the split view
+pacbweb-split-tab-label = { $label }, Split view, { $index } of { $total }

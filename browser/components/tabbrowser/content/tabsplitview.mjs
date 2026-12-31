@@ -182,6 +182,17 @@ export class MozTabSplitViewWrapper extends MozXULElement {
           this.remove();
         }
 
+        const removed = this.#tabs.filter(tab => tab.splitview !== this);
+        if (removed.length && this.tabs.length > 1) {
+          gBrowser.tabpanels.removeTabsFromSplitview(
+            removed.filter(tab => !tab.splitview)
+          );
+          this.#tabs = this.tabs;
+          if (this.hasActiveTab) {
+            this.#activate();
+          }
+        }
+
         if (
           this.tabs.length == 1 &&
           mutations.some(mutation => mutation.removedNodes.length == 1)
@@ -455,11 +466,12 @@ export class MozTabSplitViewWrapper extends MozXULElement {
    *   The trigger method for reversing tabs. Used for telemetry.
    */
   reverseTabs(trigger = null) {
-    const [firstTab, secondTab] = this.#tabs;
     this.#shouldMoveAllTabsAtOnce = false;
-    gBrowser.moveTabBefore(secondTab, firstTab);
+    for (const tab of this.#tabs.slice(1)) {
+      gBrowser.moveTabBefore(tab, this.tabs[0]);
+    }
     this.#shouldMoveAllTabsAtOnce = true;
-    this.#tabs = [secondTab, firstTab];
+    this.#tabs = this.#tabs.toReversed();
     if (this.hasActiveTab) {
       gBrowser.showSplitViewPanels(this.#tabs);
       updateUrlbarButton.arm();

@@ -83,11 +83,17 @@ var BrowserCommands = {
   },
 
   addTabSplitView() {
+    if (gBrowser.selectedTab?.splitview) {
+      const { SplitLayout } = ChromeUtils.importESModule(
+        "moz-src:///browser/components/pacbweb/SplitLayout.sys.mjs"
+      );
+      SplitLayout.add(gBrowser.selectedTab.splitview);
+      return;
+    }
     if (
       !gBrowser.selectedTab ||
       gBrowser.selectedTab.hidden ||
-      gBrowser.selectedTab.pinned ||
-      gBrowser.selectedTab.splitview
+      gBrowser.selectedTab.pinned
     ) {
       return;
     }

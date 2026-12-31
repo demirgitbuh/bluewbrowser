@@ -940,7 +940,11 @@ add_task(
       testPageUrl
     );
 
-    gBrowser.addTabSplitView([tab1, tab2]);
+    // A split view holds up to four tabs.
+    const extraTabs = [1, 2].map(() =>
+      BrowserTestUtils.addTab(gBrowser, "about:blank", { skipAnimation: true })
+    );
+    gBrowser.addTabSplitView([tab1, tab2, ...extraTabs]);
     gBrowser.selectedTab = tab1;
 
     const contextMenu = document.getElementById("contentAreaContextMenu");
@@ -959,7 +963,7 @@ add_task(
     ok(openLinkInSplitViewItem, "Open Link in Split View menu item exists");
     ok(
       !BrowserTestUtils.isVisible(openLinkInSplitViewItem),
-      "Open Link in Split View menu item is hidden when current tab is in a split view"
+      "Open Link in Split View menu item is hidden when the split view is full"
     );
 
     let popupHidden = BrowserTestUtils.waitForPopupEvent(contextMenu, "hidden");

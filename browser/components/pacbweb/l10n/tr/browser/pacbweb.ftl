@@ -201,3 +201,21 @@ pacbweb-palette-theme-dark = Tema: koyu
 pacbweb-palette-theme-light = Tema: açık
 pacbweb-palette-theme-black = Tema: tam siyah
 pacbweb-palette-theme-system = Tema: sisteme uy
+
+## Bölünmüş görünüm
+
+pacbweb-split-add =
+    .label = Bir site daha ekle
+pacbweb-split-add-tab =
+    .label = Bölünmüş görünüme ekle
+pacbweb-split-columns =
+    .label = Yan yana
+pacbweb-split-rows =
+    .label = Alt alta
+pacbweb-split-grid =
+    .label = Izgara
+pacbweb-split-close-all =
+    .label = Tüm sekmeleri kapat
+pacbweb-split-handle =
+    .aria-label = Bölünmüş görünüm sekmelerini boyutlandır
+pacbweb-split-tab-label = { $label }, Bölünmüş görünüm, { $index } / { $total }

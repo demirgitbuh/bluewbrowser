@@ -112,6 +112,14 @@ add_task(async function test_contextMenuMoveTabsToNewSplitView() {
     );
   });
 
+  // A split view holds up to four tabs.
+  const extraTabs = [
+    await addTabAndLoadBrowser(),
+    await addTabAndLoadBrowser(),
+  ];
+  EventUtils.synthesizeMouseAtCenter(tab1, {});
+  [...tabs, ...extraTabs].forEach(t => gBrowser.addToMultiSelectedTabs(t));
+
   let tabToClick = tab3;
   await withTabMenu(
     tabToClick,
@@ -137,6 +145,7 @@ add_task(async function test_contextMenuMoveTabsToNewSplitView() {
       Assert.ok(unsplitTabItem.hidden, "unsplitTabItem is hidden");
     }
   );
+  extraTabs.forEach(t => BrowserTestUtils.removeTab(t));
 
   // Test opening split view from 2 non-consecutive tabs
   let tabContainer = document.getElementById("tabbrowser-arrowscrollbox");

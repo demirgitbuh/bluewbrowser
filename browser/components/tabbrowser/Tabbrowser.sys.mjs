@@ -66,7 +66,10 @@ const lazy = XPCOMUtils.declareLazy({
   TabGroupsToolbarButton:
     "moz-src:///browser/components/tabbrowser/TabGroupsToolbarButton.sys.mjs",
   tabLocalization: () =>
-    new Localization(["browser/tabbrowser.ftl", "branding/brand.ftl"], true),
+    new Localization(
+      ["browser/tabbrowser.ftl", "branding/brand.ftl", "browser/pacbweb.ftl"],
+      true
+    ),
   TabMetrics: "moz-src:///browser/components/tabbrowser/TabMetrics.sys.mjs",
   TabStateFlusher:
     "moz-src:///browser/components/sessionstore/TabStateFlusher.sys.mjs",

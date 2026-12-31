@@ -689,10 +689,16 @@ export class MozTabbrowserTab extends MozElements.MozTab {
         !gBrowser.selectedTab.hidden &&
         Services.prefs.getBoolPref("browser.tabs.splitView.enabled", false) &&
         !this.splitview &&
-        !gBrowser.selectedTab.splitview &&
         !this.pinned &&
         !gBrowser.selectedTab.pinned
       ) {
+        if (gBrowser.selectedTab.splitview) {
+          const { SplitLayout } = ChromeUtils.importESModule(
+            "moz-src:///browser/components/pacbweb/SplitLayout.sys.mjs"
+          );
+          SplitLayout.add(gBrowser.selectedTab.splitview, [this]);
+          return;
+        }
         gBrowser.addTabSplitView([gBrowser.selectedTab, this], {
           insertBefore: gBrowser.selectedTab,
           trigger: "alt_click",
@@ -1099,6 +1105,20 @@ export class MozTabbrowserTab extends MozElements.MozTab {
    */
   updateSplitViewAriaLabel(index) {
     let l10nId = "";
+    if (
+      this.splitview?.tabs.length > 2 ||
+      gBrowser.tabpanels.hasAttribute("pacbweb-split")
+    ) {
+      this.setAttribute(
+        "aria-label",
+        gBrowser.tabLocalization.formatValueSync("pacbweb-split-tab-label", {
+          label: this.getAttribute("label"),
+          index: index + 1,
+          total: this.splitview.tabs.length,
+        })
+      );
+      return;
+    }
     switch (index) {
       case 0:
         l10nId = window.RTL_UI

@@ -20,3 +20,7 @@ Removed with the code they tested: the crash reporter client's `test.rs`, and
 `browser/modules/test/browser/browser_UnsubmittedCrashHandler.js` and
 `browser/base/content/test/browser-tabcrashed` have not been run and are expected
 to fail for the same reason.
+
+`browser_tab_splitview_contextmenu.js` and `browser_tab_splitview_about_opentabs.js`
+in `browser/components/tabbrowser/test/browser/tabs` were changed to expect up to
+four tabs in a split view.

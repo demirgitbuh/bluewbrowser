@@ -47,3 +47,5 @@ Every edit to a file that comes from Firefox is listed here with its reason. New
 | `browser/base/content/browser-sets.inc.xhtml`, `browser/components/customkeys/CustomKeysParent.sys.mjs`, `browser/locales/en-US/browser/customkeys.ftl` | PacBWeb commands and shortcuts, listed in `about:keyboard` | Editable shortcuts |
 | `browser/base/content/overrides/app-license.html` | PacBWeb, font and uBlock Origin licences | Not a Mozilla binary |
 | `toolkit/modules/ShortcutUtils.sys.mjs`, `toolkit/locales/en-US/chrome/global/keys.properties` | A shortcut with the space bar is shown as "Space" | It was shown as an empty name |
+| `browser/components/tabbrowser/content/tabsplitview.mjs`, `toolkit/content/widgets/tabbox.js` | Closing, reversing and ordering work for more than two tabs in a split view | Split view with up to four sites |
+| `browser/components/tabbrowser/content/tab.mjs`, `tab-context-menu.js`, `Tabbrowser.sys.mjs`, `browser/base/content/browser-commands.js`, `nsContextMenu.sys.mjs` | Alt+click, menus and the shortcut add a tab to an existing split view; its label says "2 of 3" | Split view with up to four sites |

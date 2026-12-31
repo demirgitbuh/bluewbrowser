@@ -614,17 +614,23 @@
       if (splitViewTabSelected) {
         // Ensure panels are in the correct DOM order so that focus moves
         // as expected when tabbing across a splitview
-        const firstPanel = document.getElementById(this.splitViewPanels[0]);
-        const secondPanel = document.getElementById(this.splitViewPanels[1]);
-        if (firstPanel && secondPanel) {
-          // Does secondPanel follow firstPanel? Move firstPanel before secondPanel if necessary
+        const panels = this.splitViewPanels.map(id =>
+          document.getElementById(id)
+        );
+        const firstPanel = panels[0];
+        for (let i = panels.length - 2; i >= 0; i--) {
+          const panel = panels[i];
+          const nextPanel = panels[i + 1];
+          // Does nextPanel follow panel? Move panel before nextPanel if necessary
           if (
+            panel &&
+            nextPanel &&
             !(
-              firstPanel.compareDocumentPosition(secondPanel) &
+              panel.compareDocumentPosition(nextPanel) &
               Node.DOCUMENT_POSITION_FOLLOWING
             )
           ) {
-            firstPanel.parentElement.moveBefore(firstPanel, secondPanel);
+            panel.parentElement.moveBefore(panel, nextPanel);
           }
         }
         // Ensure the splitter is in-between the panels

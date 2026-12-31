@@ -33,6 +33,7 @@ ChromeUtils.defineESModuleGetters(lazy, {
   SearchUIUtils: "moz-src:///browser/components/search/SearchUIUtils.sys.mjs",
   SearchUtils: "moz-src:///toolkit/components/search/SearchUtils.sys.mjs",
   ShortcutUtils: "resource://gre/modules/ShortcutUtils.sys.mjs",
+  SplitLayout: "moz-src:///browser/components/pacbweb/SplitLayout.sys.mjs",
   TranslationsParent: "resource://gre/actors/TranslationsParent.sys.mjs",
   TranslationsUtils:
     "chrome://global/content/translations/TranslationsUtils.mjs",
@@ -537,7 +538,9 @@ export class nsContextMenu {
     let showSplitViews = Services.prefs.getBoolPref(
       "browser.tabs.splitView.enabled"
     );
-    let currentTabInSplitView = !!window.gBrowser?.selectedTab?.splitview;
+    let currentSplitView = window.gBrowser?.selectedTab?.splitview;
+    let isSplitViewFull =
+      !!currentSplitView && !lazy.SplitLayout.hasRoom(currentSplitView);
     let showSmartWindow = lazy.AIWindow.isAIWindowEnabled();
     this.showItem("context-openlink", shouldShow && !isWindowPrivate);
     this.showItem(
@@ -565,7 +568,7 @@ export class nsContextMenu {
       "context-openlinkinsplitview",
       shouldShow &&
         showSplitViews &&
-        !currentTabInSplitView &&
+        !isSplitViewFull &&
         !isHiddenTab &&
         !isPinnedTab
     );
@@ -1622,7 +1625,9 @@ export class nsContextMenu {
       inBackground: false,
       resolveOnNewTabCreated: browser => {
         let linkTab = win.gBrowser.getTabForBrowser(browser);
-        if (linkTab && currentTab) {
+        if (linkTab && currentTab?.splitview) {
+          lazy.SplitLayout.add(currentTab.splitview, [linkTab]);
+        } else if (linkTab && currentTab) {
           win.gBrowser.addTabSplitView([currentTab, linkTab], {
             insertBefore: currentTab,
           });

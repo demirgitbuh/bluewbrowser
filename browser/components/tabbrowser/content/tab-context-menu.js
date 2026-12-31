@@ -844,7 +844,7 @@ var TabContextMenu = {
         t.hasAttribute("customizemode")
       );
       contextMoveTabToNewSplitView.disabled =
-        this.contextTabs.length > 2 ||
+        this.contextTabs.length > 4 ||
         pinnedTabs.length ||
         customizeTabs.length;
     }
