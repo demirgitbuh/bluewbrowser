@@ -286,7 +286,7 @@ def generate_module_rc():
 
     # Set the identity field for the Limited Access Feature
     # Must match the Product Name used in limited_access_features.rs
-    lafidentity = "MozillaFirefox"
+    lafidentity = "PacBWeb"
     # lafidentity = "FirefoxBeta"
     # lafidentity = "FirefoxNightly"
 

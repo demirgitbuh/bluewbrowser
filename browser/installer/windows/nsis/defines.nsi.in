@@ -19,7 +19,7 @@
 !endif
 
 # These defines should match application.ini settings
-!define AppName               "Firefox"
+!define AppName               "PacBWeb"
 !define AppVersion            "@APP_VERSION@"
 !define GREVersion            @MOZILLA_VERSION@
 !define AB_CD                 "@AB_CD@"
@@ -29,7 +29,7 @@
 !define MainWindowClass       "MozillaWindowClass"
 !define DialogWindowClass     "MozillaDialogClass"
 !define DDEApplication        "Firefox"
-!define AppRegName            "Firefox"
+!define AppRegName            "PacBWeb"
 !define ToastAumidPrefix      "@MOZ_TOAST_APP_NAME@Toast-"
 
 !define BrandProductName      "Firefox"

@@ -62,7 +62,7 @@
 Function GetProfileDirExisted
   Push $0
   ${GetLocalAppDataFolder} $0
-  ${If} ${FileExists} "$0\Mozilla\Firefox"
+  ${If} ${FileExists} "$0\Mozilla\PacBWeb"
     StrCpy $0 "true"
   ${Else}
     StrCpy $0 "false"

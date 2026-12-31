@@ -327,7 +327,7 @@ Section "-InstallStartCleanup"
   ${InitHashAppModelId} "$INSTDIR" "Software\Mozilla\${AppName}\TaskBarIDs"
 
   ; Clean up old maintenance service logs
-  ${CleanMaintenanceServiceLogs} "Mozilla\Firefox"
+  ${CleanMaintenanceServiceLogs} "Mozilla\PacBWeb"
 
   ${RemoveDeprecatedFiles}
   ${RemovePrecompleteEntries} "false"

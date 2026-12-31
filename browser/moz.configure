@@ -82,7 +82,7 @@ set_config("NSIS_BRANDING_FILES", nsis_branding_files)
 def nsis_sfx_module(target):
     if target.cpu == "aarch64":
         return "other-licenses/7zstub/firefox/7zSD.ARM64.sfx"
-    return "other-licenses/7zstub/firefox/7zSD.Win32.sfx"
+    return "browser/branding/pacbweb/7zSD.sfx"
 
 
 set_config("NSIS_SFX_MODULE", nsis_sfx_module)
