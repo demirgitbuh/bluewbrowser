@@ -208,3 +208,6 @@ pref("pacbweb.newtab.trackers", true);
 pref("pacbweb.newtab.wallpaper", "none");
 
 pref("pacbweb.vim.enabled", false);
+
+// The icons to choose from are Firefox logos, which are not shipped.
+pref("browser.shell.customIcon.enabled", false, locked);
