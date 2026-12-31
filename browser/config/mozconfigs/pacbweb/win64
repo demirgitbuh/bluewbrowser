@@ -1,3 +1,5 @@
 . "$topsrcdir/browser/config/mozconfigs/pacbweb/common"
 ac_add_options --target=x86_64-pc-windows-msvc
 mk_add_options MOZ_OBJDIR=@TOPSRCDIR@/obj-pacbweb-win64
+# The service has the same name as Firefox's, so the two would replace each other.
+ac_add_options --disable-maintenance-service

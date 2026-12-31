@@ -26,12 +26,12 @@
   ],
   "DNS over HTTPS": ["dns.quad9.net", "dns.mullvad.net"],
   "PacBWeb updates": [
-    "github.com",
+    "github.com/demirgitbuh/pacbweb/releases/",
     "objects.githubusercontent.com",
     "release-assets.githubusercontent.com"
   ],
   "Widevine": [
-    "aus5.mozilla.org",
+    "aus5.mozilla.org/update/3/GMP/",
     "update.googleapis.com",
     "redirector.gvt1.com",
     "edgedl.me.gvt1.com",

@@ -33,11 +33,18 @@ export const FirstRun = {
   /** Runs before the first window opens. */
   init() {
     if (!this.isPending) {
+      this._allowAddonLookups();
       return;
     }
     this._manageOfflineStatus = Services.io.manageOfflineStatus;
     Services.io.manageOfflineStatus = false;
     Services.io.offline = true;
+  },
+
+  _allowAddonLookups() {
+    Services.prefs
+      .getDefaultBranch("")
+      .setBoolPref("extensions.getAddons.cache.enabled", true);
   },
 
   async showWizard() {
@@ -61,6 +68,7 @@ export const FirstRun = {
 
   finish() {
     Services.prefs.setBoolPref(PREF_DONE, true);
+    this._allowAddonLookups();
     Services.io.offline = false;
     Services.io.manageOfflineStatus = this._manageOfflineStatus ?? true;
     for (let win of lazy.BrowserWindowTracker.orderedWindows) {

@@ -154,6 +154,9 @@ pref("browser.safebrowsing.provider.google5.updateURL", "", locked);
 pref("browser.safebrowsing.provider.google5.gethashURL", "", locked);
 
 // Background connections
+// FirstRun.sys.mjs turns this on once the setup is done. uBlock Origin is
+// installed before that, which would look it up on addons.mozilla.org.
+pref("extensions.getAddons.cache.enabled", false);
 pref("network.captive-portal-service.enabled", false);
 pref("network.connectivity-service.enabled", false);
 pref("browser.region.network.url", "");

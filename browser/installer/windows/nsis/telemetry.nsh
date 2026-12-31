@@ -46,11 +46,8 @@ FunctionEnd
 ; not used. It also isn't directly tested, since it sends the HTTP request;
 ; prefer putting logic into a Prepare...Ping function.
 Function SendTelemetryPing
+  ; PacBWeb: the ping is never sent.
   Call PrepareTelemetryPing
-
-  ; Send the ping request. This call will block until a response is received,
-  ; but we shouldn't have any windows still open, so we won't jank anything.
-  nsJSON::Set /http ping
 FunctionEnd
 
 ; Fills in the telemetry ping with baseline values common to the full and stub

@@ -54,3 +54,6 @@ Every edit to a file that comes from Firefox is listed here with its reason. New
 | `browser/components/newtab/AboutNewTabRedirector.sys.mjs`, `browser/modules/AboutNewTab.sys.mjs`, `browser/extensions/moz.build`, `browser/components/preferences/config/home-startup.mjs` | `about:newtab` and `about:home` load PacBWeb's page; Firefox's new tab add-on (Activity Stream) is not built | A page that makes no network requests, and less to load at startup |
 | `browser/components/search/content/contentSearchHandoffUI.css` | The search box follows the font and height of the page | Interface font |
 | `toolkit/content/widgets/moz-visual-picker/moz-visual-picker-item.css` | The picker inherits the font | Interface font |
+| `build/application.ini.in`, `build/moz.build` | The update address is a fixed file per platform on PacBWeb's release page | No contact with Mozilla's update server, no version, system or hardware details in the request |
+| `browser/installer/windows/nsis/telemetry.nsh`, `uninstaller.nsi` | The install and uninstall pings are not sent | No telemetry |
+| `toolkit/crashreporter/crash_helper_server/src/logging/env.rs` | The crash helper uses the vendor's folder instead of `mozilla` | Separate profile folder |

@@ -42,11 +42,12 @@ fn guess_user_app_data_dir(custom_dir: Option<OsString>) -> Option<PathBuf> {
         if #[cfg(target_os = "linux")] {
             use std::fs::exists;
 
-            let legacy_data = home_dir.join(".mozilla").join(config::MOZ_APP_NAME);
+            let vendor = config::MOZ_APP_VENDOR.to_lowercase();
+            let legacy_data = home_dir.join(format!(".{vendor}")).join(config::MOZ_APP_NAME);
             let data_path = if std::env::var_os("MOZ_LEGACY_HOME").is_some() || exists(&legacy_data).ok()? {
                 legacy_data
             } else {
-                dirs::config_dir()?.join("mozilla").join(config::MOZ_APP_NAME)
+                dirs::config_dir()?.join(vendor).join(config::MOZ_APP_NAME)
             };
             Some(data_path)
         } else if #[cfg(target_os = "macos")] {

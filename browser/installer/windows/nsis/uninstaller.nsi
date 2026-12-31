@@ -372,11 +372,7 @@ Function un.SendUninstallPing
     ; but this should be rare, and shouldn't affect the collection.
     StrCpy $5 "${TELEMETRY_BASE_URL}/${TELEMETRY_UNINSTALL_PING_NAMESPACE}/$5/${TELEMETRY_UNINSTALL_PING_DOCTYPE}/${AppName}/$InstalledVersion/${UpdateChannel}/$InstalledBuildID?v=4"
 
-    HttpPostFile::Post $6 "Content-Type: application/json$\r$\n" $5
-    ; Pop the result. This could indicate an error if it's something other than
-    ; "success", but we don't have any recovery path here anyway.
-    Pop $5
-
+    ; PacBWeb: the ping is only deleted.
     ${Do}
       Delete $6
 
