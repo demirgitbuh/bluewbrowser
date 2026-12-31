@@ -1,0 +1,117 @@
+# Compiles one target. Called by build.yml.
+name: Compile
+
+on:
+  workflow_call:
+    inputs:
+      target:
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+# Without this, a failure on the left of a pipe is lost.
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  compile:
+    name: compile ${{ inputs.target }}
+    if: github.repository == 'demirgitbuh/pacbweb'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 358
+    env:
+      MOZCONFIG: ${{ github.workspace }}/browser/config/mozconfigs/pacbweb/${{ inputs.target }}
+      MOZBUILD_STATE_PATH: /home/runner/mozbuild
+      DISABLE_TELEMETRY: "1"
+      CCACHE: sccache
+      SCCACHE_DIR: /home/runner/sccache
+      SCCACHE_CACHE_SIZE: 4G
+      SCCACHE_IDLE_TIMEOUT: "0"
+      RUST_VERSION: "1.95.0"
+      L10NBASEDIR: /home/runner/firefox-l10n
+      OBJDIR: obj-pacbweb-${{ inputs.target }}
+    steps:
+      - name: Free disk space
+        run: |
+          df -h / | tee disk-before.txt
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup \
+            /usr/share/swift /opt/hostedtoolcache /usr/local/share/powershell \
+            /usr/local/share/chromium /usr/local/share/boost /opt/google /opt/microsoft \
+            /usr/local/julia* /usr/share/miniconda /opt/az /usr/lib/google-cloud-sdk
+          sudo docker image prune --all --force > /dev/null || true
+          { echo "### ${{ inputs.target }} disk"; echo '```'; cat disk-before.txt; df -h /; nproc; free -h; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          rm disk-before.txt
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Install Rust
+        run: |
+          rustup toolchain install "$RUST_VERSION" --profile minimal
+          rustup default "$RUST_VERSION"
+          if [ "${{ inputs.target }}" = win64 ]; then rustup target add x86_64-pc-windows-msvc; fi
+          rustc --version
+
+      - name: Get the translations
+        run: |
+          git init -q "$L10NBASEDIR"
+          git -C "$L10NBASEDIR" fetch -q --depth 1 \
+            https://github.com/mozilla-l10n/firefox-l10n.git "$(scripts/l10n/prepare.py --revision)"
+          git -C "$L10NBASEDIR" checkout -q FETCH_HEAD
+          rm -rf "$L10NBASEDIR/.git"
+          scripts/l10n/prepare.py "$L10NBASEDIR" > "$RUNNER_TEMP/locales"
+
+      # get_vs.py unpacks the Windows SDK with msiextract.
+      - name: Install msitools
+        if: inputs.target == 'win64'
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -q -y --no-install-recommends msitools
+
+      - name: Restore sccache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: /home/runner/sccache
+          key: sccache-${{ inputs.target }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: sccache-${{ inputs.target }}-
+
+      - name: Configure
+        run: |
+          mkdir -p "$MOZBUILD_STATE_PATH" "$SCCACHE_DIR"
+          ./mach --no-interactive configure
+
+      # Stop early enough to save the compiler cache, so that a rerun resumes.
+      - name: Compile
+        run: |
+          start=$(date +%s)
+          status=0
+          timeout --signal=INT --kill-after=120 310m ./mach --no-interactive build || status=$?
+          { echo "### ${{ inputs.target }} compile"; echo "- exit: $status"; echo "- minutes: $(( ($(date +%s) - start) / 60 ))"; echo '```'; df -h /; du -sh "$OBJDIR" "$SCCACHE_DIR" "$MOZBUILD_STATE_PATH"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          exit "$status"
+
+      - name: Save sccache
+        if: always()
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: /home/runner/sccache
+          key: sccache-${{ inputs.target }}-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Bundle
+        run: |
+          ./mach --no-interactive package-multi-locale --locales en-US $(cat "$RUNNER_TEMP/locales")
+          mkdir out
+          find "$OBJDIR/dist" -maxdepth 1 -type f \( -name '*.en-US.linux-x86_64.tar.*' -o -name '*.en-US.win64.zip' -o -name '*.win64.installer.exe' \) -exec cp -v {} out/ \;
+          ls -la out
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: bundle-${{ inputs.target }}
+          path: out/
+          if-no-files-found: error
+          retention-days: 14
+

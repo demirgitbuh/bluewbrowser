@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- This Source Code Form is subject to the terms of the Mozilla Public
+   - License, v. 2.0. If a copy of the MPL was not distributed with this
+   - file, You can obtain one at http://mozilla.org/MPL/2.0/. -->
+<component type="desktop-application">
+  <id>io.github.demirgitbuh.pacbweb</id>
+  <launchable type="desktop-id">io.github.demirgitbuh.pacbweb.desktop</launchable>
+  <name>PacBWeb</name>
+  <developer id="io.github.demirgitbuh">
+    <name>DemirArch</name>
+  </developer>
+  <summary>Private and light web browser</summary>
+  <summary xml:lang="tr">Gizliliği koruyan, hafif web tarayıcısı</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MPL-2.0</project_license>
+  <description>
+    <p>PacBWeb is a web browser with three privacy profiles, workspaces, vertical tabs, a command palette and tools for web developers. It has no telemetry, no sponsored content and no AI features.</p>
+    <p xml:lang="tr">PacBWeb; üç gizlilik profili, çalışma alanları, dikey sekmeler, komut paleti ve web geliştiricileri için araçlar sunan bir web tarayıcısıdır. Telemetri, sponsorlu içerik ve yapay zekâ özelliği içermez.</p>
+    <p>It is built on the source code of Mozilla Firefox and is not affiliated with Mozilla.</p>
+    <p xml:lang="tr">Mozilla Firefox kaynak kodu üzerine kuruludur, Mozilla ile bağlantısı yoktur.</p>
+  </description>
+  <url type="homepage">https://github.com/demirgitbuh/pacbweb</url>
+  <url type="bugtracker">https://github.com/demirgitbuh/pacbweb/issues</url>
+  <url type="vcs-browser">https://github.com/demirgitbuh/pacbweb</url>
+  <categories>
+    <category>Network</category>
+    <category>WebBrowser</category>
+  </categories>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="@VERSION@" date="@DATE@"/>
+  </releases>
+</component>

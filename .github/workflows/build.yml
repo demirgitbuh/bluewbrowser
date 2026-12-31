@@ -12,6 +12,7 @@ on:
     branches: [pacbweb]
     paths:
       - .github/workflows/build.yml
+      - .github/workflows/compile.yml
       - browser/config/mozconfigs/pacbweb/**
 
 permissions:
@@ -23,106 +24,27 @@ defaults:
     shell: bash
 
 jobs:
-  compile:
-    name: compile ${{ matrix.target }}
-    if: github.repository == 'demirgitbuh/pacbweb'
-    runs-on: ubuntu-24.04
-    timeout-minutes: 358
+  linux64:
+    if: github.repository == 'demirgitbuh/pacbweb' && inputs.target != 'win64'
     concurrency:
-      group: compile-${{ matrix.target }}-${{ github.ref }}
+      group: compile-linux64-${{ github.ref }}
       cancel-in-progress: false
-    strategy:
-      fail-fast: false
-      matrix:
-        target: ${{ (inputs.target == '' || inputs.target == 'all') && fromJSON('["linux64","win64"]') || fromJSON(format('["{0}"]', inputs.target)) }}
-    env:
-      MOZCONFIG: ${{ github.workspace }}/browser/config/mozconfigs/pacbweb/${{ matrix.target }}
-      MOZBUILD_STATE_PATH: /home/runner/mozbuild
-      DISABLE_TELEMETRY: "1"
-      CCACHE: sccache
-      SCCACHE_DIR: /home/runner/sccache
-      SCCACHE_CACHE_SIZE: 4G
-      SCCACHE_IDLE_TIMEOUT: "0"
-      RUST_VERSION: "1.95.0"
-      OBJDIR: obj-pacbweb-${{ matrix.target }}
-    steps:
-      - name: Free disk space
-        run: |
-          df -h / | tee disk-before.txt
-          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup \
-            /usr/share/swift /opt/hostedtoolcache /usr/local/share/powershell \
-            /usr/local/share/chromium /usr/local/share/boost /opt/google /opt/microsoft \
-            /usr/local/julia* /usr/share/miniconda /opt/az /usr/lib/google-cloud-sdk
-          sudo docker image prune --all --force > /dev/null || true
-          { echo "### ${{ matrix.target }} disk"; echo '```'; cat disk-before.txt; df -h /; nproc; free -h; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-          rm disk-before.txt
+    uses: ./.github/workflows/compile.yml
+    with:
+      target: linux64
 
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          fetch-depth: 1
-          persist-credentials: false
-
-      - name: Install Rust
-        run: |
-          rustup toolchain install "$RUST_VERSION" --profile minimal
-          rustup default "$RUST_VERSION"
-          if [ "${{ matrix.target }}" = win64 ]; then rustup target add x86_64-pc-windows-msvc; fi
-          rustc --version
-
-      # get_vs.py unpacks the Windows SDK with msiextract.
-      - name: Install msitools
-        if: matrix.target == 'win64'
-        run: |
-          sudo apt-get update -q
-          sudo apt-get install -q -y --no-install-recommends msitools
-
-      - name: Restore sccache
-        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: /home/runner/sccache
-          key: sccache-${{ matrix.target }}-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: sccache-${{ matrix.target }}-
-
-      - name: Configure
-        run: |
-          mkdir -p "$MOZBUILD_STATE_PATH" "$SCCACHE_DIR"
-          ./mach --no-interactive configure
-
-      # Stop early enough to save the compiler cache, so that a rerun resumes.
-      - name: Compile
-        run: |
-          start=$(date +%s)
-          status=0
-          timeout --signal=INT --kill-after=120 310m ./mach --no-interactive build || status=$?
-          { echo "### ${{ matrix.target }} compile"; echo "- exit: $status"; echo "- minutes: $(( ($(date +%s) - start) / 60 ))"; echo '```'; df -h /; du -sh "$OBJDIR" "$SCCACHE_DIR" "$MOZBUILD_STATE_PATH"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-          exit "$status"
-
-      - name: Save sccache
-        if: always()
-        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: /home/runner/sccache
-          key: sccache-${{ matrix.target }}-${{ github.run_id }}-${{ github.run_attempt }}
-
-      - name: Bundle
-        run: |
-          ./mach --no-interactive package
-          mkdir out
-          find "$OBJDIR/dist" -maxdepth 1 -type f \( -name '*.en-US.linux-x86_64.tar.*' -o -name '*.en-US.win64.zip' \) -exec cp -v {} out/ \;
-          if [ -d "$OBJDIR/dist/install/sea" ]; then cp -v "$OBJDIR"/dist/install/sea/*.exe out/; fi
-          ls -la out
-
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: bundle-${{ matrix.target }}
-          path: out/
-          if-no-files-found: error
-          retention-days: 14
+  win64:
+    if: github.repository == 'demirgitbuh/pacbweb' && inputs.target != 'linux64'
+    concurrency:
+      group: compile-win64-${{ github.ref }}
+      cancel-in-progress: false
+    uses: ./.github/workflows/compile.yml
+    with:
+      target: win64
 
   smoke:
     name: smoke test linux64
-    needs: compile
-    if: ${{ !cancelled() && inputs.target != 'win64' && github.repository == 'demirgitbuh/pacbweb' }}
+    needs: linux64
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -147,8 +69,7 @@ jobs:
 
   network:
     name: network test ${{ matrix.profile }}
-    needs: compile
-    if: ${{ !cancelled() && inputs.target != 'win64' && github.repository == 'demirgitbuh/pacbweb' }}
+    needs: linux64
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     strategy:
@@ -177,8 +98,7 @@ jobs:
 
   privacy:
     name: privacy checks
-    needs: compile
-    if: ${{ !cancelled() && inputs.target != 'win64' && github.repository == 'demirgitbuh/pacbweb' }}
+    needs: linux64
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -194,14 +114,108 @@ jobs:
       - name: Install Mesa
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends libegl1 libgl1 libgl1-mesa-dri libgbm1
+          sudo apt-get install -y --no-install-recommends libegl1 libgl1 libgl1-mesa-dri libgbm1 xvfb
       - name: Check clearing on close and the WebGL permission
         run: |
           mkdir app && tar -xf bundle/*.tar.* -C app --strip-components=1
-          ./mach --no-interactive python scripts/buildcheck/privacy.py "$PWD/app/pacbweb"
+          xvfb-run -a ./mach --no-interactive python scripts/buildcheck/privacy.py "$PWD/app/pacbweb"
       - name: Check the bundled uBlock Origin
         if: ${{ !cancelled() }}
         run: ./mach --no-interactive python scripts/buildcheck/ublock.py "$PWD/app/pacbweb"
       - name: Check the screens panel
         if: ${{ !cancelled() }}
         run: ./mach --no-interactive python scripts/buildcheck/screens.py "$PWD/app/pacbweb"
+      - name: Check the portable profile
+        if: ${{ !cancelled() }}
+        run: python3 scripts/buildcheck/portable.py app
+      - name: Update an old version and refuse bad updates
+        if: ${{ !cancelled() }}
+        run: |
+          ./mach --no-interactive python scripts/update/test_update.py app "$RUNNER_TEMP" \
+            | tee -a "$GITHUB_STEP_SUMMARY"
+
+  packages-linux64:
+    name: Linux packages
+    needs: linux64
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: bundle-linux64
+          path: bundle
+      - name: Install the packaging tools
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -q -y --no-install-recommends \
+            squashfs-tools flatpak flatpak-builder appstream desktop-file-utils
+          flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+          desktop-file-validate scripts/package/linux/pacbweb.desktop
+          printf '<!doctype html><title>Package</title><h1>PacBWeb</h1>' > "$HOME/page.html"
+      - name: AppImage
+        run: |
+          scripts/package/linux.py appimage bundle/*.tar.* out
+          timeout 180 out/*.AppImage --appimage-extract-and-run --headless --no-remote \
+            --profile "$(mktemp -d)" --screenshot "$HOME/appimage.png" "file://$HOME/page.html"
+          test -s "$HOME/appimage.png"
+      - name: Debian package
+        if: ${{ !cancelled() }}
+        run: |
+          scripts/package/linux.py deb bundle/*.tar.* out
+          sudo apt-get install -q -y ./out/*.deb
+          timeout 180 pacbweb --headless --no-remote \
+            --profile "$(mktemp -d)" --screenshot "$HOME/deb.png" "file://$HOME/page.html"
+          test -s "$HOME/deb.png"
+      # The container of flatpak-builder needs user namespaces.
+      - name: Flatpak
+        if: ${{ !cancelled() }}
+        run: |
+          sudo sysctl -q kernel.apparmor_restrict_unprivileged_userns=0
+          scripts/package/linux.py flatpak bundle/*.tar.* out
+          flatpak install --user --noninteractive ./out/*.flatpak
+          cp "$HOME/page.html" "$HOME/Downloads/" 2> /dev/null || { mkdir "$HOME/Downloads"; cp "$HOME/page.html" "$HOME/Downloads/"; }
+          timeout 180 dbus-run-session flatpak run --user --filesystem="$HOME/Downloads" io.github.demirgitbuh.pacbweb \
+            --headless --no-remote --screenshot "$HOME/Downloads/flatpak.png" "file://$HOME/Downloads/page.html"
+          test -s "$HOME/Downloads/flatpak.png"
+      - name: Update package
+        if: ${{ !cancelled() }}
+        run: |
+          scripts/package/updates.py linux-x86_64 bundle/*.tar.* out
+          ls -l out | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ !cancelled() }}
+        with:
+          name: packages-linux64
+          path: out/
+          if-no-files-found: error
+          retention-days: 14
+
+  packages-win64:
+    name: Windows packages
+    needs: win64
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: bundle-win64
+          path: bundle
+      - name: Make the packages
+        run: |
+          scripts/package/updates.py win64 bundle/*.win64.zip out
+          ls -l out | tee -a "$GITHUB_STEP_SUMMARY"
+          ls out/*-setup.exe
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: packages-win64
+          path: out/
+          if-no-files-found: error
+          retention-days: 14

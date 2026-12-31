@@ -435,6 +435,37 @@ static void SaveFileToEnv(const char* name, nsIFile* file) {
 #endif
 }
 
+/**
+ * Keeps the profiles in PacBWeb-data, next to the application folder, if that
+ * folder has a file named pacbweb-portable. They may not depend on the path of
+ * the application, because the folder can move to another place.
+ */
+static void UsePortableData(nsIFile* aAppDir) {
+  nsCOMPtr<nsIFile> marker;
+  bool exists = false;
+  if (NS_FAILED(aAppDir->Clone(getter_AddRefs(marker))) ||
+      NS_FAILED(marker->AppendNative("pacbweb-portable"_ns)) ||
+      NS_FAILED(marker->Exists(&exists)) || !exists) {
+    return;
+  }
+
+  nsCOMPtr<nsIFile> data;
+  if (NS_FAILED(aAppDir->GetParent(getter_AddRefs(data))) || !data ||
+      NS_FAILED(data->AppendNative("PacBWeb-data"_ns))) {
+    return;
+  }
+  (void)data->Create(nsIFile::DIRECTORY_TYPE, 0700);
+  SaveFileToEnv("MOZ_APP_DATA", data);
+
+  nsCOMPtr<nsIFile> localData;
+  if (NS_SUCCEEDED(data->Clone(getter_AddRefs(localData))) &&
+      NS_SUCCEEDED(localData->AppendNative("Local"_ns))) {
+    (void)localData->Create(nsIFile::DIRECTORY_TYPE, 0700);
+    SaveFileToEnv("MOZ_LOCAL_APP_DATA", localData);
+  }
+  SaveToEnv("MOZ_LEGACY_PROFILES=1");
+}
+
 static bool gIsExpectedExit = false;
 
 void MozExpectedExit() { gIsExpectedExit = true; }
@@ -4890,6 +4921,8 @@ int XREMain::XRE_mainInit(bool* aExitFlag) {
 
   rv = mDirProvider.Initialize(mAppData->directory, mAppData->xreDirectory);
   if (NS_FAILED(rv)) return 1;
+
+  UsePortableData(mDirProvider.GetGREDir());
 
   if (EnvHasValue("MOZ_CRASHREPORTER")) {
     mAppData->flags |= NS_XRE_ENABLE_CRASH_REPORTER;

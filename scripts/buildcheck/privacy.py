@@ -14,6 +14,7 @@
 
 import http.server
 import json
+import os
 import sys
 import threading
 import time
@@ -56,7 +57,11 @@ Services.perms.addFromPrincipal(
 );
 """
 
-WEBGL = "return !!document.createElement('canvas').getContext('webgl');"
+WEBGL = """
+const canvas = document.createElement("canvas");
+canvas.addEventListener("webglcontextcreationerror", e => dump(e.statusMessage + "\\n"));
+return !!canvas.getContext("webgl");
+"""
 
 ADD_FRAME = """
 const [url, resolve] = arguments;
@@ -97,7 +102,7 @@ def check(name, actual, expected):
 def start(binary, profile):
     marionette = Marionette(
         bin=binary,
-        headless=True,
+        headless="DISPLAY" not in os.environ,
         prefs={
             "pacbweb.firstrun.done": True,
             "pacbweb.privacy.profile": profile,

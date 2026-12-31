@@ -1,0 +1,59 @@
+# Built in CI from the Linux bundle, see scripts/package/linux.py. For Flathub,
+# replace the source by the address and the SHA-256 of a released bundle.
+id: io.github.demirgitbuh.pacbweb
+runtime: org.freedesktop.Platform
+runtime-version: '25.08'
+sdk: org.freedesktop.Sdk
+base: org.mozilla.firefox.BaseApp
+base-version: '25.08'
+command: pacbweb
+separate-locales: false
+build-options:
+  strip: false
+  no-debuginfo: true
+finish-args:
+  # The sandbox of the browser needs the syscalls of a developer app.
+  - --allow=devel
+  - --share=ipc
+  - --share=network
+  - --socket=pulseaudio
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --socket=pcsc
+  - --socket=cups
+  - --persist=.demirarch
+  - --env=DICPATH=/usr/share/hunspell
+  - --filesystem=xdg-download:rw
+  - --filesystem=/run/udev:ro
+  # Import from other browsers, never written to
+  - --filesystem=~/.mozilla:ro
+  - --filesystem=~/.librewolf:ro
+  - --filesystem=~/.zen:ro
+  - --filesystem=xdg-config/google-chrome:ro
+  - --filesystem=xdg-config/microsoft-edge:ro
+  - --filesystem=xdg-config/BraveSoftware:ro
+  - --device=all
+  - --talk-name=org.freedesktop.FileManager1
+  - --talk-name=org.a11y.Bus
+  - --talk-name=org.gtk.vfs.*
+  - --system-talk-name=org.freedesktop.NetworkManager
+  - --own-name=org.mpris.MediaPlayer2.firefox.*
+  - --own-name=org.mozilla.pacbweb.*
+modules:
+  - name: pacbweb
+    buildsystem: simple
+    build-commands:
+      - mkdir -p /app/lib
+      - cp -a pacbweb /app/lib/pacbweb
+      - echo flatpak > /app/lib/pacbweb/is-packaged-app
+      - install -Dm755 launcher.sh /app/bin/pacbweb
+      - install -Dm644 pacbweb.desktop /app/share/applications/io.github.demirgitbuh.pacbweb.desktop
+      - sed -i 's/^Icon=.*/Icon=io.github.demirgitbuh.pacbweb/' /app/share/applications/io.github.demirgitbuh.pacbweb.desktop
+      - install -Dm644 pacbweb.metainfo.xml /app/share/metainfo/io.github.demirgitbuh.pacbweb.metainfo.xml
+      - >-
+        for size in 16 32 48 64 128; do
+        install -Dm644 pacbweb/browser/chrome/icons/default/default$size.png
+        /app/share/icons/hicolor/${size}x$size/apps/io.github.demirgitbuh.pacbweb.png; done
+    sources:
+      - type: dir
+        path: files

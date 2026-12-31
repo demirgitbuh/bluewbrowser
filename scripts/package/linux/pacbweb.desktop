@@ -1,0 +1,28 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=PacBWeb
+GenericName=Web Browser
+GenericName[tr]=Web Tarayıcısı
+Comment=Browse the web privately
+Comment[tr]=Web'de gizliliğiniz korunarak gezinin
+Keywords=Internet;WWW;Browser;Web;Explorer;
+Keywords[tr]=Internet;WWW;Tarayıcı;Web;İnternet;
+Exec=pacbweb %u
+Icon=pacbweb
+Terminal=false
+StartupNotify=true
+StartupWMClass=pacbweb
+Categories=Network;WebBrowser;
+MimeType=application/json;application/pdf;application/rdf+xml;application/rss+xml;application/x-xpinstall;application/xhtml+xml;application/xml;audio/flac;audio/ogg;audio/webm;image/avif;image/gif;image/jpeg;image/png;image/svg+xml;image/webp;text/html;text/xml;video/ogg;video/webm;x-scheme-handler/http;x-scheme-handler/https;x-scheme-handler/mailto;
+Actions=new-window;new-private-window;
+
+[Desktop Action new-window]
+Name=New Window
+Name[tr]=Yeni Pencere
+Exec=pacbweb --new-window %u
+
+[Desktop Action new-private-window]
+Name=New Private Window
+Name[tr]=Yeni Gizli Pencere
+Exec=pacbweb --private-window %u

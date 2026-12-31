@@ -44,10 +44,12 @@ const [widths, resolve] = arguments;
         global?.documentURI.spec == url &&
         global.osPid > 0 &&
         Math.round(
-          browser.getBoundingClientRect().width / browser.fullZoom
+          browser.getBoundingClientRect().width /
+            // browser.fullZoom is another value while a phone is emulated.
+            browser.browsingContext.fullZoom
         );
     }
-    if (Object.values(shown).every(Boolean)) {
+    if (Object.entries(widths).every(([id, width]) => Math.abs(shown[id] - width) < 3)) {
       break;
     }
     await new Promise(r => setTimeout(r, 100));

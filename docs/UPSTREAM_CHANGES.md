@@ -58,7 +58,7 @@ Every edit to a file that comes from Firefox is listed here with its reason. New
 | `browser/installer/windows/nsis/telemetry.nsh`, `uninstaller.nsi` | The install and uninstall pings are not sent | No telemetry |
 | `toolkit/crashreporter/crash_helper_server/src/logging/env.rs` | The crash helper uses the vendor's folder instead of `mozilla` | Separate profile folder |
 | `browser/app/moz.build`, `browser/app/splash.rc`, `browser/components/shell/jar.mn` | The alternative browser icons are not built in | They are Firefox logos |
-| `browser/installer/windows/nsis/defines.nsi.in`, `uninstaller.nsi` | Help addresses point to PacBWeb's page | Brand |
+| `browser/installer/windows/nsis/` (`defines.nsi.in`, `installer.nsi`, `uninstaller.nsi`, `uninstaller_helpers.nsh`, `install_dir_helpers.nsh`), `browser/components/shell/WindowsDefaultBrowser.cpp`, `browser/components/ReinstallCheck.sys.mjs` | Registry keys, shortcuts and file types are named PacBWeb; help addresses point to PacBWeb's page | The installer and uninstaller would touch an installed Firefox |
 | `browser/components/screenshots/` (`screenshots-preview.html`, `.mjs`, `ScreenshotsUtils.sys.mjs`, `ScreenshotsOverlayChild.sys.mjs`, `overlay/overlay.css`), `browser/actors/ScreenshotsComponentChild.sys.mjs`, `browser/components/DesktopActorRegistry.sys.mjs` | An "Edit" button for a selected area, and drawing tools in the preview | Screenshot editor |
 | `browser/components/sidebar/sidebar-main.mjs` | The menu of a site's button in the sidebar | Sites in the sidebar |
 | `toolkit/modules/PopupNotifications.sys.mjs` | A site in the sidebar can show its permission questions | Sites in the sidebar |
@@ -73,3 +73,13 @@ Every edit to a file that comes from Firefox is listed here with its reason. New
 | `devtools/client/definitions.js` | Adds the panels from `DevToolsPanels.sys.mjs` | API, JSON, local servers and screens panels |
 | `dom/base/nsFrameLoader.cpp` | The screens panel may show pages, like the console and the network panel | Screens panel |
 | `browser/components/tabbrowser/TabUnloader.sys.mjs` | Asks `LowMemory.sys.mjs` whether a tab has to be kept | Pinned tabs, forms, downloads and split views are not unloaded |
+| `toolkit/mozapps/update/updater/moz.build` | Uses PacBWeb's certificate in place of Mozilla's | Only updates that PacBWeb signed are applied |
+| `toolkit/mozapps/update/UpdateService.sys.mjs` | Asks for updates without cookies | The updates are on github.com, where the user may be signed in |
+| `toolkit/xre/nsAppRunner.cpp` | Keeps the profiles next to the application if there is a file named `pacbweb-portable` | Portable package |
+| `browser/base/content/aboutDialog.js`, `browser/components/preferences/config/about-firefox.mjs` | Show the version of PacBWeb before that of Firefox | Versions |
+| `browser/app/module.ver`, `browser/app/nsBrowserApp.cpp`, `config/create_rc.py` | Name and company in the Windows file properties and in start errors | Brand |
+| `browser/branding/branding-common.mozbuild`, `browser/installer/package-manifest.in` | The tile manifest has the name of the program | Windows only reads it under that name |
+| `browser/installer/package-manifest.in` | `pingsender` is not packaged | No telemetry |
+| `browser/components/shell/content/confused_fox.pdf` | A copy of `blank.pdf` | Mozilla's mascot |
+| `browser/moz.configure`, `browser/installer/windows/app.tag`, `stub.tag` | The installer uses PacBWeb's `7zSD.sfx` and title | Brand |
+| `browser/components/preferences/preferences.js` | A group for add-ons without a signature | Off by default, with a warning |
