@@ -137,6 +137,8 @@ pref("pdfjs.enableAltText", false, locked);
 
 // Google Safe Browsing needs an API key and contacts Google.
 // uBlock Origin's lists block malicious sites instead.
+// The settings page explains this choice itself.
+pref("browser.preferences.config_warning.warningSafeBrowsing.dismissed", true);
 pref("browser.safebrowsing.malware.enabled", false, locked);
 pref("browser.safebrowsing.phishing.enabled", false, locked);
 pref("browser.safebrowsing.blockedURIs.enabled", false, locked);

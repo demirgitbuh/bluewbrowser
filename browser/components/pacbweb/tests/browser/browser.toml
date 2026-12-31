@@ -7,6 +7,8 @@ support-files = ["head.js"]
 
 ["browser_interface_font.js"]
 
+["browser_motion.js"]
+
 ["browser_newtab.js"]
 
 ["browser_password_hint.js"]

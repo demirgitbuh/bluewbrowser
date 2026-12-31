@@ -268,3 +268,12 @@
   max-width: calc(var(--tab-max-width) * 2);
 }
 /* stylelint-enable stylelint-plugin-mozilla/use-design-tokens */
+
+/* Motion.sys.mjs moves the tabs with transforms. */
+#tabbrowser-tabs[orient="horizontal"] {
+  --tab-width-transition: transform 0s;
+}
+
+.closing-tabs-spacer {
+  transition: none !important;
+}

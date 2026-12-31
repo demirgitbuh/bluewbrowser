@@ -107,6 +107,8 @@
 /* The system font shorthands in global-shared.css reset the family. */
 :root:root:root {
   --pacbweb-font-family: "JetBrains Mono", monospace;
+  --sidebar-motion-duration-exit: 180ms;
+  --sidebar-panel-content-motion-duration-fade: 180ms;
   font-family: var(--pacbweb-font-family);
   font-variant-ligatures: none;
 }

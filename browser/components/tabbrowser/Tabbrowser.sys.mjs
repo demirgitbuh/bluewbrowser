@@ -3788,8 +3788,6 @@ export class Tabbrowser {
    * @param {number} [options.initialBrowsingContextGroupId]
    *   Browsing context group to create the tab's browser in, which can
    *   place it in the same process as another window.
-   * @param {boolean} [options.skipAnimation]
-   *   Skip the tab opening animation.
    * @param {boolean} [options.skipBackgroundNotify]
    *   Don't draw attention to the tab when it wants to be selected while
    *   loading in the background.
@@ -3858,7 +3856,6 @@ export class Tabbrowser {
       referrerInfo,
       relatedToCurrent,
       initialBrowsingContextGroupId,
-      skipAnimation,
       skipBackgroundNotify,
       tabGroup,
       triggeringPrincipal,
@@ -3921,11 +3918,10 @@ export class Tabbrowser {
     // When overflowing, new tabs are scrolled into view smoothly, which
     // doesn't go well together with the width and height transitions. So we
     // skip the transition in that case.
-    let animate =
-      !skipAnimation &&
-      !pinned &&
-      !this.tabContainer.overflowing &&
-      !this.documentGlobal.gReduceMotion;
+    //
+    // PacBWeb: Motion.sys.mjs moves the tabs instead, without a layout for each
+    // frame.
+    let animate = false;
 
     let uriInfo = this.#determineURIToLoad(uriString, createLazyBrowser);
     let { uri, uriIsAboutBlank, lazyBrowserURI } = uriInfo;
@@ -6488,6 +6484,8 @@ export class Tabbrowser {
       metricsContext,
     } = {}
   ) {
+    // PacBWeb: see addTab.
+    animate = false;
     if (UserInteraction.running("browser.tabs.opening", this.documentGlobal)) {
       UserInteraction.finish("browser.tabs.opening", this.documentGlobal);
     }
