@@ -5,6 +5,7 @@
 """Make the update files of a release and sign them.
 
     scripts/update/make_release.py KEY.pem FOLDER
+    scripts/update/make_release.py --without-updates FOLDER
 
 FOLDER holds the packages. Unsigned update packages, *.unsigned.mar, are
 replaced by signed ones. The browser looks for these files on the page of the
@@ -13,6 +14,9 @@ latest release:
     update-*.xml          what Firefox's updater asks for, one for each system
     packages.json, .sig   the newest AppImage, see PackageUpdates.sys.mjs
     SHA256SUMS
+
+Without updates only SHA256SUMS is written. Such a release is for trying the
+packages: a browser from it never updates itself.
 """
 
 import hashlib
@@ -44,10 +48,24 @@ def openssl(*args):
     ).stdout
 
 
+def write_sums(folder):
+    lines = [
+        f"{hashlib.sha256(file.read_bytes()).hexdigest()}  {file.name}\n"
+        for file in sorted(folder.iterdir())
+        if file.name != "SHA256SUMS"
+    ]
+    (folder / "SHA256SUMS").write_text("".join(lines))
+
+
 def main():
     if len(sys.argv) != 3:
         sys.exit(__doc__)
     key, folder = sys.argv[1], Path(sys.argv[2])
+    if key == "--without-updates":
+        for file in [*folder.glob("build-*.json"), *folder.glob("*.unsigned.mar")]:
+            file.unlink()
+        write_sums(folder)
+        return
     public = openssl("pkey", "-in", key, "-pubout", "-outform", "PEM")
     certified = openssl("x509", "-inform", "DER", "-in", CERTIFICATE, "-noout", "-pubkey")
     encoded = "".join(public.decode().splitlines()[1:-1])
@@ -99,12 +117,7 @@ def main():
     signature = openssl("dgst", "-sha384", "-sign", key, packages)
     (folder / "packages.json.sig").write_bytes(signature)
 
-    lines = [
-        f"{hashlib.sha256(file.read_bytes()).hexdigest()}  {file.name}\n"
-        for file in sorted(folder.iterdir())
-        if file.name != "SHA256SUMS"
-    ]
-    (folder / "SHA256SUMS").write_text("".join(lines))
+    write_sums(folder)
 
 
 if __name__ == "__main__":

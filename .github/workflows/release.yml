@@ -1,0 +1,102 @@
+name: PacBWeb release
+
+# Collects the packages of a build in a draft release. Publishing it is left to
+# the maintainer.
+
+on:
+  workflow_dispatch:
+    inputs:
+      run:
+        description: Number of the "PacBWeb build" run whose packages are released
+        required: true
+
+permissions: {}
+
+defaults:
+  run:
+    shell: bash
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  draft:
+    if: github.repository == 'demirgitbuh/pacbweb' && github.ref == 'refs/heads/pacbweb'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      actions: read
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      RUN: ${{ inputs.run }}
+    steps:
+      - name: Check the build
+        id: build
+        run: |
+          [[ $RUN =~ ^[0-9]+$ ]]
+          gh api "repos/$GH_REPO/actions/runs/$RUN" > run.json
+          jq -e '.conclusion == "success" and .head_branch == "pacbweb" and .event != "pull_request"
+            and .path == ".github/workflows/build.yml" and .head_repository.full_name == env.GH_REPO' run.json
+          echo "commit=$(jq -r .head_sha run.json)" >> "$GITHUB_OUTPUT"
+      # The certificate has to be the one that was built in.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ steps.build.outputs.commit }}
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Download the packages
+        run: |
+          gh run download "$RUN" --name packages-linux64 --dir release
+          gh run download "$RUN" --name packages-win64 --dir release
+      - name: Sign the updates
+        id: sign
+        env:
+          KEY: ${{ secrets.PACBWEB_UPDATE_KEY }}
+        run: |
+          name=$(openssl x509 -inform DER -in browser/branding/pacbweb/update.der -noout -subject)
+          if [[ $name == *placeholder* ]]; then
+            scripts/update/make_release.py --without-updates release
+            echo "updates=no" >> "$GITHUB_OUTPUT"
+          elif [ -z "$KEY" ]; then
+            echo "The secret PACBWEB_UPDATE_KEY is missing." >&2
+            exit 1
+          else
+            umask 077
+            printf '%s\n' "$KEY" > "$RUNNER_TEMP/key.pem"
+            umask 022
+            trap 'shred -u "$RUNNER_TEMP/key.pem"' EXIT
+            scripts/update/make_release.py "$RUNNER_TEMP/key.pem" release
+            echo "updates=yes" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Write the draft
+        env:
+          UPDATES: ${{ steps.sign.outputs.updates }}
+          COMMIT: ${{ steps.build.outputs.commit }}
+        run: |
+          version=$(sed -n 's/.*PACBWEB_VERSION = "\([0-9.]*\)".*/\1/p' browser/components/pacbweb/Version.sys.mjs)
+          test -n "$version"
+          title="PacBWeb $version"
+          if [ "$UPDATES" = no ]; then
+            title="$title - test build, do not publish"
+            {
+              echo "> **Do not publish this draft.** It was built without PacBWeb's update key, so browsers installed from it could never update themselves."
+              echo
+              cat "docs/releases/$version.md"
+            } > notes.md
+          else
+            cp "docs/releases/$version.md" notes.md
+          fi
+          ls -l release | tee -a "$GITHUB_STEP_SUMMARY"
+          if draft=$(gh release view "v$version" --json isDraft --jq .isDraft 2> /dev/null); then
+            if [ "$draft" != true ]; then
+              echo "v$version is published already and is not changed." >&2
+              exit 1
+            fi
+            gh release edit "v$version" --draft --title "$title" --notes-file notes.md --target "$COMMIT"
+            gh release upload "v$version" release/* --clobber
+          else
+            gh release create "v$version" release/* --draft --title "$title" --notes-file notes.md --target "$COMMIT"
+          fi
