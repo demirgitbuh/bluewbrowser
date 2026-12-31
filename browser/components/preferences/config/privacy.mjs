@@ -896,11 +896,6 @@ SettingGroupManager.registerGroups({
         l10nId: "preferences-doh-radio-group",
         options: [
           {
-            id: "dohRadioDefault",
-            value: "default",
-            l10nId: "preferences-doh-radio-default",
-          },
-          {
             id: "dohRadioCustom",
             value: "custom",
             l10nId: "preferences-doh-radio-custom",

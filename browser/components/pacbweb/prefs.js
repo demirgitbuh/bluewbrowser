@@ -224,3 +224,13 @@ pref("browser.shell.customIcon.enabled", false, locked);
 pref("browser.migrate.pacbweb.enabled", false);
 pref("browser.migrate.librewolf.enabled", true);
 pref("browser.migrate.zen.enabled", true);
+
+// Encrypted DNS is the user's choice (5 is off by choice), never a rollout.
+pref("network.trr.mode", 5);
+pref("doh-rollout.enabled", false, locked);
+pref("doh-rollout.trr-selection.enabled", false, locked);
+pref("doh-rollout.provider-steering.enabled", false, locked);
+pref(
+  "doh-rollout.provider-list",
+  '[{"UIName":"Quad9","uri":"https://dns.quad9.net/dns-query"},{"UIName":"Mullvad","uri":"https://dns.mullvad.net/dns-query"}]'
+);

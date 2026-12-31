@@ -199,3 +199,6 @@ jobs:
         run: |
           mkdir app && tar -xf bundle/*.tar.* -C app --strip-components=1
           ./mach --no-interactive python scripts/buildcheck/privacy.py "$PWD/app/pacbweb"
+      - name: Check the bundled uBlock Origin
+        if: ${{ !cancelled() }}
+        run: ./mach --no-interactive python scripts/buildcheck/ublock.py "$PWD/app/pacbweb"

@@ -31,7 +31,7 @@ Every edit to a file that comes from Firefox is listed here with its reason. New
 | `browser/modules/SitePermissions.sys.mjs`, `browser/themes/shared/notification-icons.css` | `webgl` permission with a Fluent label | Lets a site use WebGL in the Maximum profile |
 | `browser/themes/shared/browser-shared.css` | Imports `pacbweb/browser.css` | Styles for PacBWeb's own browser elements |
 | `browser/themes/shared/preferences/preferences.css` | Canvas colour override removed | The PacBWeb palette applies to the settings |
-| `browser/components/preferences/config/privacy.mjs`, `appearance.mjs` | Load `pacbweb/settings.mjs`; Safe Browsing and Relay groups replaced or removed | Privacy profile and theme settings; Safe Browsing is off |
+| `browser/components/preferences/config/privacy.mjs`, `appearance.mjs` | Load `pacbweb/settings.mjs`; Safe Browsing and Relay groups replaced or removed; no "Default" choice for encrypted DNS, which leaves the provider to Mozilla's rollout | Privacy profile and theme settings; Safe Browsing is off |
 | `browser/components/sidebar/browser-sidebar.js`, `SidebarManager.sys.mjs` | Synced tabs follow `identity.fxaccounts.enabled`; AI chat and synced tabs are not default tools | No Mozilla account or AI |
 | `browser/components/reportbrokensite/ReportBrokenSite.sys.mjs` | The menu item follows `ui.new-webcompat-reporter.enabled` | Reports went to Mozilla |
 | `browser/base/content/utilityOverlay.js`, `browser-menubar.js` | "Switching to a new device" and "Report deceptive site" hidden; help opens the PacBWeb page | Mozilla and Google services |

@@ -18,6 +18,8 @@ run-if = ["os == 'linux'"]
 
 ["browser_password_hint.js"]
 
+["browser_dns_settings.js"]
+
 ["browser_downloads.js"]
 support-files = ["slow_file.sjs"]
 
