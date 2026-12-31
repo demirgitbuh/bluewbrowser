@@ -4,3 +4,4 @@ ac_add_options --with-app-basename=PacBWeb
 ac_add_options --with-distribution-id=io.github.demirgitbuh.pacbweb
 export MOZ_APP_REMOTINGNAME=pacbweb
 ac_add_options --without-crashreporter-url
+ac_add_options --enable-update-channel=release

@@ -190,6 +190,11 @@ jobs:
         with:
           name: bundle-linux64
           path: bundle
+      # Runners have no graphics driver, so WebGL needs a software one.
+      - name: Install Mesa
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libegl1 libgl1 libgl1-mesa-dri libgbm1
       - name: Check clearing on close and the WebGL permission
         run: |
           mkdir app && tar -xf bundle/*.tar.* -C app --strip-components=1
