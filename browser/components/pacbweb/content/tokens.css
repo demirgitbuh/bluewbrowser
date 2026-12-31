@@ -8,7 +8,8 @@
 @font-face {
   font-family: "JetBrains Mono";
   src: url("chrome://browser/content/pacbweb/fonts/JetBrainsMono.ttf") format("truetype");
-  font-weight: 100 var(--font-weight-bold);
+  /* stylelint-disable-next-line stylelint-plugin-mozilla/use-design-tokens */
+  font-weight: 100 800;
 }
 
 :root {

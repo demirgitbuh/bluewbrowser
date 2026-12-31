@@ -32,8 +32,8 @@ export class WorkspaceEditor extends ContainerEditor {
     option("0", node =>
       doc.l10n.setAttributes(node, "pacbweb-workspace-no-container")
     );
-    for (let { userContextId, name } of this.containers) {
-      option(String(userContextId), node => node.setAttribute("label", name));
+    for (let { userContextId, name: label } of this.containers) {
+      option(String(userContextId), node => node.setAttribute("label", label));
     }
     this._container.value = String(this.identity.userContextId ?? 0);
     this.form.append(this._container);

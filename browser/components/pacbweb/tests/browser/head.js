@@ -3,6 +3,10 @@
 
 "use strict";
 
+const { Workspaces } = ChromeUtils.importESModule(
+  "moz-src:///browser/components/pacbweb/Workspaces.sys.mjs"
+);
+
 function clearWorkspaces() {
   Services.prefs.clearUserPref("pacbweb.workspaces.list");
 }

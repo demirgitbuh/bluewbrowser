@@ -19,7 +19,7 @@ ChromeUtils.defineESModuleGetters(lazy, {
 
 /**
  * @typedef {object} Workspace
- * @property {string} id
+ * @property {string} id A UUID, or "default".
  * @property {string} name Empty for the first workspace until it is renamed.
  * @property {string} icon A ContextualIdentityService icon name.
  * @property {string} color A ContextualIdentityService color name.
@@ -105,8 +105,8 @@ export const Workspaces = {
   /**
    * Moves a workspace to another position in the list.
    *
-   * @param id
-   * @param index
+   * @param {string} id
+   * @param {number} index
    */
   move(id, index) {
     let list = this.list;
@@ -120,7 +120,7 @@ export const Workspaces = {
   /**
    * Deletes a workspace. Its tabs go to the one before it, or the first.
    *
-   * @param id
+   * @param {string} id
    */
   remove(id) {
     let list = this.list;
@@ -149,7 +149,7 @@ export const Workspaces = {
   },
 
   /**
-   * @param win
+   * @param {Window} win
    * @returns {string} The id of the workspace the window shows.
    */
   active(win) {
@@ -158,7 +158,7 @@ export const Workspaces = {
   },
 
   /**
-   * @param tab
+   * @param {MozTabbrowserTab} tab
    * @returns {string} The id of the workspace the tab belongs to.
    */
   of(tab) {
@@ -167,8 +167,8 @@ export const Workspaces = {
   },
 
   /**
-   * @param win
-   * @param id
+   * @param {Window} win
+   * @param {string} id
    * @returns {MozTabbrowserTab[]} The unpinned tabs of a workspace.
    */
   tabs(win, id) {
@@ -178,7 +178,7 @@ export const Workspaces = {
   },
 
   /**
-   * @param win
+   * @param {Window} win
    * @returns {number} The container for new tabs, 0 for none.
    */
   containerFor(win) {
@@ -201,7 +201,7 @@ export const Workspaces = {
    * Whether closing the last visible tab would also close tabs of other
    * workspaces, which the user does not see.
    *
-   * @param win
+   * @param {Window} win
    */
   hasHiddenTabs(win) {
     return (
@@ -326,8 +326,8 @@ export const Workspaces = {
   /**
    * Shows another workspace and the tab that was last used in it.
    *
-   * @param win
-   * @param id
+   * @param {Window} win
+   * @param {string} id
    */
   switchTo(win, id) {
     let state = this._windows.get(win);
@@ -365,8 +365,8 @@ export const Workspaces = {
   /**
    * Moves tabs, and the split views they are part of, to a workspace.
    *
-   * @param tabs
-   * @param id
+   * @param {MozTabbrowserTab[]} tabs
+   * @param {string} id
    */
   moveTabs(tabs, id) {
     if (!tabs.length || !this.get(id)) {

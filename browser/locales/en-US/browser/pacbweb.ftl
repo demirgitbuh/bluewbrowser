@@ -175,3 +175,33 @@ pacbweb-workspace-no-container =
     .label = No container
 pacbweb-workspace-save = Save
 pacbweb-workspace-cancel = Cancel
+
+## Command palette
+
+pacbweb-palette-menu =
+    .label = Command palette…
+pacbweb-palette =
+    .aria-label = Command palette
+pacbweb-palette-input =
+    .placeholder = Search tabs, pages, settings and commands
+    .aria-label = Search tabs, pages, settings and commands
+pacbweb-palette-results =
+    .aria-label = Results
+pacbweb-palette-empty = Nothing found
+pacbweb-palette-type-tab = Tab
+pacbweb-palette-type-workspace = Workspace
+pacbweb-palette-type-command = Command
+pacbweb-palette-type-setting = Setting
+pacbweb-palette-type-bookmark = Bookmark
+pacbweb-palette-type-history = History
+pacbweb-palette-shortcuts = Keyboard shortcuts
+pacbweb-palette-new-workspace = New workspace
+pacbweb-palette-toggle-layout = Switch between vertical and horizontal tabs
+pacbweb-palette-duplicate-tab = Duplicate this tab
+pacbweb-palette-pin-tab = Pin this tab
+pacbweb-palette-unpin-tab = Unpin this tab
+pacbweb-palette-mute-tab = Mute or unmute this tab
+pacbweb-palette-theme-dark = Theme: dark
+pacbweb-palette-theme-light = Theme: light
+pacbweb-palette-theme-black = Theme: pure black
+pacbweb-palette-theme-system = Theme: follow the system

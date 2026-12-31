@@ -69,8 +69,8 @@ export const WorkspacesUI = {
   },
 
   /**
-   * @param win
-   * @param workspace
+   * @param {Window} win
+   * @param {Workspace} workspace
    * @returns {Promise<string>} The name to show for a workspace.
    */
   async nameOf(win, workspace) {
@@ -257,8 +257,8 @@ export const WorkspacesUI = {
   /**
    * Opens the form for a new workspace, or for the one with the given id.
    *
-   * @param win
-   * @param id
+   * @param {Window} win
+   * @param {string} id
    */
   async openEditor(win, id = null) {
     let { WorkspaceEditor } = ChromeUtils.importESModule(

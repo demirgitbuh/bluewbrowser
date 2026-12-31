@@ -52,8 +52,8 @@ export const Motion = {
   /**
    * Fades an element in while it slides into place. Input is not blocked.
    *
-   * @param element
-   * @param transform
+   * @param {Element} element
+   * @param {string} transform
    */
   enter(element, transform = "translateY(6px)") {
     if (!element || this.isReduced(element.documentGlobal)) {

@@ -170,6 +170,9 @@ export var ShortcutUtils = {
    */
   getKeyString(keyCode, keyAttribute) {
     let key = "";
+    if (!keyCode && keyAttribute == " ") {
+      keyCode = "VK_SPACE";
+    }
     if (keyCode) {
       keyCode = keyCode.toUpperCase();
       if (AppConstants.platform == "macosx") {

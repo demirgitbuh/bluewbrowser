@@ -269,6 +269,9 @@ var BrowserCommands = {
             relatedToCurrent,
             resolveOnNewTabCreated: resolve,
           };
+          let { Workspaces } = ChromeUtils.importESModule(
+            "moz-src:///browser/components/pacbweb/Workspaces.sys.mjs"
+          );
           let container = Workspaces.containerFor(window);
           if (container && where != "window") {
             options.userContextId = container;

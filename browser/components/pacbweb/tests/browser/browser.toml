@@ -1,6 +1,8 @@
 [DEFAULT]
 support-files = ["head.js"]
 
+["browser_command_palette.js"]
+
 ["browser_firstrun.js"]
 
 ["browser_password_hint.js"]

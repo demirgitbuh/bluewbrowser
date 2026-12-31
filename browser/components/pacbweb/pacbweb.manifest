@@ -8,6 +8,7 @@ category browser-before-ui-startup moz-src:///browser/components/pacbweb/Workspa
 category browser-window-delayed-startup moz-src:///browser/components/pacbweb/Motion.sys.mjs Motion.addToWindow
 category browser-window-delayed-startup moz-src:///browser/components/pacbweb/Workspaces.sys.mjs Workspaces.addToWindow
 category browser-window-delayed-startup moz-src:///browser/components/pacbweb/WorkspacesUI.sys.mjs WorkspacesUI.addToWindow
+category browser-window-delayed-startup moz-src:///browser/components/pacbweb/CommandPalette.sys.mjs CommandPalette.addToWindow
 category browser-window-delayed-startup moz-src:///browser/components/pacbweb/SiteRepair.sys.mjs SiteRepair.addToWindow
 category browser-idle-startup moz-src:///browser/components/pacbweb/PasswordHint.sys.mjs PasswordHint.init
 category browser-idle-startup moz-src:///browser/components/pacbweb/FirstRun.sys.mjs FirstRun.showWizard

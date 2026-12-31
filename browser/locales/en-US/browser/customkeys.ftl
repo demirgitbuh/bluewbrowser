@@ -129,5 +129,6 @@ customkeys-nav-toggle-mute = Mute/Unmute Audio
 
 customkeys-category-pacbweb =
   .heading = PacBWeb
+customkeys-pacbweb-command-palette = Command Palette
 customkeys-pacbweb-next-workspace = Next Workspace
 customkeys-pacbweb-previous-workspace = Previous Workspace

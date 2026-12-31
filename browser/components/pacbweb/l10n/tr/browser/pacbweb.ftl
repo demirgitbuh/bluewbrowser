@@ -171,3 +171,33 @@ pacbweb-workspace-no-container =
     .label = Kapsayıcı yok
 pacbweb-workspace-save = Kaydet
 pacbweb-workspace-cancel = Vazgeç
+
+## Komut paleti
+
+pacbweb-palette-menu =
+    .label = Komut paleti…
+pacbweb-palette =
+    .aria-label = Komut paleti
+pacbweb-palette-input =
+    .placeholder = Sekme, sayfa, ayar ve komut ara
+    .aria-label = Sekme, sayfa, ayar ve komut ara
+pacbweb-palette-results =
+    .aria-label = Sonuçlar
+pacbweb-palette-empty = Sonuç yok
+pacbweb-palette-type-tab = Sekme
+pacbweb-palette-type-workspace = Çalışma alanı
+pacbweb-palette-type-command = Komut
+pacbweb-palette-type-setting = Ayar
+pacbweb-palette-type-bookmark = Yer imi
+pacbweb-palette-type-history = Geçmiş
+pacbweb-palette-shortcuts = Klavye kısayolları
+pacbweb-palette-new-workspace = Yeni çalışma alanı
+pacbweb-palette-toggle-layout = Dikey ve yatay sekmeler arasında geç
+pacbweb-palette-duplicate-tab = Bu sekmeyi çoğalt
+pacbweb-palette-pin-tab = Bu sekmeyi sabitle
+pacbweb-palette-unpin-tab = Bu sekmenin sabitlemesini kaldır
+pacbweb-palette-mute-tab = Bu sekmenin sesini kapat veya aç
+pacbweb-palette-theme-dark = Tema: koyu
+pacbweb-palette-theme-light = Tema: açık
+pacbweb-palette-theme-black = Tema: tam siyah
+pacbweb-palette-theme-system = Tema: sisteme uy

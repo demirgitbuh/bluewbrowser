@@ -62,7 +62,7 @@
     appearance: none;
     margin: 0;
     padding: var(--space-small);
-    border-radius: var(--pacbweb-radius-control);
+    border-radius: var(--border-radius-medium);
     color: inherit;
 
     > .toolbarbutton-icon {
@@ -101,6 +101,7 @@
 .pacbweb-workspace-icon {
   list-style-image: var(--identity-icon);
   -moz-context-properties: fill;
+  /* stylelint-disable-next-line stylelint-plugin-mozilla/use-design-tokens */
   fill: var(--identity-color, var(--identity-icon-color));
 }
 

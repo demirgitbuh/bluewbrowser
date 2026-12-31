@@ -1,0 +1,108 @@
+/* This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
+
+/* The palette has its own size and place. */
+/* stylelint-disable stylelint-plugin-mozilla/use-design-tokens */
+
+#pacbweb-palette {
+  box-sizing: border-box;
+  width: min(640px, 92vw);
+  max-height: min(480px, 72vh);
+  margin: 12vh auto auto;
+  padding: 0;
+  overflow: hidden;
+  color: var(--panel-text-color);
+  background-color: var(--panel-background-color);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-large);
+  box-shadow: 0 16px 48px rgb(0 0 0 / 40%);
+
+  &[open] {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &::backdrop {
+    background-color: rgb(0 0 0 / 30%);
+  }
+}
+
+.pacbweb-palette-input {
+  flex: none;
+  appearance: none;
+  margin: 0;
+  padding: var(--space-large);
+  font-size: var(--font-size-large);
+  color: inherit;
+  background: none;
+  border: none;
+  border-block-end: 1px solid var(--border-color);
+  outline: none;
+
+  &::placeholder {
+    color: var(--text-color-deemphasized);
+    opacity: 1;
+  }
+}
+
+.pacbweb-palette-list {
+  margin: 0;
+  padding: var(--space-small);
+  overflow-y: auto;
+  list-style: none;
+
+  > li {
+    display: grid;
+    grid-template-columns: 16px minmax(0, 2fr) minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--space-medium);
+    padding: var(--space-small) var(--space-medium);
+    border-radius: var(--border-radius-medium);
+
+    &:hover {
+      background-color: var(--pacbweb-hover);
+    }
+
+    &[aria-selected] {
+      background-color: var(--color-accent-primary);
+      color: var(--button-text-color-primary);
+
+      > .pacbweb-palette-detail,
+      > .pacbweb-palette-type {
+        color: inherit;
+      }
+    }
+  }
+}
+
+.pacbweb-palette-icon {
+  width: 16px;
+  height: 16px;
+  -moz-context-properties: fill, stroke;
+  fill: currentColor;
+  stroke: currentColor;
+}
+
+.pacbweb-palette-title,
+.pacbweb-palette-detail {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pacbweb-palette-title.wide {
+  grid-column: span 2;
+}
+
+.pacbweb-palette-detail,
+.pacbweb-palette-type,
+.pacbweb-palette-empty {
+  color: var(--text-color-deemphasized);
+  font-size: var(--font-size-small);
+}
+
+.pacbweb-palette-empty {
+  margin: 0;
+  padding: var(--space-large);
+}

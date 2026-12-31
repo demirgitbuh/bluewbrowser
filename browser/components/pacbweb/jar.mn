@@ -4,6 +4,9 @@
 
 browser.jar:
     content/browser/pacbweb/browser.css              (content/browser.css)
+    content/browser/pacbweb/command.svg              (content/command.svg)
+    content/browser/pacbweb/command-palette.css      (content/command-palette.css)
+    content/browser/pacbweb/command-palette.mjs      (content/command-palette.mjs)
     content/browser/pacbweb/firstrun.css             (content/firstrun.css)
     content/browser/pacbweb/firstrun.mjs             (content/firstrun.mjs)
     content/browser/pacbweb/firstrun.xhtml           (content/firstrun.xhtml)

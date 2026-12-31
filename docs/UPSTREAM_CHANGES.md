@@ -46,3 +46,4 @@ Every edit to a file that comes from Firefox is listed here with its reason. New
 | `browser/base/content/browser-commands.js`, `browser.js` | New tabs open in the workspace container | Workspaces |
 | `browser/base/content/browser-sets.inc.xhtml`, `browser/components/customkeys/CustomKeysParent.sys.mjs`, `browser/locales/en-US/browser/customkeys.ftl` | PacBWeb commands and shortcuts, listed in `about:keyboard` | Editable shortcuts |
 | `browser/base/content/overrides/app-license.html` | PacBWeb, font and uBlock Origin licences | Not a Mozilla binary |
+| `toolkit/modules/ShortcutUtils.sys.mjs`, `toolkit/locales/en-US/chrome/global/keys.properties` | A shortcut with the space bar is shown as "Space" | It was shown as an empty name |
