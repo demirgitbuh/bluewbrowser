@@ -210,7 +210,14 @@ export class ArchiveEncryptionState {
 
     let secrets = JSON.stringify({
       privateKey: await crypto.subtle.exportKey("jwk", keyPair.privateKey),
-      OSKeyStoreSecret: await lazy.OSKeyStore.exportRecoveryPhrase(),
+      // Linux systems without a running keyring have no such secret. It is
+      // only needed for saved cards, which cannot exist without a keyring.
+      OSKeyStoreSecret: await lazy.OSKeyStore.exportRecoveryPhrase().catch(
+        ex => {
+          lazy.logConsole.warn("The keyring is not available", ex);
+          return "";
+        }
+      ),
     });
     let secretsBytes = textEncoder.encode(secrets);
 

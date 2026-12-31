@@ -264,7 +264,11 @@ export class ChromeProfileMigrator extends MigratorBase {
    * @returns {boolean}
    */
   get showsManualPasswordImport() {
-    return AppConstants.platform == "win" && this.constructor.key == "chrome";
+    // Passwords cannot be read on Linux, so a CSV file is asked for.
+    return (
+      AppConstants.platform == "linux" ||
+      (AppConstants.platform == "win" && this.constructor.key == "chrome")
+    );
   }
 
   _keychainServiceName = "Chrome Safe Storage";

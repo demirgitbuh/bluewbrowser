@@ -432,3 +432,17 @@ pacbweb-downloads-rule-remove =
     .aria-label = Remove rule
 pacbweb-downloads-rule-add = Add rule
 pacbweb-downloads-waiting = Waiting
+
+## Import
+
+pacbweb-import-firefox = Firefox
+pacbweb-import-librewolf = LibreWolf
+pacbweb-import-zen = Zen
+
+# Variables:
+#   $browser (String): Name of the browser the passwords come from.
+pacbweb-import-passwords-heading = Import passwords from { $browser }
+pacbweb-import-passwords-open = Open the password manager of that browser and go to its settings.
+pacbweb-import-passwords-export = Export the passwords. You get a CSV file.
+pacbweb-import-passwords-select = Come back here and select that file.
+pacbweb-import-passwords-delete = The file is not encrypted, and { -brand-short-name } does not delete it. Delete it yourself once the import is done.

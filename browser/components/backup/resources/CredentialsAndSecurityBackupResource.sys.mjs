@@ -85,7 +85,15 @@ export class CredentialsAndSecurityBackupResource extends BackupResource {
     ];
 
     if (await IOUtils.exists(AUTOFILL_RECORDS_PATH)) {
-      await this.encryptAutofillData(AUTOFILL_RECORDS_PATH);
+      try {
+        await this.encryptAutofillData(AUTOFILL_RECORDS_PATH);
+      } catch (ex) {
+        // Without a keyring the cards cannot be read, but the addresses can.
+        console.error("Saved cards could not be restored", ex);
+        let records = await IOUtils.readJSON(AUTOFILL_RECORDS_PATH);
+        records.creditCards = [];
+        await IOUtils.writeJSON(AUTOFILL_RECORDS_PATH, records);
+      }
       files.push("autofill-profiles.json");
     }
 

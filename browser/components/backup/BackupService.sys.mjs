@@ -3015,11 +3015,16 @@ export class BackupService extends EventTarget {
           );
     }
 
-    if (decryptor) {
-      await lazy.nativeOSKeyStore.asyncRecoverSecret(
-        BackupService.RECOVERY_OSKEYSTORE_LABEL,
-        decryptor.OSKeyStoreSecret
-      );
+    if (decryptor?.OSKeyStoreSecret) {
+      try {
+        await lazy.nativeOSKeyStore.asyncRecoverSecret(
+          BackupService.RECOVERY_OSKEYSTORE_LABEL,
+          decryptor.OSKeyStoreSecret
+        );
+      } catch (ex) {
+        // There is no keyring here. Everything but saved cards can be restored.
+        lazy.logConsole.warn("The keyring is not available", ex);
+      }
     }
 
     return { isEncrypted };
@@ -3395,9 +3400,11 @@ export class BackupService extends EventTarget {
         // fine to do this even if we were recovering from an unencrypted
         // backup.
         if (recoveryCode) {
-          await lazy.nativeOSKeyStore.asyncDeleteSecret(
-            BackupService.RECOVERY_OSKEYSTORE_LABEL
-          );
+          await lazy.nativeOSKeyStore
+            .asyncDeleteSecret(BackupService.RECOVERY_OSKEYSTORE_LABEL)
+            .catch(ex =>
+              lazy.logConsole.warn("The keyring is not available", ex)
+            );
         }
       }
     } catch (ex) {

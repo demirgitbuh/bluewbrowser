@@ -281,6 +281,20 @@ export class MigrationWizard extends HTMLElement {
             </moz-button-group>
           </div>
 
+          <div name="page-password-file">
+            <h1 data-l10n-id="pacbweb-import-passwords-heading" data-l10n-args='{"browser": ""}' part="header"></h1>
+            <ol>
+              <li data-l10n-id="pacbweb-import-passwords-open"></li>
+              <li data-l10n-id="pacbweb-import-passwords-export"></li>
+              <li data-l10n-id="pacbweb-import-passwords-select"></li>
+            </ol>
+            <p data-l10n-id="pacbweb-import-passwords-delete"></p>
+            <moz-button-group class="buttons" part="buttons">
+              <button class="manual-password-import-skip" data-l10n-id="migration-manual-password-import-skip-button"></button>
+              <button class="manual-password-import-select primary" data-l10n-id="migration-manual-password-import-select-button"></button>
+            </moz-button-group>
+          </div>
+
           <div name="page-safari-permission">
             <h1 data-l10n-id="migration-wizard-selection-header" part="header"></h1>
             <div data-l10n-id="migration-wizard-safari-permissions-sub-header"></div>
@@ -330,6 +344,7 @@ export class MigrationWizard extends HTMLElement {
     if (window.MozXULElement) {
       window.MozXULElement.insertFTLIfNeeded("branding/brand.ftl");
       window.MozXULElement.insertFTLIfNeeded("browser/migrationWizard.ftl");
+      window.MozXULElement.insertFTLIfNeeded("browser/pacbweb.ftl");
     }
     document.l10n.connectRoot(shadow);
 
@@ -455,6 +470,13 @@ export class MigrationWizard extends HTMLElement {
       }
       case MigrationWizardConstants.PAGES.FILE_IMPORT_PROGRESS: {
         this.#onShowingFileImportProgress(state);
+        break;
+      }
+      case MigrationWizardConstants.PAGES.PASSWORD_FILE: {
+        document.l10n.setArgs(
+          this.#shadowRoot.querySelector("div[name='page-password-file'] h1"),
+          { browser: state.browser }
+        );
         break;
       }
       case MigrationWizardConstants.PAGES.NO_BROWSERS_FOUND: {
@@ -688,6 +710,7 @@ export class MigrationWizard extends HTMLElement {
       opt.resourceTypes = migrator.resourceTypes;
       opt.hasPermissions = migrator.hasPermissions;
       opt.permissionsPath = migrator.permissionsPath;
+      opt.needsPasswordFile = migrator.needsPasswordFile;
       opt.brandImage = migrator.brandImage;
 
       let button = opt.shadowRoot.querySelector("button");
@@ -1217,6 +1240,8 @@ export class MigrationWizard extends HTMLElement {
       hasPermissions,
       expandedDetails: this.#expandedDetails,
       autoMigration: false,
+      displayName: panelItem.displayName,
+      needsPasswordFile: panelItem.needsPasswordFile,
     };
   }
 

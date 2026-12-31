@@ -11,6 +11,8 @@ EXTRA_COMPONENTS += [
 
 JAR_MANIFESTS += ["jar.mn"]
 
+MARIONETTE_MANIFESTS += ["tests/marionette/manifest.toml"]
+
 MOZ_SRC_FILES += [
     "actors/PacBWebNewTabChild.sys.mjs",
     "actors/PacBWebNewTabParent.sys.mjs",
@@ -20,9 +22,11 @@ MOZ_SRC_FILES += [
     "actors/PacBWebVimParent.sys.mjs",
     "CommandPalette.sys.mjs",
     "DownloadControl.sys.mjs",
+    "FirefoxImport.sys.mjs",
     "FirstRun.sys.mjs",
     "Motion.sys.mjs",
     "NewTab.sys.mjs",
+    "PacBWebBackupResource.sys.mjs",
     "PasswordHint.sys.mjs",
     "PrivacyProfiles.sys.mjs",
     "ReaderNotes.sys.mjs",
@@ -34,6 +38,10 @@ MOZ_SRC_FILES += [
     "WebPanels.sys.mjs",
     "Workspaces.sys.mjs",
     "WorkspacesUI.sys.mjs",
+]
+
+EXTRA_JS_MODULES.backgroundtasks += [
+    "BackgroundTask_pacbweb_read_logins.sys.mjs",
 ]
 
 DIRS += ["ublock"]

@@ -219,3 +219,8 @@ pref("pacbweb.webPanels.sleepMinutes", 10);
 
 // The icons to choose from are Firefox logos, which are not shipped.
 pref("browser.shell.customIcon.enabled", false, locked);
+
+// Import from other browsers. The name of this browser is not one of them.
+pref("browser.migrate.pacbweb.enabled", false);
+pref("browser.migrate.librewolf.enabled", true);
+pref("browser.migrate.zen.enabled", true);

@@ -1,0 +1,6 @@
+[DEFAULT]
+subsuite = "integration"
+run-if = ["buildapp == 'browser'"]
+prefs = ["security.storage.encryption.sqlite.enabled=false"]
+
+["test_pacbweb_backup.py"]

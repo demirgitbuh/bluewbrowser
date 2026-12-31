@@ -420,3 +420,15 @@ pacbweb-downloads-rule-remove =
     .aria-label = Kuralı kaldır
 pacbweb-downloads-rule-add = Kural ekle
 pacbweb-downloads-waiting = Sırada
+
+## İçe aktarma
+
+pacbweb-import-firefox = Firefox
+pacbweb-import-librewolf = LibreWolf
+pacbweb-import-zen = Zen
+
+pacbweb-import-passwords-heading = { $browser } parolalarını içe aktar
+pacbweb-import-passwords-open = O tarayıcının parola yöneticisini açıp ayarlarına girin.
+pacbweb-import-passwords-export = Parolaları dışa aktarın. Bir CSV dosyası elde edersiniz.
+pacbweb-import-passwords-select = Buraya dönüp o dosyayı seçin.
+pacbweb-import-passwords-delete = Bu dosya şifreli değildir ve { -brand-short-name } onu silmez. İçe aktarma bitince dosyayı kendiniz silin.

@@ -12,6 +12,7 @@ ChromeUtils.defineLazyGetter(lazy, "gFluentStrings", function () {
   return new Localization([
     "branding/brand.ftl",
     "browser/migrationWizard.ftl",
+    "browser/pacbweb.ftl",
   ]);
 });
 
@@ -829,6 +830,7 @@ export class MigrationWizardParent extends JSWindowActorParent {
       lastModifiedDate,
       hasPermissions,
       permissionsPath,
+      needsPasswordFile: migrator.showsManualPasswordImport,
     };
   }
 

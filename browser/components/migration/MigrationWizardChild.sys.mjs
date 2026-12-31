@@ -384,6 +384,12 @@ export class MigrationWizardChild extends JSWindowActorChild {
             .CHROME_WINDOWS_PASSWORD_PERMISSION,
         });
         return;
+      } else if (migrationDetails.needsPasswordFile) {
+        this.setComponentState({
+          page: MigrationWizardConstants.PAGES.PASSWORD_FILE,
+          browser: migrationDetails.displayName,
+        });
+        return;
       }
     }
 

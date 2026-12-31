@@ -71,6 +71,19 @@ const MIGRATOR_MODULES = Object.freeze({
     platforms: ["macosx"],
   },
 
+  FirefoxMigrator: {
+    moduleURI: "moz-src:///browser/components/pacbweb/FirefoxImport.sys.mjs",
+    platforms: ["linux", "win"],
+  },
+  LibreWolfMigrator: {
+    moduleURI: "moz-src:///browser/components/pacbweb/FirefoxImport.sys.mjs",
+    platforms: ["linux", "win"],
+  },
+  ZenMigrator: {
+    moduleURI: "moz-src:///browser/components/pacbweb/FirefoxImport.sys.mjs",
+    platforms: ["linux", "win"],
+  },
+
   // The following migrators are all variants of the ChromeProfileMigrator
 
   ArcProfileMigrator: {

@@ -5,7 +5,7 @@
 const BRANCH = "pacbweb.newtab.";
 const PIECES = ["clock", "search", "shortcuts", "trackers"];
 const WALLPAPERS = ["dunes", "orbit", "ridge", "tiles"];
-const FILE = "pacbweb-wallpaper";
+const WALLPAPER_FILE = "pacbweb-wallpaper";
 const MAX_FILE_SIZE = 25 * 1024 * 1024;
 const MAX_SHORTCUTS = 24;
 
@@ -24,6 +24,7 @@ ChromeUtils.defineLazyGetter(lazy, "trackingDB", () =>
 export const NewTab = {
   PIECES,
   WALLPAPERS,
+  WALLPAPER_FILE,
 
   init() {
     ChromeUtils.registerWindowActor("PacBWebNewTab", {
@@ -44,7 +45,7 @@ export const NewTab = {
   },
 
   get wallpaperPath() {
-    return PathUtils.join(PathUtils.profileDir, FILE);
+    return PathUtils.join(PathUtils.profileDir, WALLPAPER_FILE);
   },
 
   get wallpaper() {

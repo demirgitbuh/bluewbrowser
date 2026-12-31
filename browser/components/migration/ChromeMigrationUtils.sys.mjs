@@ -320,12 +320,59 @@ export var ChromeMigrationUtils = {
         Vivaldi: [["ULibDir", "Application Support", "Vivaldi"]],
       },
       linux: {
-        Brave: [["Home", ".config", "BraveSoftware", "Brave-Browser"]],
-        Chrome: [["Home", ".config", "google-chrome"]],
+        Brave: [
+          ["Home", ".config", "BraveSoftware", "Brave-Browser"],
+          [
+            "Home",
+            ".var",
+            "app",
+            "com.brave.Browser",
+            "config",
+            "BraveSoftware",
+            "Brave-Browser",
+          ],
+        ],
+        Chrome: [
+          ["Home", ".config", "google-chrome"],
+          [
+            "Home",
+            ".var",
+            "app",
+            "com.google.Chrome",
+            "config",
+            "google-chrome",
+          ],
+        ],
         "Chrome Beta": [["Home", ".config", "google-chrome-beta"]],
-        "Chrome Dev": [["Home", ".config", "google-chrome-unstable"]],
+        "Chrome Dev": [
+          ["Home", ".config", "google-chrome-unstable"],
+          [
+            "Home",
+            ".var",
+            "app",
+            "com.google.ChromeDev",
+            "config",
+            "google-chrome-unstable",
+          ],
+        ],
         Chromium: [
           ["Home", ".config", "chromium"],
+          [
+            "Home",
+            ".var",
+            "app",
+            "org.chromium.Chromium",
+            "config",
+            "chromium",
+          ],
+          [
+            "Home",
+            ".var",
+            "app",
+            "io.github.ungoogled_software.ungoogled_chromium",
+            "config",
+            "chromium",
+          ],
 
           // If we're installed normally, we can look for Chromium installed
           // as a Snap on Ubuntu Linux by looking here.
@@ -341,9 +388,25 @@ export var ChromeMigrationUtils = {
         // Opera GX is not available on Linux.
         // Canary is not available on Linux.
 
-        Edge: [["Home", ".config", "microsoft-edge"]],
-        Opera: [["Home", ".config", "opera"]],
-        Vivaldi: [["Home", ".config", "vivaldi"]],
+        Edge: [
+          ["Home", ".config", "microsoft-edge"],
+          [
+            "Home",
+            ".var",
+            "app",
+            "com.microsoft.Edge",
+            "config",
+            "microsoft-edge",
+          ],
+        ],
+        Opera: [
+          ["Home", ".config", "opera"],
+          ["Home", ".var", "app", "com.opera.Opera", "config", "opera"],
+        ],
+        Vivaldi: [
+          ["Home", ".config", "vivaldi"],
+          ["Home", ".var", "app", "com.vivaldi.Vivaldi", "config", "vivaldi"],
+        ],
       },
     };
     let options = SUB_DIRECTORIES[AppConstants.platform][chromeProjectName];

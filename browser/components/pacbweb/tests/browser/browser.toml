@@ -5,6 +5,11 @@ support-files = ["head.js"]
 
 ["browser_firstrun.js"]
 
+["browser_import_logins.js"]
+
+["browser_import_password_file.js"]
+run-if = ["os == 'linux'"]
+
 ["browser_interface_font.js"]
 
 ["browser_motion.js"]
