@@ -111,7 +111,7 @@
   font-variant-ligatures: none;
 }
 
-:is(menupopup, panel, tooltip, dialog, input, textarea, select, button, table) {
+:root :is(menupopup, panel, tooltip, dialog, input, textarea, select, button, table) {
   font-family: var(--pacbweb-font-family);
 }
 

@@ -14,6 +14,8 @@ JAR_MANIFESTS += ["jar.mn"]
 MOZ_SRC_FILES += [
     "actors/PacBWebNewTabChild.sys.mjs",
     "actors/PacBWebNewTabParent.sys.mjs",
+    "actors/PacBWebVimChild.sys.mjs",
+    "actors/PacBWebVimParent.sys.mjs",
     "CommandPalette.sys.mjs",
     "FirstRun.sys.mjs",
     "Motion.sys.mjs",
@@ -24,6 +26,7 @@ MOZ_SRC_FILES += [
     "SplitLayout.sys.mjs",
     "Theme.sys.mjs",
     "UBlock.sys.mjs",
+    "VimMode.sys.mjs",
     "Workspaces.sys.mjs",
     "WorkspacesUI.sys.mjs",
 ]

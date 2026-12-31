@@ -306,3 +306,13 @@ pacbweb-newtab-settings-wallpaper-custom =
     .label = Your own picture
 pacbweb-newtab-settings-wallpaper-pick =
     .label = Choose a picture…
+
+## Vim mode
+
+pacbweb-vim-site =
+    .label = Vim mode on this site
+pacbweb-vim-settings =
+    .label = Vim mode
+pacbweb-vim-settings-enabled =
+    .label = Use Vim keys on web pages
+    .description = h j k l: scroll. d u: half a page. gg G: top, bottom. f: open a link by its letters. /: find. x X: close, reopen a tab. gt gT: next, previous tab. They are off in text fields, and can be turned off for a site in the Tools menu.

@@ -19,6 +19,7 @@
 }
 
 .fake-editable {
+  font-family: inherit;
   height: 100%;
   opacity: 0;
   position: absolute;

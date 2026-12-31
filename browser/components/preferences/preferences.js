@@ -488,6 +488,7 @@ const CONFIG_PANES = Object.freeze({
       "tabs",
       "pageNavigation",
       "keyboardShortcuts",
+      "pacbwebVim",
       "media",
       "performance",
       "recommendations",

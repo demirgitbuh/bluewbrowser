@@ -21,6 +21,7 @@ Every edit to a file that comes from Firefox is listed here with its reason. New
 | `dom/push/test/xpcshell/xpcshell.toml` | `test_connect_on_demand.js` added | Test for the push change |
 | `browser/components/moz.build` | `pacbweb` directory added | PacBWeb code |
 | `browser/components/preferences/preferences.js`, `preferences.xhtml` | "Account and sync" is now "General", without the account, sync and referral groups | No Mozilla account or Sync |
+| `browser/components/preferences/preferences.js` | "Tabs and browsing" has a Vim mode group | Vim mode |
 | `toolkit/components/search/SearchEngineSelector.sys.mjs` | `#applyPacBWebDefaults()` | DuckDuckGo by default; no affiliate codes in any engine |
 | `dom/canvas/CanvasUtils.*`, `ClientWebGLContext.cpp`, `modules/libpref/init/StaticPrefList.yaml` | `webgl.require-permission` and the `webgl` site permission | The Maximum profile turns WebGL off except on allowed sites |
 | `toolkit/themes/shared/global-shared.css`, `in-content/common-shared.css` | Import `chrome://browser/content/pacbweb/tokens.css` | PacBWeb palette in the browser and its pages |
@@ -51,3 +52,4 @@ Every edit to a file that comes from Firefox is listed here with its reason. New
 | `browser/components/tabbrowser/content/tab.mjs`, `tab-context-menu.js`, `Tabbrowser.sys.mjs`, `browser/base/content/browser-commands.js`, `nsContextMenu.sys.mjs` | Alt+click, menus and the shortcut add a tab to an existing split view; its label says "2 of 3" | Split view with up to four sites |
 | `browser/components/newtab/AboutNewTabRedirector.sys.mjs`, `browser/modules/AboutNewTab.sys.mjs`, `browser/extensions/moz.build`, `browser/components/preferences/config/home-startup.mjs` | `about:newtab` and `about:home` load PacBWeb's page; Firefox's new tab add-on (Activity Stream) is not built | A page that makes no network requests, and less to load at startup |
 | `browser/components/search/content/contentSearchHandoffUI.css` | The search box follows the font and height of the page | Interface font |
+| `toolkit/content/widgets/moz-visual-picker/moz-visual-picker-item.css` | The picker inherits the font | Interface font |

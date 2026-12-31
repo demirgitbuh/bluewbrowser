@@ -91,7 +91,15 @@ Preferences.addSetting({
   onUserClick: () => NewTab.pickWallpaper(window.browsingContext.top),
 });
 
+Preferences.addAll([{ id: "pacbweb.vim.enabled", type: "bool" }]);
+Preferences.addSetting({ id: "pacbwebVim", pref: "pacbweb.vim.enabled" });
+
 SettingGroupManager.registerGroups({
+  pacbwebVim: {
+    l10nId: "pacbweb-vim-settings",
+    headingLevel: 2,
+    items: [{ id: "pacbwebVim", l10nId: "pacbweb-vim-settings-enabled" }],
+  },
   home: {
     l10nId: "pacbweb-newtab-settings",
     headingLevel: 2,

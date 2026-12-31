@@ -9,9 +9,9 @@ let customWallpaper = null;
 let edited = -1;
 let clockTimer = 0;
 
-function send(name, data) {
+function send(message, data) {
   window.dispatchEvent(
-    new CustomEvent("PacBWebNewTab:Send", { detail: { name, data } })
+    new CustomEvent("PacBWebNewTab:Send", { detail: { name: message, data } })
   );
 }
 

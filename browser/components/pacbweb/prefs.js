@@ -201,3 +201,5 @@ pref("pacbweb.newtab.shortcuts", true);
 pref("pacbweb.newtab.shortcuts.list", "[]");
 pref("pacbweb.newtab.trackers", true);
 pref("pacbweb.newtab.wallpaper", "none");
+
+pref("pacbweb.vim.enabled", false);

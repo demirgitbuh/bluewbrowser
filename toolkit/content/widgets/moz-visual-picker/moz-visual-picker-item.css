@@ -65,6 +65,7 @@
   background-color: var(--button-background-color-ghost);
   background-clip: content-box;
   color: var(--button-text-color-ghost);
+  font-family: inherit;
   /* stylelint-disable-next-line stylelint-plugin-mozilla/use-design-tokens */
   padding: var(--visual-picker-item-border-width-checked);
   flex: 1;

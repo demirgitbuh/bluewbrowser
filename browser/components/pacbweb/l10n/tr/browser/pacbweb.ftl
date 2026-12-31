@@ -294,3 +294,13 @@ pacbweb-newtab-settings-wallpaper-custom =
     .label = Kendi resmin
 pacbweb-newtab-settings-wallpaper-pick =
     .label = Resim seç…
+
+## Vim modu
+
+pacbweb-vim-site =
+    .label = Bu sitede Vim modu
+pacbweb-vim-settings =
+    .label = Vim modu
+pacbweb-vim-settings-enabled =
+    .label = Web sayfalarında Vim tuşlarını kullan
+    .description = h j k l: kaydır. d u: yarım sayfa. gg G: başa, sona git. f: bağlantıyı harfleriyle aç. /: bul. x X: sekmeyi kapat, geri aç. gt gT: sonraki, önceki sekme. Metin kutularında çalışmaz; Araçlar menüsünden tek bir site için kapatılabilir.

@@ -5,6 +5,8 @@ support-files = ["head.js"]
 
 ["browser_firstrun.js"]
 
+["browser_interface_font.js"]
+
 ["browser_newtab.js"]
 
 ["browser_password_hint.js"]
@@ -12,6 +14,8 @@ support-files = ["head.js"]
 ["browser_site_repair.js"]
 
 ["browser_split_layout.js"]
+
+["browser_vim_mode.js"]
 
 ["browser_workspaces.js"]
 
