@@ -7,6 +7,7 @@ category browser-before-ui-startup moz-src:///browser/components/pacbweb/Motion.
 category browser-before-ui-startup moz-src:///browser/components/pacbweb/NewTab.sys.mjs NewTab.init
 category browser-before-ui-startup moz-src:///browser/components/pacbweb/Workspaces.sys.mjs Workspaces.init
 category browser-before-ui-startup moz-src:///browser/components/pacbweb/VimMode.sys.mjs VimMode.init
+category browser-before-ui-startup moz-src:///browser/components/pacbweb/ReaderNotes.sys.mjs ReaderNotes.init
 category browser-window-delayed-startup moz-src:///browser/components/pacbweb/Motion.sys.mjs Motion.addToWindow
 category browser-window-delayed-startup moz-src:///browser/components/pacbweb/Workspaces.sys.mjs Workspaces.addToWindow
 category browser-window-delayed-startup moz-src:///browser/components/pacbweb/WorkspacesUI.sys.mjs WorkspacesUI.addToWindow
@@ -14,5 +15,8 @@ category browser-window-delayed-startup moz-src:///browser/components/pacbweb/Co
 category browser-window-delayed-startup moz-src:///browser/components/pacbweb/SplitLayout.sys.mjs SplitLayout.addToWindow
 category browser-window-delayed-startup moz-src:///browser/components/pacbweb/SiteRepair.sys.mjs SiteRepair.addToWindow
 category browser-window-delayed-startup moz-src:///browser/components/pacbweb/VimMode.sys.mjs VimMode.addToWindow
+category browser-window-delayed-startup moz-src:///browser/components/pacbweb/ReaderNotes.sys.mjs ReaderNotes.addToWindow
+category browser-window-delayed-startup moz-src:///browser/components/pacbweb/WebPanels.sys.mjs WebPanels.addToWindow
+category browser-idle-startup moz-src:///browser/components/pacbweb/DownloadControl.sys.mjs DownloadControl.init
 category browser-idle-startup moz-src:///browser/components/pacbweb/PasswordHint.sys.mjs PasswordHint.init
 category browser-idle-startup moz-src:///browser/components/pacbweb/FirstRun.sys.mjs FirstRun.showWizard

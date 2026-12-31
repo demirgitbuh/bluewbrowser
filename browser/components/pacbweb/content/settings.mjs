@@ -7,6 +7,9 @@
 import { Preferences } from "chrome://global/content/preferences/Preferences.mjs";
 import { SettingGroupManager } from "chrome://browser/content/preferences/config/SettingGroupManager.mjs";
 
+// eslint-disable-next-line import-x/no-unassigned-import
+import "chrome://browser/content/pacbweb/download-rules.mjs";
+
 const { NewTab } = ChromeUtils.importESModule(
   "moz-src:///browser/components/pacbweb/NewTab.sys.mjs"
 );
@@ -94,7 +97,49 @@ Preferences.addSetting({
 Preferences.addAll([{ id: "pacbweb.vim.enabled", type: "bool" }]);
 Preferences.addSetting({ id: "pacbwebVim", pref: "pacbweb.vim.enabled" });
 
+Preferences.addAll([
+  { id: "pacbweb.downloads.maxActive", type: "int" },
+  { id: "pacbweb.downloads.maxKilobytesPerSecond", type: "int" },
+]);
+for (let [id, pref, max] of [
+  ["pacbwebDownloadsActive", "pacbweb.downloads.maxActive", 99],
+  [
+    "pacbwebDownloadsSpeed",
+    "pacbweb.downloads.maxKilobytesPerSecond",
+    10000000,
+  ],
+]) {
+  Preferences.addSetting({
+    id,
+    pref,
+    set: value => Math.min(Math.max(parseInt(value, 10) || 0, 0), max),
+  });
+}
+Preferences.addSetting({ id: "pacbwebDownloadsRules" });
+
 SettingGroupManager.registerGroups({
+  pacbwebDownloads: {
+    l10nId: "pacbweb-downloads-settings",
+    headingLevel: 2,
+    items: [
+      {
+        id: "pacbwebDownloadsActive",
+        l10nId: "pacbweb-downloads-active",
+        control: "moz-input-number",
+        controlAttrs: { min: 0, max: 99 },
+      },
+      {
+        id: "pacbwebDownloadsSpeed",
+        l10nId: "pacbweb-downloads-speed",
+        control: "moz-input-number",
+        controlAttrs: { min: 0 },
+      },
+      {
+        id: "pacbwebDownloadsRules",
+        control: "pacbweb-download-rules",
+      },
+    ],
+  },
   pacbwebVim: {
     l10nId: "pacbweb-vim-settings",
     headingLevel: 2,

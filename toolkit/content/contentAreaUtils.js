@@ -11,6 +11,9 @@ var { XPCOMUtils } = ChromeUtils.importESModule(
 
 ChromeUtils.defineESModuleGetters(this, {
   BrowserUtils: "resource://gre/modules/BrowserUtils.sys.mjs",
+  DownloadControl:
+    // eslint-disable-next-line mozilla/no-browser-refs-in-toolkit
+    "moz-src:///browser/components/pacbweb/DownloadControl.sys.mjs",
   DownloadLastDir: "resource://gre/modules/DownloadLastDir.sys.mjs",
   DownloadPaths: "resource://gre/modules/DownloadPaths.sys.mjs",
   Downloads: "resource://gre/modules/Downloads.sys.mjs",
@@ -765,7 +768,14 @@ function promiseTargetFile(
 
     // Default to the user's default downloads directory configured
     // through download prefs.
-    let dirPath = await Downloads.getPreferredDownloadsDirectory();
+    let ruleFolder = useDownloadDir
+      ? await DownloadControl.folderFor(
+          aFpP.fileInfo.fileName,
+          aFpP.fileInfo.uri
+        )
+      : null;
+    let dirPath =
+      ruleFolder ?? (await Downloads.getPreferredDownloadsDirectory());
     let dirExists = await IOUtils.exists(dirPath);
     let dir = new FileUtils.File(dirPath);
 

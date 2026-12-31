@@ -1,0 +1,107 @@
+/* This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
+
+/* stylelint-disable stylelint-plugin-mozilla/use-design-tokens */
+/* This page has no tokens. Colours follow the reader's own theme, which the
+   user picks per article. */
+
+::highlight(pacbweb-note) {
+  color: #0b0f14;
+  background-color: #ffe14d;
+}
+
+#pacbweb-notes-bar {
+  position: absolute;
+  z-index: 10;
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 14px;
+}
+
+#pacbweb-notes-bar,
+#pacbweb-notes-panel {
+  font:
+    14px/1.4 "JetBrains Mono",
+    monospace;
+  color: var(--main-foreground);
+  background-color: var(--main-background);
+  border: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+  box-sizing: border-box;
+
+  &[hidden],
+  [hidden] {
+    display: none;
+  }
+
+  button,
+  textarea {
+    box-sizing: border-box;
+    font: inherit;
+    color: inherit;
+    background-color: color-mix(in srgb, currentColor 8%, transparent);
+    border: 1px solid transparent;
+    border-radius: 10px;
+    padding: 6px 12px;
+
+    &:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 1px;
+    }
+  }
+
+  button:hover:not(:disabled) {
+    background-color: color-mix(in srgb, currentColor 16%, transparent);
+  }
+}
+
+#pacbweb-notes-toggle {
+  -moz-context-properties: fill;
+  fill: var(--icon-fill);
+  background-image: url("chrome://global/skin/icons/edit-outline.svg");
+}
+
+#pacbweb-notes-panel {
+  position: fixed;
+  z-index: 9;
+  inset-block: 16px;
+  inset-inline-end: 16px;
+  width: min(340px, calc(100vw - 32px));
+  overflow-y: auto;
+  padding: 16px;
+  border-radius: 14px;
+
+  h2 {
+    margin: 0 0 12px;
+    font-size: 16px;
+  }
+
+  ul {
+    margin: 0 0 12px;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    margin-bottom: 16px;
+  }
+
+  textarea {
+    width: 100%;
+    resize: vertical;
+  }
+
+  .quote {
+    width: 100%;
+    max-height: 7em;
+    overflow: hidden;
+    text-align: start;
+    border-inline-start: 3px solid #ffe14d;
+    border-radius: 0;
+  }
+}

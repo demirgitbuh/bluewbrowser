@@ -304,3 +304,119 @@ pacbweb-vim-settings =
 pacbweb-vim-settings-enabled =
     .label = Web sayfalarında Vim tuşlarını kullan
     .description = h j k l: kaydır. d u: yarım sayfa. gg G: başa, sona git. f: bağlantıyı harfleriyle aç. /: bul. x X: sekmeyi kapat, geri aç. gt gT: sonraki, önceki sekme. Metin kutularında çalışmaz; Araçlar menüsünden tek bir site için kapatılabilir.
+
+## Ekran görüntüsü düzenleyicisi
+
+pacbweb-screenshot-edit = Düzenle
+    .title = Resmin üzerine çiz
+    .aria-label = Düzenle
+pacbweb-screenshot-tools =
+    .aria-label = Çizim araçları
+pacbweb-screenshot-arrow = Ok
+pacbweb-screenshot-box = Kutu
+pacbweb-screenshot-text = Metin
+pacbweb-screenshot-highlight = Vurgula
+pacbweb-screenshot-redact = Karart
+    .title = Alanı siyahla değiştirir. Altındaki içerik kaydedilen resimde bulunmaz.
+pacbweb-screenshot-undo = Geri al
+pacbweb-screenshot-redo = Yinele
+pacbweb-screenshot-color =
+    .aria-label = Renk
+    .title = Renk
+pacbweb-screenshot-text-input =
+    .placeholder = Yazılacak metin
+    .aria-label = Yazılacak metin
+pacbweb-screenshot-surface =
+    .aria-label = Resim. Çizmek için sürükleyin. Klavyeyle: Enter işaret ekler, ok tuşları taşır, Shift ile ok tuşları boyutlandırır, Delete siler.
+
+## Okuyucu notları
+
+pacbweb-notes-highlight = Vurgula
+pacbweb-notes-add = Vurgula ve not yaz
+pacbweb-notes-toggle =
+    .title = Notlar
+    .aria-label = Notlar
+pacbweb-notes-panel =
+    .aria-label = Bu yazıdaki notlar
+pacbweb-notes-heading = Notlar
+pacbweb-notes-empty = Vurgulamak veya hakkında not yazmak için yazıdan metin seçin.
+pacbweb-notes-export = Markdown olarak kaydet…
+pacbweb-notes-text =
+    .placeholder = Not yaz
+    .aria-label = Not yaz
+pacbweb-notes-remove = Kaldır
+pacbweb-notes-missing = Bu metin artık yazıda yok.
+pacbweb-notes-export-all =
+    .label = Tüm okuyucu notlarını dışa aktar…
+pacbweb-notes-file-name = Okuyucu notları
+pacbweb-notes-save-title = Notları kaydet
+
+## Kenar çubuğundaki siteler
+
+pacbweb-web-panel-add =
+    .label = Kenar çubuğuna site ekle…
+pacbweb-web-panel-back =
+    .tooltiptext = Geri
+    .aria-label = Geri
+pacbweb-web-panel-reload =
+    .tooltiptext = Yenile
+    .aria-label = Yenile
+pacbweb-web-panel-home =
+    .tooltiptext = Başlangıç sayfasına git
+    .aria-label = Başlangıç sayfasına git
+pacbweb-web-panel-mute =
+    .tooltiptext = Sesi kapat
+    .aria-label = Sesi kapat
+pacbweb-web-panel-tab =
+    .tooltiptext = Sekmede aç
+    .aria-label = Sekmede aç
+pacbweb-web-panel-edit =
+    .tooltiptext = Düzenle
+    .aria-label = Düzenle
+pacbweb-web-panel-menu-edit =
+    .label = Düzenle…
+pacbweb-web-panel-menu-sleep =
+    .label = Uykuya al
+pacbweb-web-panel-menu-remove =
+    .label = Kaldır…
+pacbweb-web-panel-remove-title = { $name } kaldırılsın mı?
+pacbweb-web-panel-remove-text = Site kenar çubuğundan kaldırılır.
+pacbweb-web-panel-remove-container = Site kenar çubuğundan kaldırılır. Kapsayıcısı, çerezleri ve site verileriyle birlikte silinir.
+pacbweb-web-panel-remove = Kaldır
+pacbweb-web-panel-edit-title = Siteyi düzenle
+pacbweb-web-panel-new-title = Kenar çubuğuna site ekle
+pacbweb-web-panel-url =
+    .label = Adres
+pacbweb-web-panel-name =
+    .label = Ad
+pacbweb-web-panel-mobile =
+    .label = Mobil sürümü iste
+pacbweb-web-panel-container =
+    .label = Kapsayıcı
+pacbweb-web-panel-own-container =
+    .label = Kendi kapsayıcısı
+
+## İndirmeler
+
+pacbweb-downloads-settings =
+    .label = Sıra, hız ve klasörler
+pacbweb-downloads-active =
+    .label = Aynı anda inecek dosya sayısı
+    .description = Diğerleri sırasını bekler. 0, sınır yok demektir.
+pacbweb-downloads-speed =
+    .label = Hız sınırı (saniyede KB)
+    .description = Bütün indirmelerin toplamı için. 0, sınır yok demektir.
+pacbweb-downloads-rules = Klasör kuralları: bir türdeki veya bir siteden gelen dosyaları kendi klasörüne kaydeder. Eşleşen ilk kural geçerlidir.
+pacbweb-downloads-rule-types =
+    .label = Dosya türleri
+    .placeholder = pdf, epub
+pacbweb-downloads-rule-site =
+    .label = Site
+    .placeholder = example.com
+pacbweb-downloads-rule-folder =
+    .label = Klasör
+pacbweb-downloads-rule-remove =
+    .title = Kuralı kaldır
+    .aria-label = Kuralı kaldır
+pacbweb-downloads-rule-add = Kural ekle
+pacbweb-downloads-waiting = Sırada

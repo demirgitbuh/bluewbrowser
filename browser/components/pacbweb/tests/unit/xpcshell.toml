@@ -4,6 +4,8 @@ skip-if = ["os == 'android'"]
 
 ["test_command_palette.js"]
 
+["test_download_control.js"]
+
 ["test_newtab.js"]
 
 ["test_privacy_profiles.js"]

@@ -14,6 +14,9 @@ import { AppConstants } from "resource://gre/modules/AppConstants.sys.mjs";
 const lazy = {};
 
 ChromeUtils.defineESModuleGetters(lazy, {
+  DownloadControl:
+    // eslint-disable-next-line mozilla/no-browser-refs-in-toolkit
+    "moz-src:///browser/components/pacbweb/DownloadControl.sys.mjs",
   DownloadHistory: "resource://gre/modules/DownloadHistory.sys.mjs",
   DownloadPaths: "resource://gre/modules/DownloadPaths.sys.mjs",
   E10SUtils: "resource://gre/modules/E10SUtils.sys.mjs",
@@ -1318,6 +1321,8 @@ Download.prototype = {
     aTotalBytes,
     aHasPartialData = false
   ) {
+    lazy.DownloadControl.onBytes(this, aCurrentBytes);
+
     let changeMade = this.hasPartialData != aHasPartialData;
     this.hasPartialData = aHasPartialData;
 
@@ -1484,6 +1489,7 @@ const kPlainSerializableDownloadProperties = [
   "succeeded",
   "canceled",
   "deleted",
+  "pacbwebWaiting",
   "totalBytes",
   "hasPartialData",
   "hasBlockedData",
@@ -2569,6 +2575,7 @@ DownloadCopySaver.prototype = {
             }
           }
 
+          this.request = aRequest;
           if (aRequest instanceof Ci.nsIChannel) {
             aSetPropertiesFn({ contentType: aRequest.contentType });
 
@@ -2648,7 +2655,8 @@ DownloadCopySaver.prototype = {
           }
         }.bind(this),
 
-        onStopRequest(aRequest, aStatusCode) {
+        onStopRequest: (aRequest, aStatusCode) => {
+          this.request = null;
           try {
             backgroundFileSaver.onStopRequest(aRequest, aStatusCode);
           } finally {

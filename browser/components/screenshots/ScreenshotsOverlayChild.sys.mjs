@@ -52,7 +52,11 @@ const lazy = {};
 
 ChromeUtils.defineLazyGetter(lazy, "overlayLocalization", () => {
   return new Localization(
-    ["browser/screenshots.ftl", "browser/miniWindow.ftl"],
+    [
+      "browser/screenshots.ftl",
+      "browser/miniWindow.ftl",
+      "browser/pacbweb.ftl",
+    ],
     true
   );
 });
@@ -145,6 +149,10 @@ export class ScreenshotsOverlay {
       { id: "mini-window-overlay-instructions" },
     ]);
 
+    let [edit] = lazy.overlayLocalization.formatMessagesSync([
+      { id: "pacbweb-screenshot-edit" },
+    ]);
+
     let instructionsMarkup =
       this.mode === SELECTION_MODES.MINI_WINDOW
         ? `<h1 class="preview-header">${miniWindowOverlayHeader.value}</h1>
@@ -159,6 +167,7 @@ export class ScreenshotsOverlay {
               <button id="pop" class="screenshots-button primary" title="${popAttributes.attributes[0].value}" aria-label="${popAttributes.attributes[1].value}"><img/><label>${popAttributes.value}</label></button>`
         : `
               <button id="cancel" class="screenshots-button" title="${cancelAttributes.attributes[0].value}" aria-label="${cancelAttributes.attributes[1].value}"><img/></button>
+              <button id="edit" class="screenshots-button" title="${edit.attributes[0].value}" aria-label="${edit.attributes[1].value}"><img/><label>${edit.value}</label></button>
               <button id="copy" class="screenshots-button" title="${copyAttributes.attributes[0].value}" aria-label="${copyAttributes.attributes[1].value}"><img/><label>${copyAttributes.value}</label></button>
               <button id="download" class="screenshots-button primary" title="${downloadAttributes.attributes[0].value}" aria-label="${downloadAttributes.attributes[1].value}"><img/><label>${downloadAttributes.value}</label></button>`;
 
@@ -328,6 +337,7 @@ export class ScreenshotsOverlay {
   initializeElements() {
     this.previewCancelButton = this.getElementById("screenshots-cancel-button");
     this.cancelButton = this.getElementById("cancel");
+    this.editButton = this.getElementById("edit");
     this.copyButton = this.getElementById("copy");
     this.downloadButton = this.getElementById("download");
     this.popButton = this.getElementById("pop");
@@ -486,6 +496,9 @@ export class ScreenshotsOverlay {
       case "screenshots-cancel-button":
       case "cancel":
         this.maybeCancelScreenshots();
+        break;
+      case "edit":
+        this.editSelectedRegion();
         break;
       case "copy":
         this.copySelectedRegion();
@@ -1273,6 +1286,9 @@ export class ScreenshotsOverlay {
       case this.previewCancelButton:
         this.maybeCancelScreenshots();
         break;
+      case this.editButton:
+        this.editSelectedRegion();
+        break;
       case this.copyButton:
         this.copySelectedRegion();
         break;
@@ -1374,6 +1390,12 @@ export class ScreenshotsOverlay {
         break;
       }
     }
+  }
+
+  editSelectedRegion() {
+    this.#dispatchEvent("Screenshots:Edit", {
+      region: this.selectionRegion.dimensions,
+    });
   }
 
   copySelectedRegion() {

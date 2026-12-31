@@ -20,6 +20,7 @@ import "chrome://browser/content/sidebar/sidebar-pins-promo.mjs";
 
 const lazy = {};
 ChromeUtils.defineESModuleGetters(lazy, {
+  WebPanels: "moz-src:///browser/components/pacbweb/WebPanels.sys.mjs",
   ASRouter: "resource:///modules/asrouter/ASRouter.sys.mjs",
   ShortcutUtils: "resource://gre/modules/ShortcutUtils.sys.mjs",
   GenAI: "moz-src:///browser/components/genai/GenAI.sys.mjs",
@@ -402,6 +403,11 @@ export default class SidebarMain extends MozLitElement {
       .forEach(node => node.remove());
 
     const menuBuilders = {
+      "pacbweb-web-panel": () =>
+        lazy.WebPanels.buildMenu(
+          this._contextMenu,
+          this.contextMenuTarget.getAttribute("view")
+        ),
       aichat: async () => {
         if (Services.prefs.getBoolPref("browser.ml.chat.page")) {
           await lazy.GenAI.buildAskChatMenu(this._contextMenu, {

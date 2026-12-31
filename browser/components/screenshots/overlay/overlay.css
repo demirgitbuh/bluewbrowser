@@ -148,6 +148,10 @@
   content: url("chrome://global/skin/icons/close.svg");
 }
 
+#edit > img {
+  content: url("chrome://global/skin/icons/edit.svg");
+}
+
 #copy > img {
   content: url("chrome://global/skin/icons/edit-copy.svg");
 }

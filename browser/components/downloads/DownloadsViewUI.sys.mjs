@@ -12,6 +12,8 @@ import { XPCOMUtils } from "resource://gre/modules/XPCOMUtils.sys.mjs";
 const lazy = {};
 
 ChromeUtils.defineESModuleGetters(lazy, {
+  DownloadControl:
+    "moz-src:///browser/components/pacbweb/DownloadControl.sys.mjs",
   BrowserUtils: "resource://gre/modules/BrowserUtils.sys.mjs",
   BrowserWindowTracker: "resource:///modules/BrowserWindowTracker.sys.mjs",
   DownloadUtils: "resource://gre/modules/DownloadUtils.sys.mjs",
@@ -25,7 +27,7 @@ ChromeUtils.defineESModuleGetters(lazy, {
 ChromeUtils.defineLazyGetter(
   lazy,
   "l10n",
-  () => new Localization(["browser/downloads.ftl"], true)
+  () => new Localization(["browser/downloads.ftl", "browser/pacbweb.ftl"], true)
 );
 
 XPCOMUtils.defineLazyServiceGetter(
@@ -889,6 +891,10 @@ DownloadsViewUI.DownloadElementShell = class {
           );
           this.showButton("retry");
         }
+      } else if (this.download.pacbwebWaiting) {
+        this.showStatusWithDetails(formatValue("pacbweb-downloads-waiting"));
+        this.showButton("cancel");
+        progressPaused = true;
       } else if (this.download.canceled) {
         if (this.download.hasPartialData) {
           // This download was paused. The main action button will cancel the
@@ -1179,7 +1185,11 @@ DownloadsViewUI.DownloadElementShell = class {
       case "downloadsCmd_unblockAndOpen":
         return this.download.hasBlockedData && lazy.safeBrowsingAllowOverride;
       case "downloadsCmd_cancel":
-        return this.download.hasPartialData || !this.download.stopped;
+        return (
+          this.download.hasPartialData ||
+          this.download.pacbwebWaiting ||
+          !this.download.stopped
+        );
       case "downloadsCmd_open":
       case "downloadsCmd_open:current":
       case "downloadsCmd_open:tab":
@@ -1223,6 +1233,7 @@ DownloadsViewUI.DownloadElementShell = class {
   }
 
   downloadsCmd_cancel() {
+    lazy.DownloadControl.forget(this.download);
     // This is the correct way to avoid race conditions when cancelling.
     this.download.cancel().catch(() => {});
     this.download

@@ -316,3 +316,119 @@ pacbweb-vim-settings =
 pacbweb-vim-settings-enabled =
     .label = Use Vim keys on web pages
     .description = h j k l: scroll. d u: half a page. gg G: top, bottom. f: open a link by its letters. /: find. x X: close, reopen a tab. gt gT: next, previous tab. They are off in text fields, and can be turned off for a site in the Tools menu.
+
+## Screenshot editor
+
+pacbweb-screenshot-edit = Edit
+    .title = Draw on the picture
+    .aria-label = Edit
+pacbweb-screenshot-tools =
+    .aria-label = Drawing tools
+pacbweb-screenshot-arrow = Arrow
+pacbweb-screenshot-box = Box
+pacbweb-screenshot-text = Text
+pacbweb-screenshot-highlight = Highlight
+pacbweb-screenshot-redact = Redact
+    .title = Replaces the area with black. What was there is not in the saved picture.
+pacbweb-screenshot-undo = Undo
+pacbweb-screenshot-redo = Redo
+pacbweb-screenshot-color =
+    .aria-label = Colour
+    .title = Colour
+pacbweb-screenshot-text-input =
+    .placeholder = Text to write
+    .aria-label = Text to write
+pacbweb-screenshot-surface =
+    .aria-label = Picture. Drag to draw. With the keyboard: Enter adds a mark, the arrow keys move it, Shift and the arrow keys resize it, Delete removes it.
+
+## Reader notes
+
+pacbweb-notes-highlight = Highlight
+pacbweb-notes-add = Highlight and write a note
+pacbweb-notes-toggle =
+    .title = Notes
+    .aria-label = Notes
+pacbweb-notes-panel =
+    .aria-label = Notes on this article
+pacbweb-notes-heading = Notes
+pacbweb-notes-empty = Select text in the article to highlight it or to write a note about it.
+pacbweb-notes-export = Save as Markdown…
+pacbweb-notes-text =
+    .placeholder = Write a note
+    .aria-label = Write a note
+pacbweb-notes-remove = Remove
+pacbweb-notes-missing = This text is no longer in the article.
+pacbweb-notes-export-all =
+    .label = Export All Reader Notes…
+pacbweb-notes-file-name = Reader notes
+pacbweb-notes-save-title = Save Notes
+
+## Sites in the sidebar
+
+pacbweb-web-panel-add =
+    .label = Add Site to Sidebar…
+pacbweb-web-panel-back =
+    .tooltiptext = Back
+    .aria-label = Back
+pacbweb-web-panel-reload =
+    .tooltiptext = Reload
+    .aria-label = Reload
+pacbweb-web-panel-home =
+    .tooltiptext = Go to the start page
+    .aria-label = Go to the start page
+pacbweb-web-panel-mute =
+    .tooltiptext = Mute
+    .aria-label = Mute
+pacbweb-web-panel-tab =
+    .tooltiptext = Open in a tab
+    .aria-label = Open in a tab
+pacbweb-web-panel-edit =
+    .tooltiptext = Edit
+    .aria-label = Edit
+pacbweb-web-panel-menu-edit =
+    .label = Edit…
+pacbweb-web-panel-menu-sleep =
+    .label = Put to Sleep
+pacbweb-web-panel-menu-remove =
+    .label = Remove…
+pacbweb-web-panel-remove-title = Remove { $name }?
+pacbweb-web-panel-remove-text = The site is removed from the sidebar.
+pacbweb-web-panel-remove-container = The site is removed from the sidebar. Its container is deleted with its cookies and site data.
+pacbweb-web-panel-remove = Remove
+pacbweb-web-panel-edit-title = Edit site
+pacbweb-web-panel-new-title = Add site to sidebar
+pacbweb-web-panel-url =
+    .label = Address
+pacbweb-web-panel-name =
+    .label = Name
+pacbweb-web-panel-mobile =
+    .label = Ask for the mobile version
+pacbweb-web-panel-container =
+    .label = Container
+pacbweb-web-panel-own-container =
+    .label = Its own container
+
+## Downloads
+
+pacbweb-downloads-settings =
+    .label = Queue, speed and folders
+pacbweb-downloads-active =
+    .label = Downloads at the same time
+    .description = The others wait for their turn. 0 is no limit.
+pacbweb-downloads-speed =
+    .label = Speed limit in KB per second
+    .description = For all downloads together. 0 is no limit.
+pacbweb-downloads-rules = Folder rules: save files of a type or from a site in a folder of their own. The first rule that matches counts.
+pacbweb-downloads-rule-types =
+    .label = File types
+    .placeholder = pdf, epub
+pacbweb-downloads-rule-site =
+    .label = Site
+    .placeholder = example.com
+pacbweb-downloads-rule-folder =
+    .label = Folder
+pacbweb-downloads-rule-remove =
+    .title = Remove rule
+    .aria-label = Remove rule
+pacbweb-downloads-rule-add = Add rule
+pacbweb-downloads-waiting = Waiting

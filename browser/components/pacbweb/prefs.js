@@ -209,5 +209,13 @@ pref("pacbweb.newtab.wallpaper", "none");
 
 pref("pacbweb.vim.enabled", false);
 
+// Downloads: 0 is no limit
+pref("pacbweb.downloads.maxActive", 0);
+pref("pacbweb.downloads.maxKilobytesPerSecond", 0);
+pref("pacbweb.downloads.folderRules", "[]");
+
+// How long a site in the sidebar runs after it is closed, -1 for no limit
+pref("pacbweb.webPanels.sleepMinutes", 10);
+
 // The icons to choose from are Firefox logos, which are not shipped.
 pref("browser.shell.customIcon.enabled", false, locked);

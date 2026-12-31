@@ -136,6 +136,12 @@ export class ScreenshotsComponentParent extends JSWindowActorParent {
         await ScreenshotsUtils.copyScreenshotFromRegion(region, browser);
         ScreenshotsUtils.exit(browser);
         break;
+      case "Screenshots:EditScreenshot":
+        await ScreenshotsUtils.editScreenshotFromRegion(
+          message.data.region,
+          browser
+        );
+        break;
       case "Screenshots:DownloadScreenshot":
         ScreenshotsUtils.closePanel(browser);
         ({ title, region } = message.data);
@@ -1269,7 +1275,26 @@ export var ScreenshotsUtils = {
       lastUsedMethod = "visible";
     }
 
-    let canvas = await this.createCanvas(rect, browser);
+    await this.showPreview(await this.createCanvas(rect, browser), browser);
+
+    Services.prefs.setStringPref(
+      SCREENSHOTS_LAST_SCREENSHOT_METHOD_PREF,
+      lastUsedMethod
+    );
+    this.methodsUsed[lastUsedMethod] += 1;
+    this.recordTelemetryEvent("selected" + type);
+
+    if (Cu.isInAutomation) {
+      Services.obs.notifyObservers(null, "screenshots-preview-ready");
+    }
+  },
+
+  async editScreenshotFromRegion(region, browser) {
+    this.closePanel(browser);
+    await this.showPreview(await this.createCanvas(region, browser), browser);
+  },
+
+  async showPreview(canvas, browser) {
     let blob = await canvas.convertToBlob();
 
     let dialog = await this.openPreviewDialog(browser);
@@ -1283,17 +1308,6 @@ export var ScreenshotsUtils = {
     screenshotsPreviewEl.previewImg.src = blobURL;
 
     screenshotsPreviewEl.focusButton(lazy.SCREENSHOTS_LAST_SAVED_METHOD);
-
-    Services.prefs.setStringPref(
-      SCREENSHOTS_LAST_SCREENSHOT_METHOD_PREF,
-      lastUsedMethod
-    );
-    this.methodsUsed[lastUsedMethod] += 1;
-    this.recordTelemetryEvent("selected" + type);
-
-    if (Cu.isInAutomation) {
-      Services.obs.notifyObservers(null, "screenshots-preview-ready");
-    }
   },
 
   /**

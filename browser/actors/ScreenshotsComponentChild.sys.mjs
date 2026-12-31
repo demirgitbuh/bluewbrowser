@@ -141,6 +141,9 @@ export class ScreenshotsComponentChild extends JSWindowActorChild {
       case "Screenshots:Copy":
         this.requestCopyScreenshot(event.detail.region);
         break;
+      case "Screenshots:Edit":
+        this.requestEditScreenshot(event.detail.region);
+        break;
       case "Screenshots:Download":
         this.requestDownloadScreenshot(event.detail.region);
         break;
@@ -196,6 +199,12 @@ export class ScreenshotsComponentChild extends JSWindowActorChild {
   requestCopyScreenshot(region) {
     region.devicePixelRatio = this.contentWindow.devicePixelRatio;
     this.sendAsyncMessage("Screenshots:CopyScreenshot", { region });
+    this.endScreenshotsOverlay({ doNotResetMethods: true });
+  }
+
+  requestEditScreenshot(region) {
+    region.devicePixelRatio = this.contentWindow.devicePixelRatio;
+    this.sendAsyncMessage("Screenshots:EditScreenshot", { region });
     this.endScreenshotsOverlay({ doNotResetMethods: true });
   }
 

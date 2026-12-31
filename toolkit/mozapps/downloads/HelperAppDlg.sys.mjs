@@ -9,6 +9,9 @@ import { BrowserUtils } from "resource://gre/modules/BrowserUtils.sys.mjs";
 
 const lazy = {};
 ChromeUtils.defineESModuleGetters(lazy, {
+  DownloadControl:
+    // eslint-disable-next-line mozilla/no-browser-refs-in-toolkit
+    "moz-src:///browser/components/pacbweb/DownloadControl.sys.mjs",
   EnableDelayHelper: "resource://gre/modules/PromptUtils.sys.mjs",
 });
 
@@ -337,7 +340,11 @@ export class nsUnknownContentTypeDialog {
 
         if (autodownload) {
           // Retrieve the user's default download directory
-          let preferredDir = await Downloads.getPreferredDownloadsDirectory();
+          let preferredDir =
+            (await lazy.DownloadControl.folderFor(
+              aDefaultFileName,
+              aLauncher.source
+            )) ?? (await Downloads.getPreferredDownloadsDirectory());
           let defaultFolder = new FileUtils.File(preferredDir);
 
           try {

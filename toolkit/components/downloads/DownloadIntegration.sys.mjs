@@ -263,6 +263,7 @@ export var DownloadIntegration = {
       !aDownload.stopped ||
       aDownload.hasPartialData ||
       aDownload.hasBlockedData ||
+      aDownload.pacbwebWaiting ||
       AppConstants.platform == "android"
     );
   },

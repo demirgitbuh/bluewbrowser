@@ -6,6 +6,8 @@ import { html } from "chrome://global/content/vendor/lit.all.mjs";
 import { MozLitElement } from "chrome://global/content/lit-utils.mjs";
 // eslint-disable-next-line import-x/no-unassigned-import
 import "chrome://global/content/elements/moz-button.mjs";
+// eslint-disable-next-line import-x/no-unassigned-import
+import "chrome://browser/content/pacbweb/screenshot-editor.mjs";
 
 const lazy = {};
 
@@ -27,6 +29,7 @@ class ScreenshotsPreview extends MozLitElement {
     copyButtonEl: "#copy",
     downloadButtonEl: "#download",
     previewImg: "#preview-image",
+    editor: "pacbweb-screenshot-editor",
     buttons: { all: "moz-button" },
   };
 
@@ -51,6 +54,7 @@ class ScreenshotsPreview extends MozLitElement {
     window.addEventListener("keydown", this, true);
 
     this.updateL10nAttributes();
+    this.updateComplete.then(() => this.editor.setPicture(this.previewImg));
   }
 
   async updateL10nAttributes() {
@@ -109,6 +113,10 @@ class ScreenshotsPreview extends MozLitElement {
   }
 
   handleKeydown(event) {
+    // Text is copied and pasted as usual in the editor's text field.
+    if (event.composedTarget?.localName == "input") {
+      return;
+    }
     switch (event.key) {
       case this.copyKey.toLowerCase():
         if (this.getAccelKey(event)) {
@@ -177,7 +185,7 @@ class ScreenshotsPreview extends MozLitElement {
     this.disableButtons();
 
     // Wait for the image to be loaded before we save it
-    let imageSrc = await this.imageLoadedPromise();
+    let imageSrc = await this.editor.getResult(await this.imageLoadedPromise());
     let downloadSucceeded = await lazy.ScreenshotsUtils.downloadScreenshot(
       null,
       imageSrc,
@@ -198,7 +206,7 @@ class ScreenshotsPreview extends MozLitElement {
     this.disableButtons();
 
     // Wait for the image to be loaded before we copy it
-    let imageSrc = await this.imageLoadedPromise();
+    let imageSrc = await this.editor.getResult(await this.imageLoadedPromise());
     await lazy.ScreenshotsUtils.copyScreenshotFromBlobURL(
       imageSrc,
       this.openerBrowser,
@@ -258,7 +266,9 @@ class ScreenshotsPreview extends MozLitElement {
           ></moz-button>
         </div>
         <div id="preview-image-container">
-          <img id="preview-image" />
+          <pacbweb-screenshot-editor>
+            <img id="preview-image" />
+          </pacbweb-screenshot-editor>
         </div>
       </div>
     `;

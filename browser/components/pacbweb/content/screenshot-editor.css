@@ -1,0 +1,98 @@
+/* This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
+
+:host {
+  display: block;
+  font-family: var(--pacbweb-font-family);
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-small);
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding-block: var(--space-small);
+  background-color: var(--background-color-canvas);
+}
+
+button,
+input {
+  box-sizing: border-box;
+  min-height: var(--size-item-large);
+  margin: 0;
+  padding: 0 var(--space-medium);
+  font: inherit;
+  color: var(--text-color);
+  background-color: var(--button-background-color);
+  border: 1px solid var(--border-color);
+  /* stylelint-disable-next-line stylelint-plugin-mozilla/use-design-tokens */
+  border-radius: var(--pacbweb-radius-control);
+
+  &:focus-visible {
+    outline: var(--focus-outline);
+    outline-offset: var(--focus-outline-offset);
+  }
+
+  &:disabled {
+    /* stylelint-disable-next-line stylelint-plugin-mozilla/use-design-tokens */
+    opacity: 0.5;
+  }
+}
+
+button {
+  &:hover:not(:disabled) {
+    background-color: var(--button-background-color-hover);
+  }
+
+  &[aria-pressed="true"] {
+    color: var(--button-text-color-primary);
+    background-color: var(--button-background-color-primary);
+  }
+}
+
+#color {
+  /* stylelint-disable-next-line stylelint-plugin-mozilla/use-design-tokens */
+  width: 44px;
+  padding: var(--space-xsmall);
+}
+
+#text {
+  flex: 1;
+  /* stylelint-disable-next-line stylelint-plugin-mozilla/use-design-tokens */
+  min-width: 160px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.picture {
+  position: relative;
+}
+
+svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+  touch-action: none;
+
+  &:focus-visible {
+    outline: var(--focus-outline);
+  }
+}
+
+.mark[data-active] {
+  filter: drop-shadow(0 0 2px var(--pacbweb-accent));
+}
+
+text {
+  font-family: var(--pacbweb-font-family);
+  font-weight: var(--font-weight-bold);
+  user-select: none;
+}

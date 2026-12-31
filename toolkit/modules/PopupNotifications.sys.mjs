@@ -78,6 +78,10 @@ function isSidebarBrowser(aBrowser) {
     return false;
   }
 
+  if (aBrowser.hasAttribute("pacbweb-web-panel")) {
+    return !aBrowser.hidden;
+  }
+
   let nestedSidebarBrowsers =
     sidebarBrowser.contentDocument?.querySelectorAll("browser");
   return Array.from(nestedSidebarBrowsers).some(b => b === aBrowser);

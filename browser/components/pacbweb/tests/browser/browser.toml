@@ -13,11 +13,21 @@ support-files = ["head.js"]
 
 ["browser_password_hint.js"]
 
+["browser_downloads.js"]
+support-files = ["slow_file.sjs"]
+
+["browser_reader_notes.js"]
+support-files = ["article.html"]
+
+["browser_screenshot_editor.js"]
+
 ["browser_site_repair.js"]
 
 ["browser_split_layout.js"]
 
 ["browser_vim_mode.js"]
+
+["browser_web_panels.js"]
 
 ["browser_workspaces.js"]
 

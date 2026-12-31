@@ -277,3 +277,52 @@
 .closing-tabs-spacer {
   transition: none !important;
 }
+
+/* Sites in the sidebar */
+
+#pacbweb-web-panels {
+  color: var(--sidebar-text-color);
+  background-color: var(--sidebar-background-color);
+
+  > browser {
+    flex: 1;
+    min-height: 0;
+  }
+}
+
+.pacbweb-web-panel-bar {
+  gap: var(--space-xsmall);
+  padding: var(--space-xsmall) var(--space-small);
+}
+
+.pacbweb-web-panel-back {
+  list-style-image: url("chrome://browser/skin/back.svg");
+}
+
+.pacbweb-web-panel-back:-moz-locale-dir(rtl) > .toolbarbutton-icon {
+  transform: scaleX(-1);
+}
+
+.pacbweb-web-panel-reload {
+  list-style-image: url("chrome://global/skin/icons/reload.svg");
+}
+
+.pacbweb-web-panel-home {
+  list-style-image: url("chrome://browser/skin/home.svg");
+}
+
+.pacbweb-web-panel-mute {
+  list-style-image: url("chrome://browser/skin/tabbrowser/tab-audio-playing-small.svg");
+
+  &[checked] {
+    list-style-image: url("chrome://browser/skin/tabbrowser/tab-audio-muted-small.svg");
+  }
+}
+
+.pacbweb-web-panel-tab {
+  list-style-image: url("chrome://global/skin/icons/open-in-new.svg");
+}
+
+.pacbweb-web-panel-edit {
+  list-style-image: url("chrome://global/skin/icons/settings.svg");
+}
