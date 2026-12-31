@@ -130,6 +130,21 @@ pacbweb-crashes-delete-description = Bu bilgisayardaki bütün çökme raporlar�
 
 ## Ana parola
 
+pacbweb-update-installed = PacBWeb { $version } hazır. Bir sonraki açılışta kullanılacak.
+pacbweb-update-available = PacBWeb { $version } çıktı. Paket yöneticinizle ya da indirme sayfasından güncelleyebilirsiniz.
+pacbweb-update-open =
+    .label = İndirme sayfasını aç
+    .accesskey = s
+pacbweb-addons-settings =
+    .label = Uzantılar
+pacbweb-unsigned-addons =
+    .label = Mozilla'nın imzalamadığı uzantılara izin ver
+    .description = İmzalı uzantılar addons.mozilla.org'da otomatik bir denetimden geçer ve fark edilmeden değiştirilemez.
+pacbweb-unsigned-addons-warning =
+    .message = İmzasız uzantılar kurulabilir. İhtiyacınız kalmadığında bunu yeniden kapatın.
+pacbweb-unsigned-addons-confirm-title = İmzasız uzantılara izin verilsin mi?
+pacbweb-unsigned-addons-confirm-text = İmzasız bir uzantıyı kimse denetlememiştir. Parolalarınızı ve sitelerde yaptığınız her şeyi okuyabilir; bu bilgisayardaki başka programlar da haberiniz olmadan uzantı ekleyebilir veya değiştirebilir. Yalnızca kaynağına güvendiğiniz bir uzantıya ihtiyacınız varsa devam edin.
+pacbweb-unsigned-addons-confirm-button = Yine de izin ver
 pacbweb-primary-password-message = Parolalarınız bu bilgisayarda saklanıyor. Ana parola belirlemezseniz dosyalarınıza erişebilen herkes onları okuyabilir.
 pacbweb-primary-password-button =
     .label = Ana parola belirle…

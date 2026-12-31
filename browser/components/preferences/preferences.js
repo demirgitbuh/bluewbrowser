@@ -452,6 +452,7 @@ const CONFIG_PANES = Object.freeze({
       "nonTechnicalPrivacy",
       "dnsOverHttps",
       "connectionLink",
+      "pacbwebAddons",
     ],
     module: "chrome://browser/content/preferences/config/privacy.mjs",
   },

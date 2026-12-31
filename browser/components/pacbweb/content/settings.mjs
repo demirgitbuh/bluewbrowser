@@ -94,6 +94,53 @@ Preferences.addSetting({
   onUserClick: () => NewTab.pickWallpaper(window.browsingContext.top),
 });
 
+const PREF_SIGNATURES = "xpinstall.signatures.required";
+let refreshUnsignedAddons;
+Preferences.addSetting({
+  id: "pacbwebUnsignedAddons",
+  setup: emitChange => {
+    refreshUnsignedAddons = emitChange;
+    return observePrefs([PREF_SIGNATURES])(emitChange);
+  },
+  get: () => !Services.prefs.getBoolPref(PREF_SIGNATURES, true),
+  set: async value => {
+    if (value && !(await confirmUnsignedAddons())) {
+      refreshUnsignedAddons();
+      return;
+    }
+    Services.prefs.setBoolPref(PREF_SIGNATURES, !value);
+  },
+});
+Preferences.addSetting({
+  id: "pacbwebUnsignedAddonsWarning",
+  deps: ["pacbwebUnsignedAddons"],
+  visible: ({ pacbwebUnsignedAddons }) => pacbwebUnsignedAddons.value,
+});
+
+async function confirmUnsignedAddons() {
+  let [title, text, button] = await document.l10n.formatValues([
+    "pacbweb-unsigned-addons-confirm-title",
+    "pacbweb-unsigned-addons-confirm-text",
+    "pacbweb-unsigned-addons-confirm-button",
+  ]);
+  let prompts = Services.prompt;
+  let result = await prompts.asyncConfirmEx(
+    window.browsingContext,
+    prompts.MODAL_TYPE_CONTENT,
+    title,
+    text,
+    prompts.BUTTON_TITLE_IS_STRING * prompts.BUTTON_POS_0 +
+      prompts.BUTTON_TITLE_CANCEL * prompts.BUTTON_POS_1 +
+      prompts.BUTTON_POS_1_DEFAULT,
+    button,
+    null,
+    null,
+    null,
+    false
+  );
+  return result.getProperty("buttonNumClicked") == 0;
+}
+
 Preferences.addAll([{ id: "pacbweb.vim.enabled", type: "bool" }]);
 Preferences.addSetting({ id: "pacbwebVim", pref: "pacbweb.vim.enabled" });
 
@@ -193,6 +240,19 @@ SettingGroupManager.registerGroups({
         id: "pacbwebPrivacyRestore",
         control: "moz-button",
         l10nId: "pacbweb-privacy-restore",
+      },
+    ],
+  },
+  pacbwebAddons: {
+    l10nId: "pacbweb-addons-settings",
+    headingLevel: 2,
+    items: [
+      { id: "pacbwebUnsignedAddons", l10nId: "pacbweb-unsigned-addons" },
+      {
+        id: "pacbwebUnsignedAddonsWarning",
+        control: "moz-message-bar",
+        l10nId: "pacbweb-unsigned-addons-warning",
+        controlAttrs: { type: "warning" },
       },
     ],
   },

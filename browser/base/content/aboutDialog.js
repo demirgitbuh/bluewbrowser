@@ -11,6 +11,9 @@
 var { AppConstants } = ChromeUtils.importESModule(
   "resource://gre/modules/AppConstants.sys.mjs"
 );
+var { PACBWEB_VERSION } = ChromeUtils.importESModule(
+  "moz-src:///browser/components/pacbweb/Version.sys.mjs"
+);
 
 if (AppConstants.MOZ_UPDATER) {
   Services.scriptloader.loadSubScript(
@@ -49,7 +52,7 @@ function init() {
   ]);
   let versionIdKey = "base";
   let versionAttributes = {
-    version: AppConstants.MOZ_APP_VERSION_DISPLAY,
+    version: `${PACBWEB_VERSION} · Firefox ${AppConstants.MOZ_APP_VERSION_DISPLAY}`,
   };
 
   let arch = Services.sysinfo.get("arch");

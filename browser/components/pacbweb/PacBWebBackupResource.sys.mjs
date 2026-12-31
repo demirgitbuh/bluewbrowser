@@ -3,7 +3,6 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
 import { BackupResource } from "moz-src:///browser/components/backup/resources/BackupResource.sys.mjs";
-import { ApiStore } from "moz-src:///browser/components/pacbweb/devtools/ApiStore.sys.mjs";
 import { NewTab } from "moz-src:///browser/components/pacbweb/NewTab.sys.mjs";
 import { ReaderNotes } from "moz-src:///browser/components/pacbweb/ReaderNotes.sys.mjs";
 import { WebPanels } from "moz-src:///browser/components/pacbweb/WebPanels.sys.mjs";
@@ -78,6 +77,7 @@ export class PacBWebApiBackupResource extends FilesBackupResource {
   }
 
   static get FILES() {
-    return ApiStore.FILES;
+    // ApiStore.sys.mjs is only loaded with its panel.
+    return ["pacbweb-api-collections"];
   }
 }

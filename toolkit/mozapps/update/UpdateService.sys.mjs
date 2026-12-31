@@ -5643,7 +5643,7 @@ export class CheckerService {
       return this.#getCheckFailedObject("update_url_not_available");
     }
 
-    let request = new XMLHttpRequest();
+    let request = new XMLHttpRequest({ mozAnon: true });
     request.open("GET", url, true);
     // Prevent the request from reading from the cache.
     request.channel.loadFlags |= Ci.nsIRequest.LOAD_BYPASS_CACHE;
@@ -6514,6 +6514,7 @@ class Downloader {
         interval,
         extraHeaders
       );
+      this._request.loadFlags |= Ci.nsIRequest.LOAD_ANONYMOUS;
       this._request.start(this, null);
     } else {
       this._bitsActiveNotifications = this.hasDownloadListeners;

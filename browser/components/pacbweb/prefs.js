@@ -245,3 +245,6 @@ pref("devtools.pacbweb-screens.enabled", true);
 // is only used on Linux; the 5 of Firefox are too late with 4 GB.
 pref("browser.tabs.unloadOnLowMemory", true);
 pref("browser.low_commit_space_threshold_percent", 10);
+
+// Follow the language of the system instead of the language of the build.
+pref("intl.locale.requested", "");

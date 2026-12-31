@@ -20,6 +20,11 @@ skip-if = ["os == 'android'"]
 
 ["test_newtab.js"]
 
+["test_package_updates.js"]
+run-if = [
+  "os == 'linux'", # Replaces an AppImage
+]
+
 ["test_privacy_profiles.js"]
 
 ["test_search_default.js"]

@@ -19,5 +19,6 @@ category browser-window-delayed-startup moz-src:///browser/components/pacbweb/Vi
 category browser-window-delayed-startup moz-src:///browser/components/pacbweb/ReaderNotes.sys.mjs ReaderNotes.addToWindow
 category browser-window-delayed-startup moz-src:///browser/components/pacbweb/WebPanels.sys.mjs WebPanels.addToWindow
 category browser-idle-startup moz-src:///browser/components/pacbweb/DownloadControl.sys.mjs DownloadControl.init
+category browser-idle-startup moz-src:///browser/components/pacbweb/PackageUpdates.sys.mjs PackageUpdates.init
 category browser-idle-startup moz-src:///browser/components/pacbweb/PasswordHint.sys.mjs PasswordHint.init
 category browser-idle-startup moz-src:///browser/components/pacbweb/FirstRun.sys.mjs FirstRun.showWizard

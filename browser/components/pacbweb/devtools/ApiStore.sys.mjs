@@ -156,7 +156,6 @@ class SecretFile {
 /** The saved requests, variables and history of the API panel. */
 export const ApiStore = {
   TOPIC: "pacbweb-api-changed",
-  FILES: [COLLECTIONS_FILE],
 
   /** @type {Collection[]} */
   collections: [],

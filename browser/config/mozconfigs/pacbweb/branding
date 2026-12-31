@@ -5,3 +5,8 @@ ac_add_options --with-distribution-id=io.github.demirgitbuh.pacbweb
 export MOZ_APP_REMOTINGNAME=pacbweb
 ac_add_options --without-crashreporter-url
 ac_add_options --enable-update-channel=release
+# The setting for unsigned add-ons decides, and it is off by default.
+export MOZ_REQUIRE_SIGNING=
+# An update has to name this channel.
+export MAR_CHANNEL_ID=pacbweb-demirarch-release
+export ACCEPTED_MAR_CHANNEL_IDS=pacbweb-demirarch-release

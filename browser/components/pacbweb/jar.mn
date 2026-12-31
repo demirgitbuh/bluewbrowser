@@ -3,6 +3,7 @@
 # file, You can obtain one at http://mozilla.org/MPL/2.0/.
 
 browser.jar:
+    content/browser/pacbweb/update-key.txt           (update-key.txt)
     content/browser/pacbweb/browser.css              (content/browser.css)
     content/browser/pacbweb/command.svg              (content/command.svg)
     content/browser/pacbweb/command-palette.css      (content/command-palette.css)

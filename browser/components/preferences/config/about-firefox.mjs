@@ -10,6 +10,9 @@ import { SettingGroupManager } from "chrome://browser/content/preferences/config
 const { AppConstants } = ChromeUtils.importESModule(
   "resource://gre/modules/AppConstants.sys.mjs"
 );
+const { PACBWEB_VERSION } = ChromeUtils.importESModule(
+  "moz-src:///browser/components/pacbweb/Version.sys.mjs"
+);
 
 const AUTO_UPDATE_CHANGED_TOPIC =
   UpdateUtils.PER_INSTALLATION_PREFS["app.update.auto"].observerTopic;
@@ -222,7 +225,7 @@ Preferences.addSetting({
       ? "aboutDialog.architecture.sixtyFourBit"
       : "aboutDialog.architecture.thirtyTwoBit";
     let arch = bundle.GetStringFromName(archResource);
-    version += ` (${arch})`;
+    version = `${PACBWEB_VERSION} · Firefox ${version} (${arch})`;
 
     // Show a release notes link if we have a URL.
     let relNotesPrefType = Services.prefs.getPrefType("app.releaseNotesURL");

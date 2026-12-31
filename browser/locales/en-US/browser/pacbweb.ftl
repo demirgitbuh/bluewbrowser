@@ -130,6 +130,21 @@ pacbweb-crashes-delete-description = This deletes every crash report on this com
 
 ## Primary password
 
+pacbweb-update-installed = PacBWeb { $version } is ready. It is used the next time you start the browser.
+pacbweb-update-available = PacBWeb { $version } is available. Update it with your package manager or from the download page.
+pacbweb-update-open =
+    .label = Open the download page
+    .accesskey = O
+pacbweb-addons-settings =
+    .label = Extensions
+pacbweb-unsigned-addons =
+    .label = Allow extensions that Mozilla has not signed
+    .description = Signed extensions passed an automatic check at addons.mozilla.org and cannot be changed unnoticed.
+pacbweb-unsigned-addons-warning =
+    .message = Unsigned extensions can be installed. Turn this off again when you do not need it.
+pacbweb-unsigned-addons-confirm-title = Allow unsigned extensions?
+pacbweb-unsigned-addons-confirm-text = Nobody has checked an unsigned extension. It can read your passwords and everything you do on websites, and other programs on this computer can add or change one without your knowledge. Only continue if you need an extension whose origin you trust.
+pacbweb-unsigned-addons-confirm-button = Allow anyway
 pacbweb-primary-password-message = Your passwords are saved on this computer. Without a primary password, anyone who can open your files can read them.
 pacbweb-primary-password-button =
     .label = Set a primary password…

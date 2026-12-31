@@ -3,3 +3,7 @@ ac_add_options --target=x86_64-pc-windows-msvc
 mk_add_options MOZ_OBJDIR=@TOPSRCDIR@/obj-pacbweb-win64
 # The service has the same name as Firefox's, so the two would replace each other.
 ac_add_options --disable-maintenance-service
+# The browser updates itself while it runs; no scheduled task is needed.
+ac_add_options --disable-update-agent
+# Reported the default browser to Mozilla.
+ac_add_options --disable-default-browser-agent

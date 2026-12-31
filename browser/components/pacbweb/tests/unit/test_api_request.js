@@ -157,14 +157,19 @@ add_task(async function test_errors() {
     /pacbweb-api-error-header/
   );
   let controller = new AbortController();
-  server.registerPathHandler("/slow", (_request, response) =>
-    response.processAsync()
-  );
+  let slowResponse = Promise.withResolvers();
+  server.registerPathHandler("/slow", (_request, response) => {
+    response.processAsync();
+    slowResponse.resolve(response);
+  });
   let promise = sendRequest(cleanRequest({ url: `${address}/slow` }), {
     signal: controller.signal,
   });
+  // The server cannot stop before it has answered.
+  let response = await slowResponse.promise;
   controller.abort();
   await Assert.rejects(promise, /AbortError/);
+  response.finish();
 });
 
 add_task(function test_variables() {
