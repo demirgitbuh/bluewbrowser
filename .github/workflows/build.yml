@@ -202,3 +202,6 @@ jobs:
       - name: Check the bundled uBlock Origin
         if: ${{ !cancelled() }}
         run: ./mach --no-interactive python scripts/buildcheck/ublock.py "$PWD/app/pacbweb"
+      - name: Check the screens panel
+        if: ${{ !cancelled() }}
+        run: ./mach --no-interactive python scripts/buildcheck/screens.py "$PWD/app/pacbweb"

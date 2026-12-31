@@ -234,3 +234,9 @@ pref(
   "doh-rollout.provider-list",
   '[{"UIName":"Quad9","uri":"https://dns.quad9.net/dns-query"},{"UIName":"Mullvad","uri":"https://dns.mullvad.net/dns-query"}]'
 );
+
+// The panels of PacBWeb in the developer tools
+pref("devtools.pacbweb-api.enabled", true);
+pref("devtools.pacbweb-json.enabled", true);
+pref("devtools.pacbweb-servers.enabled", true);
+pref("devtools.pacbweb-screens.enabled", true);

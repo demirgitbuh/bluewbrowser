@@ -2611,6 +2611,7 @@ bool nsFrameLoader::TryRemoteBrowserInternal() {
       // - DevTools webext panels if DevTools is loaded in a content frame
       // - DevTools Network Monitor, which uses content frame for HTML request
       // previews
+      // - The PacBWeb DevTools panel that shows a page on several screens
       // - Chrome mochitests can also do this.
       //
       // Note that the new frame's message manager will not be a child of the
@@ -2637,6 +2638,7 @@ bool nsFrameLoader::TryRemoteBrowserInternal() {
             "about:message"_ns,
             "about:preferences"_ns,
 #endif
+            "chrome://browser/content/pacbweb/devtools/screens.html"_ns,
             "chrome://browser/content/webext-panels.xhtml"_ns,
             "chrome://devtools/content/netmonitor/index.html"_ns,
             "chrome://devtools/content/webconsole/index.html"_ns,

@@ -2,6 +2,10 @@
 firefox-appdir = "browser"
 skip-if = ["os == 'android'"]
 
+["test_api_request.js"]
+
+["test_api_store.js"]
+
 ["test_backup_resource.js"]
 
 ["test_command_palette.js"]
@@ -9,6 +13,10 @@ skip-if = ["os == 'android'"]
 ["test_download_control.js"]
 
 ["test_firefox_import.js"]
+
+["test_json_tools.js"]
+
+["test_local_servers.js"]
 
 ["test_newtab.js"]
 

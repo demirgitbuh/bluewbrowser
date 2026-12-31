@@ -1,0 +1,319 @@
+/* This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
+
+/* The PacBWeb panels in the developer tools. They are denser than the settings
+ * pages, with sizes of their own. */
+/* stylelint-disable stylelint-plugin-mozilla/use-design-tokens */
+
+:root {
+  height: 100%;
+  background-color: var(--pacbweb-background);
+  color: var(--pacbweb-text);
+}
+
+body {
+  box-sizing: border-box;
+  height: 100%;
+  font-size: 12px;
+  margin: 0;
+  overflow: hidden;
+}
+
+.panel {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 100%;
+  padding: 8px;
+  overflow: auto;
+}
+
+h2 {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+p {
+  margin: 0;
+}
+
+:root body :is(button, select, input, textarea) {
+  box-sizing: border-box;
+  min-height: 28px;
+  margin: 0;
+  padding: 3px 9px;
+  border: 1px solid var(--pacbweb-border);
+  border-radius: var(--pacbweb-radius-control);
+  color: var(--pacbweb-text);
+  background-color: var(--pacbweb-surface);
+  font-family: inherit;
+  font-size: 12px;
+
+  &:focus-visible {
+    outline: 2px solid var(--pacbweb-accent);
+    outline-offset: 1px;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+  }
+}
+
+:root body button {
+  min-width: 0;
+  font-weight: 500;
+
+  &:not(:disabled):hover {
+    background-color: color-mix(in srgb, var(--pacbweb-text) 8%, var(--pacbweb-surface));
+  }
+
+  &.primary {
+    border-color: transparent;
+    color: var(--pacbweb-on-accent);
+    background-color: var(--pacbweb-accent);
+
+    &:not(:disabled):hover {
+      background-color: var(--color-accent-primary-hover);
+    }
+  }
+
+  &.icon {
+    flex: none;
+    width: 28px;
+    padding: 0;
+    border-color: transparent;
+    background: transparent center / 14px no-repeat;
+    -moz-context-properties: fill;
+    fill: currentColor;
+
+    &.delete {
+      background-image: url("chrome://global/skin/icons/close.svg");
+      background-size: 12px;
+    }
+    &.add {
+      background-image: url("chrome://global/skin/icons/plus.svg");
+    }
+  }
+}
+
+input:is([type="checkbox"], [type="radio"]) {
+  min-height: 0;
+  padding: 0;
+  accent-color: var(--pacbweb-accent);
+}
+
+textarea,
+pre {
+  font-family: var(--pacbweb-font-family);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+textarea {
+  width: 100%;
+  min-height: 90px;
+  resize: vertical;
+  /* Code reads from left to right in every language. */
+  direction: ltr;
+}
+
+pre {
+  margin: 0;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  direction: ltr;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+:is(th, td) {
+  padding: 4px 8px;
+  border-bottom: 1px solid var(--pacbweb-border);
+  text-align: start;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+th {
+  color: var(--pacbweb-text-secondary);
+  font-weight: 500;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+
+  > .grow {
+    flex: 1 1 120px;
+    min-width: 0;
+  }
+  > h2.grow {
+    flex-basis: 60px;
+    overflow-wrap: anywhere;
+  }
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid var(--pacbweb-border);
+  border-radius: var(--pacbweb-radius-panel);
+  background-color: var(--pacbweb-surface);
+}
+
+.secondary {
+  color: var(--pacbweb-text-secondary);
+}
+
+.error {
+  color: light-dark(#b3261e, #ff8a80);
+}
+
+.good {
+  color: light-dark(#1b6e3c, #6fdc9a);
+}
+
+[role="tablist"] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+
+  > button {
+    border-color: transparent;
+    background-color: transparent;
+    color: var(--pacbweb-text-secondary);
+
+    &[aria-selected="true"] {
+      color: var(--pacbweb-text);
+      background-color: var(--pacbweb-active);
+    }
+  }
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) minmax(0, 2fr) auto;
+  gap: 6px;
+  align-items: center;
+
+  > .value {
+    direction: ltr;
+  }
+}
+
+/* The API panel */
+.api {
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8px;
+  height: 100%;
+
+  > section {
+    min-height: 0;
+    overflow: auto;
+  }
+
+  @media (width < 900px) {
+    grid-template-columns: 170px minmax(0, 1fr);
+    overflow: auto;
+
+    > .response {
+      grid-column: 2;
+    }
+  }
+  @media (width < 520px) {
+    display: flex;
+    flex-direction: column;
+
+    > section {
+      flex: none;
+    }
+  }
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  > li {
+    display: flex;
+    align-items: center;
+
+    > button:first-child {
+      flex: 1;
+      overflow: hidden;
+      border-color: transparent;
+      background-color: transparent;
+      text-align: start;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+
+      &:hover {
+        background-color: var(--pacbweb-hover);
+      }
+    }
+  }
+}
+
+/* The JSON panel */
+.split {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 8px;
+}
+
+.tree {
+  overflow: auto;
+  direction: ltr;
+
+  details > :not(summary) {
+    padding-inline-start: 16px;
+  }
+  .key {
+    color: var(--pacbweb-accent);
+  }
+}
+
+/* The screens panel */
+.screens {
+  display: flex;
+  flex: 1;
+  gap: 16px;
+  align-items: flex-start;
+  min-height: 0;
+  overflow: auto;
+}
+
+.screen {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 4px;
+
+  > .viewport {
+    overflow: hidden;
+    border: 1px solid var(--pacbweb-border);
+    border-radius: var(--pacbweb-radius-panel);
+    background-color: #ffffff;
+
+    > browser {
+      display: block;
+    }
+  }
+}

@@ -14,7 +14,10 @@ import { BookmarksBackupResource } from "moz-src:///browser/components/backup/re
 import { CredentialsAndSecurityBackupResource } from "moz-src:///browser/components/backup/resources/CredentialsAndSecurityBackupResource.sys.mjs";
 import { FormHistoryBackupResource } from "moz-src:///browser/components/backup/resources/FormHistoryBackupResource.sys.mjs";
 import { MiscDataBackupResource } from "moz-src:///browser/components/backup/resources/MiscDataBackupResource.sys.mjs";
-import { PacBWebBackupResource } from "moz-src:///browser/components/pacbweb/PacBWebBackupResource.sys.mjs";
+import {
+  PacBWebApiBackupResource,
+  PacBWebBackupResource,
+} from "moz-src:///browser/components/pacbweb/PacBWebBackupResource.sys.mjs";
 import { PlacesBackupResource } from "moz-src:///browser/components/backup/resources/PlacesBackupResource.sys.mjs";
 import { PreferencesBackupResource } from "moz-src:///browser/components/backup/resources/PreferencesBackupResource.sys.mjs";
 import { SessionStoreBackupResource } from "moz-src:///browser/components/backup/resources/SessionStoreBackupResource.sys.mjs";
@@ -27,6 +30,7 @@ export {
   CredentialsAndSecurityBackupResource,
   FormHistoryBackupResource,
   MiscDataBackupResource,
+  PacBWebApiBackupResource,
   PacBWebBackupResource,
   PlacesBackupResource,
   PreferencesBackupResource,

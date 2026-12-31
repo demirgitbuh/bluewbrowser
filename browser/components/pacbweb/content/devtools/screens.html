@@ -1,0 +1,28 @@
+<!-- This Source Code Form is subject to the terms of the Mozilla Public
+   - License, v. 2.0. If a copy of the MPL was not distributed with this
+   - file, You can obtain one at http://mozilla.org/MPL/2.0/. -->
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src chrome: resource:; style-src chrome: resource:; font-src chrome:; img-src chrome:; connect-src 'none'; object-src 'none'"
+    />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="stylesheet" href="chrome://global/skin/in-content/common.css" />
+    <link
+      rel="stylesheet"
+      href="chrome://browser/content/pacbweb/devtools/panels.css"
+    />
+    <link rel="localization" href="branding/brand.ftl" />
+    <link rel="localization" href="browser/pacbweb.ftl" />
+    <script
+      type="module"
+      src="chrome://browser/content/pacbweb/devtools/screens.mjs"
+    ></script>
+  </head>
+  <body>
+    <pacbweb-screens></pacbweb-screens>
+  </body>
+</html>

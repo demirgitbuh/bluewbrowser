@@ -537,6 +537,12 @@ if (Services.prefs.getBoolPref("devtools.anti-tracking.enabled", false)) {
   defaultTools.push(Tools.antitracking);
 }
 
+const { getPanelDefinitions } = ChromeUtils.importESModule(
+  "moz-src:///browser/components/pacbweb/devtools/DevToolsPanels.sys.mjs",
+  { global: "shared" }
+);
+defaultTools.push(...getPanelDefinitions());
+
 exports.defaultTools = defaultTools;
 
 Tools.darkTheme = {

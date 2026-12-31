@@ -18,6 +18,9 @@ run-if = ["os == 'linux'"]
 
 ["browser_password_hint.js"]
 
+["browser_devtools_panels.js"]
+support-files = ["screens.html"]
+
 ["browser_dns_settings.js"]
 
 ["browser_downloads.js"]

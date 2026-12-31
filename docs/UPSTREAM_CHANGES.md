@@ -65,8 +65,10 @@ Every edit to a file that comes from Firefox is listed here with its reason. New
 | `toolkit/components/downloads/DownloadCore.sys.mjs`, `DownloadIntegration.sys.mjs` | Reports received data to the speed limit, and keeps downloads that wait for their turn | Download manager |
 | `browser/components/downloads/DownloadsViewUI.sys.mjs` | Shows that a download waits for its turn | Download manager |
 | `toolkit/mozapps/downloads/HelperAppDlg.sys.mjs`, `toolkit/content/contentAreaUtils.js` | Ask the folder rules where a file goes | Download manager |
-| `browser/components/backup/BackupResources.sys.mjs` | Adds the notes and the sites in the sidebar to a backup | Backup |
+| `browser/components/backup/BackupResources.sys.mjs` | Adds the notes, the sites in the sidebar and the saved API requests to a backup | Backup |
 | `browser/components/backup/` (`ArchiveEncryptionState.sys.mjs`, `BackupService.sys.mjs`, `resources/CredentialsAndSecurityBackupResource.sys.mjs`) | Encrypted backups also work on Linux systems without a running keyring | Backup |
 | `browser/components/migration/` (`MigrationUtils.sys.mjs`, `MigrationWizardParent.sys.mjs`) | Lists Firefox, LibreWolf and Zen, which are imported by `FirefoxImport.sys.mjs` | Import |
 | `browser/components/migration/ChromeMigrationUtils.sys.mjs`, `ChromeProfileMigrator.sys.mjs` | Finds browsers that are installed with Flatpak, and offers a CSV file for passwords on Linux | Import |
 | `browser/components/migration/` (`MigrationWizardChild.sys.mjs`, `MigrationWizardParent.sys.mjs`, `content/migration-wizard.mjs`, `content/migration-wizard-constants.mjs`) | A page that explains the CSV file for every Chromium browser; the existing one is only for Chrome on Windows | Import |
+| `devtools/client/definitions.js` | Adds the panels from `DevToolsPanels.sys.mjs` | API, JSON, local servers and screens panels |
+| `dom/base/nsFrameLoader.cpp` | The screens panel may show pages, like the console and the network panel | Screens panel |

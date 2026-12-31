@@ -36,8 +36,10 @@ Temel: Firefox 162.0.2 (`FIREFOX_162_0_2_RELEASE`). Son güncelleme: 2026-12-31.
 - Paketteki uBlock Origin imzalı, etkin, özel pencerelerde çalışıyor, kaldırılınca geri gelmiyor (`scripts/buildcheck/ublock.py`).
 - DNS seçimi ayarlarda da Quad9, Mullvad veya özel adres olarak değiştirilebiliyor.
 - Ekran görüntüleri iki sekme düzeninde, üç temada, 1366x768 ve 1920x1080 boyutlarında alındı. 1366x768 yeni sekme ve 1920x1080 ayarlar sayfası incelendi.
+- 7. aşama: geliştirici araçlarına dört panel eklendi. API testi (koleksiyon, değişken, geçmiş, cURL), JSON/JWT (tamamen çevrimdışı), yerel sunucular ve çoklu ekran. Kayıtlı istekler parola anahtarıyla şifreli saklanıyor ve yalnızca şifreli yedeğe giriyor.
 
 ## Sürenler
+- Çoklu ekran paneli `nsFrameLoader.cpp` içinde bir satır gerektiriyor. Yerel testte panel izinli bir adresten açıldı ve geçti; gerçek adres CI paketinde `scripts/buildcheck/screens.py` ile sınanacak.
 - Marka kalıntıları temizlendi: `CustomIconManager` simgeleri (Firefox logoları), NSIS dosyalarındaki Mozilla yardım adresleri, güncelleme adresi, kurucu telemetrisi ve `MozillaMaintenance` hizmeti. CI derlemesindeki Windows ve Linux paketlerinde doğrulanacak.
 - CI'deki gizlilik kontrolünde tek kalan madde WebGL'di: makinede ekran sürücüsü yoktu. Aynı paket geliştirme makinesinde altı kontrolün altısını da geçti. CI'ye yazılımsal sürücü eklendi, sonucu bekleniyor.
 
