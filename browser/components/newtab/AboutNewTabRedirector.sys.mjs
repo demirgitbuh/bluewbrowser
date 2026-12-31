@@ -425,21 +425,7 @@ class BaseAboutNewTabRedirector {
    * the newtab page has no effect on the result of this function.
    */
   get defaultURL() {
-    if (this.remoteRendererEnabled) {
-      return "resource://newtab/data/content/remote-renderer-host.html";
-    }
-
-    // Generate the desired activity stream resource depending on state, e.g.,
-    // "resource://newtab/prerendered/activity-stream.html"
-    // "resource://newtab/prerendered/activity-stream-debug.html"
-    // "resource://newtab/prerendered/activity-stream-noscripts.html"
-    return [
-      "resource://newtab/prerendered/",
-      "activity-stream",
-      this.activityStreamDebug && this.selfLoadingEnabled ? "-debug" : "",
-      this.selfLoadingEnabled ? "" : "-noscripts",
-      ".html",
-    ].join("");
+    return "chrome://browser/content/pacbweb/newtab.html";
   }
 
   newChannel() {
@@ -472,8 +458,6 @@ class BaseAboutNewTabRedirector {
  * before the AboutNewTabRedirectorChild has a chance to handle the request).
  */
 export class AboutNewTabRedirectorParent extends BaseAboutNewTabRedirector {
-  #addonInitialized = false;
-  #suspendedChannels = [];
   #addonInitializedPromise = null;
   #addonInitializedResolver = null;
 
@@ -484,46 +468,13 @@ export class AboutNewTabRedirectorParent extends BaseAboutNewTabRedirector {
     this.#addonInitializedPromise = promise;
     this.#addonInitializedResolver = resolve;
 
-    ChromeUtils.registerWindowActor("AboutNewTab", {
-      parent: {
-        esModuleURI: "resource:///actors/AboutNewTabParent.sys.mjs",
-      },
-      child: {
-        esModuleURI: "resource:///actors/AboutNewTabChild.sys.mjs",
-        events: {
-          DOMDocElementInserted: {},
-          DOMContentLoaded: { capture: true },
-          load: { capture: true },
-          unload: { capture: true },
-          pageshow: {},
-          visibilitychange: {},
-        },
-        observers: ["intl:l10n-sources-changed"],
-      },
-      // The wildcard on about:newtab is for the # parameter
-      // that is used for the newtab devtools. The wildcard for about:home
-      // is similar, and also allows for falling back to loading the
-      // about:home document dynamically if an attempt is made to load
-      // about:home?jscache from the AboutHomeStartupCache as a top-level
-      // load.
-      matches: ["about:home*", "about:newtab*"],
-      remoteTypes: ["privilegedabout"],
-    });
     this.wrappedJSObject = this;
   }
 
   /**
-   * Waits for the AddonManager to be fully initialized, and for the built-in
-   * addon to be ready. Once that's done, it tterates any suspended channels and
-   * resumes them, now that the built-in addon has been set up.
+   * Called by the newtab add-on, which PacBWeb does not ship.
    */
   notifyBuiltInAddonInitialized() {
-    this.#addonInitialized = true;
-
-    for (let suspendedChannel of this.#suspendedChannels) {
-      suspendedChannel.resume();
-    }
-    this.#suspendedChannels = [];
     this.#addonInitializedResolver();
   }
 
@@ -553,29 +504,7 @@ export class AboutNewTabRedirectorParent extends BaseAboutNewTabRedirector {
     );
     resultChannel.originalURI = uri;
 
-    if (!this.#addonInitialized) {
-      return this.#getSuspendedChannel(resultChannel);
-    }
-
     return resultChannel;
-  }
-
-  /**
-   * Wraps an nsIChannel with an nsISuspendableChannelWrapper, suspends that
-   * wrapper, and then stores the wrapper in #suspendedChannels so that it can
-   * be resumed with a call to #notifyBuildInAddonInitialized.
-   *
-   * @param {nsIChannel} innerChannel
-   *   The channel to wrap and suspend.
-   * @returns {nsISuspendableChannelWrapper}
-   */
-  #getSuspendedChannel(innerChannel) {
-    let suspendedChannel =
-      Services.io.newSuspendableChannelWrapper(innerChannel);
-    suspendedChannel.suspend();
-
-    this.#suspendedChannels.push(suspendedChannel);
-    return suspendedChannel;
   }
 }
 

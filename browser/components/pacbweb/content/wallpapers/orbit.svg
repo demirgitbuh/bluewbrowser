@@ -1,0 +1,24 @@
+<!-- This Source Code Form is subject to the terms of the Mozilla Public
+   - License, v. 2.0. If a copy of the MPL was not distributed with this
+   - file, You can obtain one at http://mozilla.org/MPL/2.0/. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1200" preserveAspectRatio="xMidYMid slice">
+  <path fill="#0b0f14" d="M0 0h1920v1200H0z"/>
+  <g fill="none" stroke="#39b8f5" stroke-width="2">
+    <circle cx="1500" cy="1060" r="180" opacity="0.42"/>
+    <circle cx="1500" cy="1060" r="310" opacity="0.38"/>
+    <circle cx="1500" cy="1060" r="440" opacity="0.34"/>
+    <circle cx="1500" cy="1060" r="570" opacity="0.30"/>
+    <circle cx="1500" cy="1060" r="700" opacity="0.26"/>
+    <circle cx="1500" cy="1060" r="830" opacity="0.22"/>
+    <circle cx="1500" cy="1060" r="960" opacity="0.18"/>
+    <circle cx="1500" cy="1060" r="1090" opacity="0.14"/>
+    <circle cx="1500" cy="1060" r="1220" opacity="0.10"/>
+    <circle cx="1500" cy="1060" r="1350" opacity="0.06"/>
+    <circle cx="1500" cy="1060" r="1480" opacity="0.06"/>
+  </g>
+  <circle cx="1271" cy="851" r="22" fill="#5cc8fa"/>
+  <circle cx="1316" cy="521" r="14" fill="#e8f1f8"/>
+  <circle cx="733" cy="743" r="30" fill="#1c6f9c"/>
+  <circle cx="859" cy="179" r="18" fill="#39b8f5"/>
+  <circle cx="1500" cy="1060" r="96" fill="#39b8f5"/>
+</svg>

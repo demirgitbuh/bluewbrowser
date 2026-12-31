@@ -9,12 +9,8 @@ const lazy = {};
 
 ChromeUtils.defineESModuleGetters(lazy, {
   AboutNewTabParent: "resource:///actors/AboutNewTabParent.sys.mjs",
-  AboutNewTabResourceMapping:
-    "resource:///modules/AboutNewTabResourceMapping.sys.mjs",
-  ActivityStream: "resource://newtab/lib/ActivityStream.sys.mjs",
-  NimbusFeatures: "resource://nimbus/ExperimentAPI.sys.mjs",
+  NewTab: "moz-src:///browser/components/pacbweb/NewTab.sys.mjs",
   ObjectUtils: "resource://gre/modules/ObjectUtils.sys.mjs",
-  ProfileAge: "resource://gre/modules/ProfileAge.sys.mjs",
   TelemetryReportingPolicy:
     "resource://gre/modules/TelemetryReportingPolicy.sys.mjs",
 });
@@ -24,7 +20,6 @@ const PREF_ACTIVITY_STREAM_DEBUG = "browser.newtabpage.activity-stream.debug";
 // AboutHomeStartupCache needs us in "quit-application", so stay alive longer.
 // TODO: We could better have a shared async shutdown blocker?
 const TOPIC_APP_QUIT = "profile-before-change";
-const TRAINHOP_NIMBUS_FEATURE = "newtabTrainhop";
 
 export const AboutNewTab = {
   QueryInterface: ChromeUtils.generateQI([
@@ -81,10 +76,6 @@ export const AboutNewTab = {
         this.notifyChange();
       }
     );
-
-    // Make sure to register newtab resource mapping as early as possible
-    // on startup.
-    lazy.AboutNewTabResourceMapping.init();
 
     // ActivityStream.init() also sets this default,
     // but it is gated behind TOU acceptance, which is too late for
@@ -181,71 +172,9 @@ export const AboutNewTab = {
   },
 
   /**
-   * onBrowserReady - Continues the initialization of Activity Stream after browser is ready.
+   * Activity Stream is not part of PacBWeb; NewTab.sys.mjs serves the page.
    */
-  async onBrowserReady() {
-    if (this.activityStream && this.activityStream.initialized) {
-      return;
-    }
-
-    // We want to block newtab startup on two things:
-    //  - The built-in addon has reported that it has finished
-    //    initializing
-    //  - The TRAINHOP_NIMBUS_FEATURE feature is up-to-date and ready to
-    //    read.
-    //
-    // That way, when the various feeds initialize, they can be certain that
-    // the addon has finished registering its resources, and that the
-    // trainhopConfig value computed in PrefsFeed is ready to be read.
-
-    const nimbusFeature = lazy.NimbusFeatures[TRAINHOP_NIMBUS_FEATURE];
-    const trainhopFeatureReady = nimbusFeature.ready();
-
-    let redirector = Cc[
-      "@mozilla.org/network/protocol/about;1?what=newtab"
-    ].getService(Ci.nsIAboutModule).wrappedJSObject;
-
-    const addonInitted = redirector.promiseBuiltInAddonInitialized;
-
-    // The ProfileAge function itself returns a Promise, which resolves to the
-    // underlying accessor, and the created getter on that accessor also returns
-    // a Promise. This construct gives us a Promise that ultimately resolves
-    // to the created timestamp.
-    const profileCreatedAccessorReady = lazy
-      .ProfileAge()
-      .then(accessor => accessor.created);
-
-    const [createdTimestamp] = await Promise.all([
-      profileCreatedAccessorReady,
-      trainhopFeatureReady,
-      addonInitted,
-    ]);
-    const createdInstant = createdTimestamp
-      ? Temporal.Instant.fromEpochMilliseconds(createdTimestamp)
-      : null;
-
-    lazy.AboutNewTabResourceMapping.scheduleUpdateTrainhopAddonState();
-
-    try {
-      this.activityStream = new lazy.ActivityStream(createdInstant);
-      Glean.newtab.activityStreamCtorSuccess.set(true);
-      this._activityStreamResolver();
-    } catch (error) {
-      // Send Activity Stream loading failure telemetry
-      // This probe will help to monitor if ActivityStream failure has crossed
-      // a threshold and send alert. See Bug 1965278
-      Glean.newtab.activityStreamCtorSuccess.set(false);
-      console.error(error);
-      throw error;
-    }
-
-    try {
-      this.activityStream.init();
-      this._subscribeToActivityStream();
-    } catch (e) {
-      console.error(e);
-    }
-  },
+  async onBrowserReady() {},
 
   _subscribeToActivityStream() {
     const store = this.activityStream.store;
@@ -298,9 +227,7 @@ export const AboutNewTab = {
   },
 
   getTopSites() {
-    return this.activityStream
-      ? this.activityStream.store.getState().TopSites.rows
-      : [];
+    return lazy.NewTab.shortcuts;
   },
 
   /**

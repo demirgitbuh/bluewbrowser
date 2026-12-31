@@ -191,3 +191,13 @@ pref("pacbweb.theme.black", false);
 pref("pacbweb.theme.accent", "");
 
 pref("pacbweb.firstrun.done", false);
+
+// The new tab page
+pref("browser.startup.homepage.abouthome_cache.enabled", false);
+pref("browser.newtabpage.activity-stream.feeds.system.topsites", true);
+pref("pacbweb.newtab.clock", true);
+pref("pacbweb.newtab.search", true);
+pref("pacbweb.newtab.shortcuts", true);
+pref("pacbweb.newtab.shortcuts.list", "[]");
+pref("pacbweb.newtab.trackers", true);
+pref("pacbweb.newtab.wallpaper", "none");

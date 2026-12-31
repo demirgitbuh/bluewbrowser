@@ -4,6 +4,7 @@ category browser-before-ui-startup moz-src:///browser/components/pacbweb/FirstRu
 category browser-before-ui-startup moz-src:///browser/components/pacbweb/UBlock.sys.mjs UBlock.init
 category browser-before-ui-startup moz-src:///browser/components/pacbweb/SiteRepair.sys.mjs SiteRepair.init
 category browser-before-ui-startup moz-src:///browser/components/pacbweb/Motion.sys.mjs Motion.init
+category browser-before-ui-startup moz-src:///browser/components/pacbweb/NewTab.sys.mjs NewTab.init
 category browser-before-ui-startup moz-src:///browser/components/pacbweb/Workspaces.sys.mjs Workspaces.init
 category browser-window-delayed-startup moz-src:///browser/components/pacbweb/Motion.sys.mjs Motion.addToWindow
 category browser-window-delayed-startup moz-src:///browser/components/pacbweb/Workspaces.sys.mjs Workspaces.addToWindow

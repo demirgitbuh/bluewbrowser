@@ -7,6 +7,10 @@ until it has an entry here.
 | --- | --- |
 | `browser/components/sidebar/tests/browser/browser_sidebar_prefs.js` | Expects the AI chat and synced tabs panels, which PacBWeb removes |
 | `browser/components/migration/tests/browser/browser_permissions.js` | Waits for a telemetry histogram; telemetry is not compiled in |
+| `browser/components/urlbar/tests/browser/browser_top_sites.js` | Fills the new tab add-on's top sites; PacBWeb uses the user's shortcuts instead |
+| `browser/components/urlbar/tests/browser-telemetry/browser_handoff.js` | Expects search telemetry |
+| `browser/components/tabbrowser/test/browser/tabs/browser_new_tab_in_privilegedabout_process_pref.js` | Waits for `about:welcome`, which is turned off; it passes without those lines |
+| `browser/components/newtab/test`, `browser/extensions/newtab/test` | Test the new tab add-on, which is not built |
 | `toolkit/components/crashes/tests/xpcshell/test_crash_manager.js` (`test_main_crash_event_file`) | Expects a crash ping |
 
 `browser/base/content/test/browser-protectionsUI/browser_protectionsUI.js` cannot

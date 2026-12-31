@@ -227,3 +227,82 @@ pacbweb-split-handle =
 #   $index (Number): the position of the tab in the split view
 #   $total (Number): the number of tabs in the split view
 pacbweb-split-tab-label = { $label }, Split view, { $index } of { $total }
+
+## New tab page
+
+pacbweb-newtab-title = New Tab
+pacbweb-newtab-shortcuts =
+    .aria-label = Shortcuts
+pacbweb-newtab-customize =
+    .title = Customize this page
+pacbweb-newtab-customize-title = Customize
+pacbweb-newtab-wallpaper = Wallpaper
+pacbweb-newtab-wallpaper-own = Use your own picture…
+pacbweb-newtab-wallpaper-pick = Choose a wallpaper
+pacbweb-newtab-wallpaper-failed = This file is not a supported picture, or it is larger than 25 MB.
+pacbweb-newtab-shortcut-add = Add shortcut
+pacbweb-newtab-shortcut-edit-title = Edit shortcut
+pacbweb-newtab-shortcut-name = Name
+pacbweb-newtab-shortcut-address = Address
+pacbweb-newtab-shortcut-invalid = Enter a web address, such as example.com.
+pacbweb-newtab-shortcut-remove = Remove
+pacbweb-newtab-shortcut-cancel = Cancel
+pacbweb-newtab-shortcut-save = Save
+# Variables:
+#   $title (String): the name of the shortcut
+pacbweb-newtab-shortcut-edit =
+    .title = Edit { $title }
+# Variables:
+#   $count (Number): the number of blocked trackers
+pacbweb-newtab-trackers =
+    { $count ->
+        [one] { $count } tracker blocked
+       *[other] { $count } trackers blocked
+    }
+pacbweb-newtab-wallpaper-none =
+    .title = No wallpaper
+    .aria-label = No wallpaper
+pacbweb-newtab-wallpaper-dunes =
+    .title = Dunes
+    .aria-label = Dunes
+pacbweb-newtab-wallpaper-orbit =
+    .title = Orbit
+    .aria-label = Orbit
+pacbweb-newtab-wallpaper-ridge =
+    .title = Mountains
+    .aria-label = Mountains
+pacbweb-newtab-wallpaper-tiles =
+    .title = Tiles
+    .aria-label = Tiles
+pacbweb-newtab-show-clock = Clock and date
+pacbweb-newtab-show-search = Search box
+pacbweb-newtab-show-shortcuts = Shortcuts
+pacbweb-newtab-show-trackers = Number of blocked trackers
+pacbweb-newtab-settings =
+    .label = New tab page
+    .description = This page makes no network requests. Shortcuts can be edited on the page itself.
+pacbweb-newtab-settings-clock =
+    .label = Clock and date
+pacbweb-newtab-settings-search =
+    .label = Search box
+pacbweb-newtab-settings-shortcuts =
+    .label = Shortcuts
+pacbweb-newtab-settings-trackers =
+    .label = Number of blocked trackers
+    .description = Counts what the built-in protection blocks. uBlock Origin keeps its own count.
+pacbweb-newtab-settings-wallpaper =
+    .label = Wallpaper
+pacbweb-newtab-settings-wallpaper-none =
+    .label = No wallpaper
+pacbweb-newtab-settings-wallpaper-dunes =
+    .label = Dunes
+pacbweb-newtab-settings-wallpaper-orbit =
+    .label = Orbit
+pacbweb-newtab-settings-wallpaper-ridge =
+    .label = Mountains
+pacbweb-newtab-settings-wallpaper-tiles =
+    .label = Tiles
+pacbweb-newtab-settings-wallpaper-custom =
+    .label = Your own picture
+pacbweb-newtab-settings-wallpaper-pick =
+    .label = Choose a picture…

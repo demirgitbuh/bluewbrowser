@@ -5,6 +5,8 @@ support-files = ["head.js"]
 
 ["browser_firstrun.js"]
 
+["browser_newtab.js"]
+
 ["browser_password_hint.js"]
 
 ["browser_site_repair.js"]

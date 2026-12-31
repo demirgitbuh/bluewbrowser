@@ -1,0 +1,12 @@
+<!-- This Source Code Form is subject to the terms of the Mozilla Public
+   - License, v. 2.0. If a copy of the MPL was not distributed with this
+   - file, You can obtain one at http://mozilla.org/MPL/2.0/. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1200" preserveAspectRatio="xMidYMid slice">
+  <linearGradient id="s" x2="0" y2="1"><stop stop-color="#0a1a28"/><stop offset="1" stop-color="#2b6c91"/></linearGradient>
+  <path fill="url(#s)" d="M0 0h1920v1200H0z"/>
+  <circle cx="1390" cy="430" r="90" fill="#cfeafb"/>
+  <path fill="#1d506e" stroke="#1d506e" stroke-width="16" stroke-linejoin="round" d="M-40 1200V760L86 656L221 719L312 666L465 754L596 601L688 728L800 671L896 733L1034 667L1149 755L1304 621L1396 724L1496 647L1661 720L1820 668L1978 723L2113 669V1200Z"/>
+  <path fill="#143a52" stroke="#143a52" stroke-width="16" stroke-linejoin="round" d="M-40 1200V880L93 780L269 872L411 732L534 846L654 712L798 845L1007 698L1135 874L1314 712L1500 868L1652 773L1827 835L1940 713L2052 841V1200Z"/>
+  <path fill="#0d2536" stroke="#0d2536" stroke-width="16" stroke-linejoin="round" d="M-40 1200V1010L142 847L381 961L591 851L837 987L1043 879L1219 966L1411 900L1617 977L1873 867L2117 992V1200Z"/>
+  <path fill="#0a141d" stroke="#0a141d" stroke-width="16" stroke-linejoin="round" d="M-40 1200V1130L270 1046L455 1098L717 1034L959 1121L1239 1002L1404 1126L1701 982L1936 1109L2180 992V1200Z"/>
+</svg>

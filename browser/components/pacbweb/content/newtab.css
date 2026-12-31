@@ -1,0 +1,339 @@
+/* This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
+
+/* A page of its own, with its own sizes. */
+/* stylelint-disable stylelint-plugin-mozilla/use-design-tokens */
+
+:root {
+  height: 100%;
+  background-color: var(--pacbweb-background);
+
+  /* The wallpapers are dark, and so is the shade over the user's own picture. */
+  &[data-wallpaper]:not([data-wallpaper="none"]) {
+    color-scheme: dark;
+  }
+}
+
+body {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  margin: 0;
+  color: var(--pacbweb-text);
+  background: var(--pacbweb-background) center / cover no-repeat fixed;
+
+  &[hidden] {
+    display: none;
+  }
+
+  :root[data-wallpaper="dunes"] & {
+    background-image: url("chrome://browser/content/pacbweb/wallpapers/dunes.svg");
+  }
+  :root[data-wallpaper="orbit"] & {
+    background-image: url("chrome://browser/content/pacbweb/wallpapers/orbit.svg");
+  }
+  :root[data-wallpaper="ridge"] & {
+    background-image: url("chrome://browser/content/pacbweb/wallpapers/ridge.svg");
+  }
+  :root[data-wallpaper="tiles"] & {
+    background-image: url("chrome://browser/content/pacbweb/wallpapers/tiles.svg");
+  }
+  :root[data-wallpaper="custom"] & {
+    box-shadow: inset 0 0 0 100vmax rgb(0 0 0 / 45%);
+  }
+}
+
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  padding: 32px 24px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+#clock {
+  text-align: center;
+}
+
+#time {
+  font-size: 72px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+
+#date {
+  color: var(--pacbweb-text-secondary);
+}
+
+:root[data-wallpaper="custom"] :is(#date, #trackers) {
+  color: var(--pacbweb-text);
+}
+
+#search {
+  width: min(640px, 100%);
+  height: 48px;
+}
+
+content-search-handoff-ui {
+  --content-search-handoff-ui-background-color: var(--pacbweb-surface);
+  --content-search-handoff-ui-color: var(--pacbweb-text);
+  --content-search-handoff-ui-fill: var(--pacbweb-text-secondary);
+  --content-search-handoff-ui-caret-color: var(--pacbweb-accent);
+  --content-search-handoff-ui-border-width: 1px;
+  --content-search-handoff-ui-border-radius: var(--pacbweb-radius-panel);
+  --content-search-handoff-ui-unfocused-border-color: var(--pacbweb-border);
+  --content-search-handoff-ui-fakefocus-border-color: var(--pacbweb-accent);
+  --content-search-handoff-ui-fakefocus-box-shadow-inner: transparent;
+  --content-search-handoff-ui-fakefocus-box-shadow-outer: transparent;
+  display: block;
+  height: 100%;
+}
+
+#shortcuts {
+  width: min(760px, 100%);
+
+  > ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    position: relative;
+  }
+
+  a,
+  #add {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 104px;
+    height: 96px;
+    margin: 0;
+    padding: 8px;
+    font-size: 13px;
+    font-weight: normal;
+    color: var(--pacbweb-text);
+    text-decoration: none;
+    background-color: var(--pacbweb-surface);
+    border: 1px solid var(--pacbweb-border);
+    border-radius: var(--pacbweb-radius-panel);
+
+    &:hover {
+      border-color: var(--pacbweb-accent);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--pacbweb-accent);
+      outline-offset: 2px;
+    }
+  }
+
+  #add {
+    color: var(--pacbweb-text-secondary);
+    background-color: transparent;
+    border-style: dashed;
+  }
+
+  img {
+    width: 32px;
+    height: 32px;
+    -moz-context-properties: fill;
+    fill: var(--pacbweb-text-secondary);
+    border-radius: 6px;
+  }
+
+  span {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .edit {
+    position: absolute;
+    inset-block-start: 4px;
+    inset-inline-end: 4px;
+    min-width: 0;
+    width: 24px;
+    height: 24px;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    background: url("chrome://global/skin/icons/edit-outline.svg") center / 14px no-repeat;
+    -moz-context-properties: fill;
+    fill: var(--pacbweb-text);
+    opacity: 0;
+
+    li:hover > &,
+    &:focus-visible {
+      opacity: 1;
+    }
+  }
+}
+
+footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 32px;
+  padding: 12px 16px;
+}
+
+#trackers {
+  margin: 0;
+  font-size: 13px;
+  color: var(--pacbweb-text-secondary);
+}
+
+#customize {
+  min-width: 0;
+  width: 36px;
+  height: 36px;
+  margin: 0;
+  margin-inline-start: auto;
+  padding: 0;
+  background: url("chrome://global/skin/icons/settings.svg") center no-repeat;
+  border-color: transparent;
+
+  &:hover {
+    background-color: var(--pacbweb-hover);
+  }
+
+  -moz-context-properties: fill;
+  fill: var(--pacbweb-text);
+}
+
+#panel,
+#editor {
+  box-sizing: border-box;
+  color: var(--pacbweb-text);
+  background-color: var(--pacbweb-surface);
+  border: 1px solid var(--pacbweb-border);
+  border-radius: var(--pacbweb-radius-panel);
+  box-shadow: 0 12px 40px rgb(0 0 0 / 35%);
+}
+
+#panel {
+  inset: auto;
+  inset-block-end: 64px;
+  inset-inline-end: 16px;
+  width: 320px;
+  max-height: calc(100vh - 80px);
+  margin: 0;
+  padding: 16px;
+  overflow-y: auto;
+
+  h2 {
+    margin: 0 0 12px;
+    font-size: 16px;
+  }
+
+  h3 {
+    margin: 16px 0 8px;
+    font-size: 14px;
+  }
+}
+
+#pieces > label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-block: 6px;
+}
+
+#wallpapers {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.wallpaper {
+  aspect-ratio: 16 / 10;
+  background: var(--pacbweb-background) center / cover;
+  border: 1px solid var(--pacbweb-border);
+  border-radius: var(--pacbweb-radius-control);
+
+  &[data-wallpaper="dunes"] {
+    background-image: url("chrome://browser/content/pacbweb/wallpapers/dunes.svg");
+  }
+  &[data-wallpaper="orbit"] {
+    background-image: url("chrome://browser/content/pacbweb/wallpapers/orbit.svg");
+  }
+  &[data-wallpaper="ridge"] {
+    background-image: url("chrome://browser/content/pacbweb/wallpapers/ridge.svg");
+  }
+  &[data-wallpaper="tiles"] {
+    background-image: url("chrome://browser/content/pacbweb/wallpapers/tiles.svg");
+  }
+
+  > input {
+    margin: 6px;
+  }
+}
+
+#pick {
+  width: 100%;
+  margin: 12px 0 0;
+}
+
+#editor {
+  width: min(420px, 90vw);
+  padding: 20px;
+
+  &::backdrop {
+    background-color: rgb(0 0 0 / 45%);
+  }
+
+  h2 {
+    margin: 0 0 16px;
+    font-size: 16px;
+  }
+
+  label {
+    display: block;
+    margin-block-end: 12px;
+  }
+
+  input {
+    box-sizing: border-box;
+    width: 100%;
+    margin: 4px 0 0;
+  }
+
+  .buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: end;
+    gap: 8px;
+
+    > button {
+      margin: 0;
+    }
+  }
+
+  #editor-remove {
+    margin-inline-end: auto;
+  }
+}
+
+#editor-error {
+  margin: 0 0 12px;
+  color: var(--text-color-error);
+}

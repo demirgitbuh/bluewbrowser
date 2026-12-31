@@ -7,6 +7,9 @@
 import { Preferences } from "chrome://global/content/preferences/Preferences.mjs";
 import { SettingGroupManager } from "chrome://browser/content/preferences/config/SettingGroupManager.mjs";
 
+const { NewTab } = ChromeUtils.importESModule(
+  "moz-src:///browser/components/pacbweb/NewTab.sys.mjs"
+);
 const { PrivacyProfiles } = ChromeUtils.importESModule(
   "moz-src:///browser/components/pacbweb/PrivacyProfiles.sys.mjs"
 );
@@ -66,7 +69,53 @@ Preferences.addSetting({
   onUserClick: () => (Theme.accent = ""),
 });
 
+Preferences.addAll([
+  ...NewTab.PIECES.map(piece => ({
+    id: `pacbweb.newtab.${piece}`,
+    type: "bool",
+  })),
+  { id: "pacbweb.newtab.wallpaper", type: "string" },
+]);
+for (let piece of NewTab.PIECES) {
+  Preferences.addSetting({
+    id: `pacbwebNewTab-${piece}`,
+    pref: `pacbweb.newtab.${piece}`,
+  });
+}
+Preferences.addSetting({
+  id: "pacbwebNewTabWallpaper",
+  pref: "pacbweb.newtab.wallpaper",
+});
+Preferences.addSetting({
+  id: "pacbwebNewTabWallpaperPick",
+  onUserClick: () => NewTab.pickWallpaper(window.browsingContext.top),
+});
+
 SettingGroupManager.registerGroups({
+  home: {
+    l10nId: "pacbweb-newtab-settings",
+    headingLevel: 2,
+    items: [
+      ...NewTab.PIECES.map(piece => ({
+        id: `pacbwebNewTab-${piece}`,
+        l10nId: `pacbweb-newtab-settings-${piece}`,
+      })),
+      {
+        id: "pacbwebNewTabWallpaper",
+        l10nId: "pacbweb-newtab-settings-wallpaper",
+        control: "moz-select",
+        options: ["none", ...NewTab.WALLPAPERS, "custom"].map(value => ({
+          value,
+          l10nId: `pacbweb-newtab-settings-wallpaper-${value}`,
+        })),
+      },
+      {
+        id: "pacbwebNewTabWallpaperPick",
+        l10nId: "pacbweb-newtab-settings-wallpaper-pick",
+        control: "moz-button",
+      },
+    ],
+  },
   pacbwebPrivacy: {
     l10nId: "pacbweb-settings-privacy",
     iconSrc: "chrome://browser/skin/preferences/category-privacy-security.svg",

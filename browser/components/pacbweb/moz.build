@@ -12,9 +12,12 @@ EXTRA_COMPONENTS += [
 JAR_MANIFESTS += ["jar.mn"]
 
 MOZ_SRC_FILES += [
+    "actors/PacBWebNewTabChild.sys.mjs",
+    "actors/PacBWebNewTabParent.sys.mjs",
     "CommandPalette.sys.mjs",
     "FirstRun.sys.mjs",
     "Motion.sys.mjs",
+    "NewTab.sys.mjs",
     "PasswordHint.sys.mjs",
     "PrivacyProfiles.sys.mjs",
     "SiteRepair.sys.mjs",

@@ -1,0 +1,110 @@
+<!-- This Source Code Form is subject to the terms of the Mozilla Public
+   - License, v. 2.0. If a copy of the MPL was not distributed with this
+   - file, You can obtain one at http://mozilla.org/MPL/2.0/. -->
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src chrome: resource:; style-src chrome: resource:; font-src chrome:; img-src chrome: blob: page-icon:; connect-src 'none'; object-src 'none'"
+    />
+    <meta name="color-scheme" content="light dark" />
+    <title data-l10n-id="pacbweb-newtab-title"></title>
+    <link rel="icon" href="chrome://branding/content/icon32.png" />
+    <link rel="stylesheet" href="chrome://global/skin/in-content/common.css" />
+    <link rel="stylesheet" href="chrome://browser/content/pacbweb/newtab.css" />
+    <link rel="localization" href="branding/brand.ftl" />
+    <link rel="localization" href="browser/newtab/newtab.ftl" />
+    <link rel="localization" href="browser/pacbweb.ftl" />
+    <script
+      type="module"
+      src="chrome://browser/content/contentSearchHandoffUI.mjs"
+    ></script>
+    <script
+      type="module"
+      src="chrome://browser/content/pacbweb/newtab.mjs"
+    ></script>
+  </head>
+  <body hidden>
+    <main>
+      <div id="clock" hidden>
+        <time id="time"></time>
+        <div id="date"></div>
+      </div>
+      <div id="search" hidden>
+        <content-search-handoff-ui></content-search-handoff-ui>
+      </div>
+      <nav id="shortcuts" data-l10n-id="pacbweb-newtab-shortcuts" hidden>
+        <ul></ul>
+      </nav>
+    </main>
+    <footer>
+      <p id="trackers" hidden></p>
+      <button
+        id="customize"
+        type="button"
+        class="ghost-button"
+        popovertarget="panel"
+        data-l10n-id="pacbweb-newtab-customize"
+      ></button>
+    </footer>
+    <section id="panel" popover role="dialog" aria-labelledby="panel-title">
+      <h2 id="panel-title" data-l10n-id="pacbweb-newtab-customize-title"></h2>
+      <div id="pieces"></div>
+      <h3 id="wallpaper-title" data-l10n-id="pacbweb-newtab-wallpaper"></h3>
+      <div
+        id="wallpapers"
+        role="radiogroup"
+        aria-labelledby="wallpaper-title"
+      ></div>
+      <button
+        id="pick"
+        type="button"
+        data-l10n-id="pacbweb-newtab-wallpaper-own"
+      ></button>
+    </section>
+    <dialog id="editor" aria-labelledby="editor-title">
+      <form method="dialog">
+        <h2 id="editor-title"></h2>
+        <label>
+          <span data-l10n-id="pacbweb-newtab-shortcut-name"></span>
+          <input id="editor-name" type="text" maxlength="80" />
+        </label>
+        <label>
+          <span data-l10n-id="pacbweb-newtab-shortcut-address"></span>
+          <input
+            id="editor-address"
+            type="text"
+            inputmode="url"
+            required
+            dir="ltr"
+          />
+        </label>
+        <p
+          id="editor-error"
+          role="alert"
+          data-l10n-id="pacbweb-newtab-shortcut-invalid"
+          hidden
+        ></p>
+        <div class="buttons">
+          <button
+            type="button"
+            id="editor-remove"
+            data-l10n-id="pacbweb-newtab-shortcut-remove"
+          ></button>
+          <button
+            type="button"
+            id="editor-cancel"
+            data-l10n-id="pacbweb-newtab-shortcut-cancel"
+          ></button>
+          <button
+            type="submit"
+            class="primary"
+            data-l10n-id="pacbweb-newtab-shortcut-save"
+          ></button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>

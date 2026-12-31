@@ -1,0 +1,40 @@
+<!-- This Source Code Form is subject to the terms of the Mozilla Public
+   - License, v. 2.0. If a copy of the MPL was not distributed with this
+   - file, You can obtain one at http://mozilla.org/MPL/2.0/. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1200" preserveAspectRatio="xMidYMid slice">
+  <path fill="#0b0f14" d="M0 0h1920v1200H0z"/>
+  <rect x="8" y="1088" width="104" height="104" rx="28" fill="#131a22"/>
+  <rect x="128" y="728" width="104" height="104" rx="52" fill="#114159"/>
+  <rect x="248" y="608" width="104" height="104" rx="28" fill="#131a22"/>
+  <rect x="248" y="728" width="104" height="104" rx="28" fill="#16293a"/>
+  <rect x="248" y="968" width="104" height="104" rx="28" fill="#131a22"/>
+  <rect x="368" y="1088" width="104" height="104" rx="52" fill="#114159"/>
+  <rect x="608" y="968" width="104" height="104" rx="28" fill="#1b6f9c"/>
+  <rect x="728" y="848" width="104" height="104" rx="28" fill="#131a22"/>
+  <rect x="728" y="968" width="104" height="104" rx="28" fill="#131a22"/>
+  <rect x="728" y="1088" width="104" height="104" rx="52" fill="#131a22"/>
+  <rect x="848" y="488" width="104" height="104" rx="28" fill="#1b6f9c"/>
+  <rect x="848" y="968" width="104" height="104" rx="28" fill="#131a22"/>
+  <rect x="968" y="368" width="104" height="104" rx="28" fill="#16293a"/>
+  <rect x="968" y="728" width="104" height="104" rx="28" fill="#131a22"/>
+  <rect x="968" y="848" width="104" height="104" rx="52" fill="#16293a"/>
+  <rect x="1088" y="728" width="104" height="104" rx="28" fill="#131a22"/>
+  <rect x="1208" y="608" width="104" height="104" rx="28" fill="#131a22"/>
+  <rect x="1208" y="968" width="104" height="104" rx="28" fill="#1b6f9c"/>
+  <rect x="1328" y="728" width="104" height="104" rx="28" fill="#131a22"/>
+  <rect x="1328" y="848" width="104" height="104" rx="52" fill="#131a22"/>
+  <rect x="1328" y="968" width="104" height="104" rx="28" fill="#131a22"/>
+  <rect x="1448" y="128" width="104" height="104" rx="28" fill="#1b6f9c"/>
+  <rect x="1448" y="608" width="104" height="104" rx="28" fill="#114159"/>
+  <rect x="1448" y="968" width="104" height="104" rx="52" fill="#1b6f9c"/>
+  <rect x="1568" y="128" width="104" height="104" rx="28" fill="#114159"/>
+  <rect x="1568" y="608" width="104" height="104" rx="28" fill="#1b6f9c"/>
+  <rect x="1568" y="848" width="104" height="104" rx="28" fill="#131a22"/>
+  <rect x="1688" y="608" width="104" height="104" rx="52" fill="#1b6f9c"/>
+  <rect x="1688" y="728" width="104" height="104" rx="28" fill="#1b6f9c"/>
+  <rect x="1688" y="848" width="104" height="104" rx="52" fill="#1b6f9c"/>
+  <rect x="1688" y="1088" width="104" height="104" rx="28" fill="#1b6f9c"/>
+  <rect x="1808" y="248" width="104" height="104" rx="28" fill="#114159"/>
+  <rect x="1808" y="968" width="104" height="104" rx="52" fill="#131a22"/>
+  <rect x="1808" y="1088" width="104" height="104" rx="28" fill="#114159"/>
+</svg>
