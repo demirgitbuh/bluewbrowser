@@ -76,6 +76,7 @@ Every edit to a file that comes from Firefox is listed here with its reason. New
 | `toolkit/mozapps/update/updater/moz.build` | Uses PacBWeb's certificate in place of Mozilla's | Only updates that PacBWeb signed are applied |
 | `toolkit/mozapps/update/UpdateService.sys.mjs` | Asks for updates without cookies | The updates are on github.com, where the user may be signed in |
 | `toolkit/xre/nsAppRunner.cpp` | Keeps the profiles next to the application if there is a file named `pacbweb-portable` | Portable package |
+| `README.md`, `docs/readme/` | PacBWeb's own | Brand |
 | `browser/base/content/aboutDialog.js`, `browser/components/preferences/config/about-firefox.mjs` | Show the version of PacBWeb before that of Firefox | Versions |
 | `browser/app/module.ver`, `browser/app/nsBrowserApp.cpp`, `config/create_rc.py` | Name and company in the Windows file properties and in start errors | Brand |
 | `browser/branding/branding-common.mozbuild`, `browser/installer/package-manifest.in` | The tile manifest has the name of the program | Windows only reads it under that name |
@@ -83,3 +84,4 @@ Every edit to a file that comes from Firefox is listed here with its reason. New
 | `browser/components/shell/content/confused_fox.pdf` | A copy of `blank.pdf` | Mozilla's mascot |
 | `browser/moz.configure`, `browser/installer/windows/app.tag`, `stub.tag` | The installer uses PacBWeb's `7zSD.sfx` and title | Brand |
 | `browser/components/preferences/preferences.js` | A group for add-ons without a signature | Off by default, with a warning |
+| `browser/components/preferences/config/privacy.mjs` | No warning when DNS is left to the system | That is the default, which the button of the warning would restore |

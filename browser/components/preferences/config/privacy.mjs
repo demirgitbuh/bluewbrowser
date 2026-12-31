@@ -1663,7 +1663,8 @@ if (SECURITY_PRIVACY_STATUS_CARD_ENABLED) {
       {
         dohMode: "network.trr.mode",
       },
-      ({ dohMode }) => dohMode.value == 5 && !dohMode.locked,
+      ({ dohMode }) =>
+        dohMode.value == 5 && dohMode.hasUserValue && !dohMode.locked,
       true
     )
   );

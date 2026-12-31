@@ -12,10 +12,10 @@ Temel: Firefox 162.0.2 (`FIREFOX_162_0_2_RELEASE`). Son güncelleme: 2026-12-31.
 | 4. Gizlilik ve ilk açılış | Bitti |
 | 5. Tasarım ve sekmeler | Bitti |
 | 6. Yerleşik araçlar, içe aktarma, yedek | Bitti |
-| 7. Geliştirici panelleri | Bitti, CI denetimi bekleniyor |
+| 7. Geliştirici panelleri | Bitti |
 | 8. Performans | Bitti |
 | 9. Paketleme, güncelleme, diller | Sürüyor |
-| 10. 0.1 sürümü | Başlamadı |
+| 10. 0.1 sürümü | Sürüyor |
 
 ## Bitenler
 - Fork açıldı, `pacbweb` dalı 162.0.2 etiketinden oluşturuldu.
@@ -41,10 +41,16 @@ Temel: Firefox 162.0.2 (`FIREFOX_162_0_2_RELEASE`). Son güncelleme: 2026-12-31.
 - 4 GB ve altındaki bilgisayarlarda süreç sayısı ve önbellekler küçülüyor.
 - Ölçüm (`docs/BENCHMARK.md`): Artix'in Firefox 162.0.2 paketine göre soğuk açılış %7 yavaş, 10 sekmede bellek %9 az. Sınır %10.
 
+- Çoklu ekran paneli CI derlemesinde üç genişlikte sınandı (`scripts/buildcheck/screens.py`, geliştirme makinesinde).
+- Ağ testi 7. aşamanın CI paketinde de geçti: üç profil 10'ar dakika, sihirbaz 3 dakika (çalıştırma 52894829701).
+- Windows paketindeki adlar tarandı. Kaldırıcı, kurulu bir Firefox'un kayıt defteri alanına ve kısayoluna dokunabiliyordu; bütün adlar PacBWeb'e çevrildi.
+- Güncelleme, geliştirme makinesinde artifact paketiyle denendi (`scripts/update/test_update.py`): imzalı sürüm kuruldu; yanlış anahtar, değişmiş dosya, imzasız dosya, başka kanal ve eski sürüm reddedildi.
+- `make_release.py` geçici bir anahtarla denendi; başka bir anahtarı reddediyor.
+- Türkçe arayüz 12 görünümde (iki düzen, üç tema, iki boyut) ve altı özellikte incelendi (`docs/readme/`).
+
 ## Sürenler
-- Çoklu ekran paneli `nsFrameLoader.cpp` içinde bir satır gerektiriyor. Yerel testte panel izinli bir adresten açıldı ve geçti; gerçek adres CI paketinde `scripts/buildcheck/screens.py` ile sınanacak.
-- Marka kalıntıları temizlendi: `CustomIconManager` simgeleri (Firefox logoları), NSIS dosyalarındaki Mozilla yardım adresleri, güncelleme adresi, kurucu telemetrisi ve `MozillaMaintenance` hizmeti. CI derlemesindeki Windows ve Linux paketlerinde doğrulanacak.
-- CI'deki gizlilik kontrolünde tek kalan madde WebGL'di: makinede ekran sürücüsü yoktu. Aynı paket geliştirme makinesinde altı kontrolün altısını da geçti. CI'ye yazılımsal sürücü eklendi, sonucu bekleniyor.
+- CI'de dil paketleri, AppImage, .deb, Flatpak, Windows kurulumu, taşınabilir paket ve güncelleme denetimi.
+- Güncelleme anahtarı: depodaki sertifika yer tutucudur, özel anahtarı yoktur. Bakımcı `scripts/update/new_key.sh` ile anahtarı üretip iki açık dosyayı commit etmeli ve `PACBWEB_UPDATE_KEY` gizli değerini eklemeli. **Yayımlanacak paketler bundan sonra derlenmeli**, yoksa kurulan tarayıcılar kendini hiç güncelleyemez. `release.yml` bu durumda taslağa uyarı yazar.
 
 ## Bilinen sorunlar ve notlar
 - Geliştirme makinesinde `sudo` parola istiyor. Sistem paketi kurulamadı; `gh`, pacman paketinden kullanıcı klasörüne açıldı.
@@ -62,6 +68,12 @@ Temel: Firefox 162.0.2 (`FIREFOX_162_0_2_RELEASE`). Son güncelleme: 2026-12-31.
 - uBlock, yan panel sitelerinin isteklerini sekme dışı istek olarak görür; siteye özel kurallar farklı davranabilir.
 - Google Safe Browsing kapalı; zararlı siteleri uBlock listeleri engeller. Ayarlarda yazıyor.
 - HTTPS-Only yalnızca otomatik test profilinde kapalı, tarayıcıda açık.
+- .deb ve Flatpak için paket deposu yok; tarayıcı yalnızca yeni sürümü bildirir.
+- Windows kurulum programı yalnızca İngilizcedir.
+- Güncelleyici eski bir Firefox sürümüne dönüşü reddeder, ama aynı Firefox sürümünün daha eski bir PacBWeb derlemesini imzası geçerliyse kabul eder.
+- Windows'ta bakım hizmeti olmadığı için güncelleme yönetici onayı isteyebilir.
+- Widevine VMP imzası yok; bazı DRM'li siteler açılmaz (`docs/DRM.md`).
+- `L10NBASEDIR` yanlışsa paketleme hata vermeden boş dil dosyası üretir. `scripts/l10n/check.py` bunu yakalar.
 - Bilerek bozulan Mozilla testleri `docs/UPSTREAM_TESTS.md` içinde.
 
 ## Denenmeyenler
@@ -70,8 +82,9 @@ Temel: Firefox 162.0.2 (`FIREFOX_162_0_2_RELEASE`). Son güncelleme: 2026-12-31.
 - Sistem anahtarlığı olmayan Linux'ta şifreli yedek.
 - İçe aktarma gerçek profillerle denenmedi; testler yapay profiller kullanıyor.
 - Yan panel sitelerinde kamera, mikrofon ve bildirim izinleri.
-- Türkçe arayüzün ekran görüntüsü.
+- Widevine ile video oynatma; hangi sitelerin çalıştığı bilinmiyor.
+- Gerçek GitHub sürüm sayfasından güncelleme (yayımlanmış sürüm yok).
 - `update-upstream.sh` içindeki derleme ve test adımı.
 - 4 GB belleği olan gerçek bir bilgisayar.
 - Hız ve bellek ölçümü görünür pencereyle ve gerçek sitelerle yapılmadı.
-- Windows'ta hiçbir şey denenmedi.
+- Windows'ta denenmedi: kurulum, kaldırma, taşınabilir paket, güncelleme, varsayılan tarayıcı, Firefox ile yan yana kullanım, bütün arayüz.
