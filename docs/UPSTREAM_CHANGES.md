@@ -72,3 +72,4 @@ Every edit to a file that comes from Firefox is listed here with its reason. New
 | `browser/components/migration/` (`MigrationWizardChild.sys.mjs`, `MigrationWizardParent.sys.mjs`, `content/migration-wizard.mjs`, `content/migration-wizard-constants.mjs`) | A page that explains the CSV file for every Chromium browser; the existing one is only for Chrome on Windows | Import |
 | `devtools/client/definitions.js` | Adds the panels from `DevToolsPanels.sys.mjs` | API, JSON, local servers and screens panels |
 | `dom/base/nsFrameLoader.cpp` | The screens panel may show pages, like the console and the network panel | Screens panel |
+| `browser/components/tabbrowser/TabUnloader.sys.mjs` | Asks `LowMemory.sys.mjs` whether a tab has to be kept | Pinned tabs, forms, downloads and split views are not unloaded |

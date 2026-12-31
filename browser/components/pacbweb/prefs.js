@@ -240,3 +240,8 @@ pref("devtools.pacbweb-api.enabled", true);
 pref("devtools.pacbweb-json.enabled", true);
 pref("devtools.pacbweb-servers.enabled", true);
 pref("devtools.pacbweb-screens.enabled", true);
+
+// Unload tabs when memory runs low. The percentage of memory that is left then
+// is only used on Linux; the 5 of Firefox are too late with 4 GB.
+pref("browser.tabs.unloadOnLowMemory", true);
+pref("browser.low_commit_space_threshold_percent", 10);

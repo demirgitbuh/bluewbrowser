@@ -1,0 +1,13 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>Form</title>
+<input id="text" />
+<input id="scripted" />
+<textarea id="area"></textarea>
+<div id="editor" contenteditable></div>
+<div id="host"></div>
+<script>
+  document.getElementById("scripted").value = "set by the page";
+  document.getElementById("host").attachShadow({ mode: "closed" }).innerHTML =
+    "<textarea></textarea>";
+</script>

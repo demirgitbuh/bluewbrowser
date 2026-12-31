@@ -12,9 +12,9 @@ Temel: Firefox 162.0.2 (`FIREFOX_162_0_2_RELEASE`). Son güncelleme: 2026-12-31.
 | 4. Gizlilik ve ilk açılış | Bitti |
 | 5. Tasarım ve sekmeler | Bitti |
 | 6. Yerleşik araçlar, içe aktarma, yedek | Bitti |
-| 7. Geliştirici panelleri | Sürüyor |
-| 8. Performans | Başlamadı |
-| 9. Paketleme, güncelleme, diller | Başlamadı |
+| 7. Geliştirici panelleri | Bitti, CI denetimi bekleniyor |
+| 8. Performans | Bitti |
+| 9. Paketleme, güncelleme, diller | Sürüyor |
 | 10. 0.1 sürümü | Başlamadı |
 
 ## Bitenler
@@ -37,6 +37,9 @@ Temel: Firefox 162.0.2 (`FIREFOX_162_0_2_RELEASE`). Son güncelleme: 2026-12-31.
 - DNS seçimi ayarlarda da Quad9, Mullvad veya özel adres olarak değiştirilebiliyor.
 - Ekran görüntüleri iki sekme düzeninde, üç temada, 1366x768 ve 1920x1080 boyutlarında alındı. 1366x768 yeni sekme ve 1920x1080 ayarlar sayfası incelendi.
 - 7. aşama: geliştirici araçlarına dört panel eklendi. API testi (koleksiyon, değişken, geçmiş, cURL), JSON/JWT (tamamen çevrimdışı), yerel sunucular ve çoklu ekran. Kayıtlı istekler parola anahtarıyla şifreli saklanıyor ve yalnızca şifreli yedeğe giriyor.
+- 8. aşama: bellek azalınca en eski sekme boşaltılıyor. Ses çalan, görüşmede olan, sabitlenmiş, indirme yapan, form doldurulan ve ekranda görünen sekmeler korunuyor. Linux'ta tetiklendiği testte görüldü (eşik yükseltilerek; bellek gerçekten doldurulmadı).
+- 4 GB ve altındaki bilgisayarlarda süreç sayısı ve önbellekler küçülüyor.
+- Ölçüm (`docs/BENCHMARK.md`): Artix'in Firefox 162.0.2 paketine göre soğuk açılış %7 yavaş, 10 sekmede bellek %9 az. Sınır %10.
 
 ## Sürenler
 - Çoklu ekran paneli `nsFrameLoader.cpp` içinde bir satır gerektiriyor. Yerel testte panel izinli bir adresten açıldı ve geçti; gerçek adres CI paketinde `scripts/buildcheck/screens.py` ile sınanacak.
@@ -69,4 +72,6 @@ Temel: Firefox 162.0.2 (`FIREFOX_162_0_2_RELEASE`). Son güncelleme: 2026-12-31.
 - Yan panel sitelerinde kamera, mikrofon ve bildirim izinleri.
 - Türkçe arayüzün ekran görüntüsü.
 - `update-upstream.sh` içindeki derleme ve test adımı.
+- 4 GB belleği olan gerçek bir bilgisayar.
+- Hız ve bellek ölçümü görünür pencereyle ve gerçek sitelerle yapılmadı.
 - Windows'ta hiçbir şey denenmedi.

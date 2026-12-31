@@ -11,6 +11,7 @@
 import { XPCOMUtils } from "resource://gre/modules/XPCOMUtils.sys.mjs";
 
 const lazy = XPCOMUtils.declareLazy({
+  LowMemory: "moz-src:///browser/components/pacbweb/LowMemory.sys.mjs",
   PrivateBrowsingUtils: "resource://gre/modules/PrivateBrowsingUtils.sys.mjs",
   webrtcUI: "resource:///modules/webrtcUI.sys.mjs",
 });
@@ -329,6 +330,10 @@ export var TabUnloader = {
         // Since |sortedTabs| is sorted, once we see an undiscardable tab
         // no need to continue the loop.
         return false;
+      }
+
+      if (await lazy.LowMemory.isProtected(tabInfo.tab)) {
+        continue;
       }
 
       const remoteType = tabInfo.tab?.linkedBrowser?.remoteType;

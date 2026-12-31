@@ -18,6 +18,7 @@ until it has an entry here.
 | `browser/components/screenshots/tests/browser/browser_mini_window_mode.js` | Expects a preview without the "Edit" button |
 | `browser/components/screenshots/tests/browser/` (`focus_test`, `page_unload`, `telemetry_tests`, `test_downloads`, `test_escape`, `screenshot_too_big`) | Wait for telemetry events |
 | `browser/components/downloads/test/browser/browser_download_opens_on_click.js`, `browser_download_opens_policy.js` | Read telemetry counters |
+| `browser/components/tabbrowser/test/browser/tabs/browser_TabUnloader.js` | Expects that a pinned tab is unloaded when nothing else is left; see `browser_low_memory.js` |
 | `browser/components/backup/tests/xpcshell/test_BackupService_finalizeSingleFileArchive.js` | Expects a file name that starts with `FirefoxBackup_` |
 | `browser/components/backup/tests/xpcshell/test_BackupService_recoverFromSnapshotFolder.js`, `test_BackupService_recoverFromSnapshotFolderIntoSelectableProfile.js` | Their backups come from "firefox", which another application refuses |
 | `browser/components/backup/tests/xpcshell/test_BackupService_internalPostRecovery.js` | Expects a telemetry client ID |

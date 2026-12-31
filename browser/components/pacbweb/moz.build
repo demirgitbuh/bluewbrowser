@@ -14,6 +14,7 @@ JAR_MANIFESTS += ["jar.mn"]
 MARIONETTE_MANIFESTS += ["tests/marionette/manifest.toml"]
 
 MOZ_SRC_FILES += [
+    "actors/PacBWebFormCheckChild.sys.mjs",
     "actors/PacBWebNewTabChild.sys.mjs",
     "actors/PacBWebNewTabParent.sys.mjs",
     "actors/PacBWebReaderNotesChild.sys.mjs",
@@ -31,6 +32,7 @@ MOZ_SRC_FILES += [
     "DownloadControl.sys.mjs",
     "FirefoxImport.sys.mjs",
     "FirstRun.sys.mjs",
+    "LowMemory.sys.mjs",
     "Motion.sys.mjs",
     "NewTab.sys.mjs",
     "PacBWebBackupResource.sys.mjs",

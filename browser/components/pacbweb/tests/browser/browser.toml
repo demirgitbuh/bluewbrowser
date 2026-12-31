@@ -12,6 +12,9 @@ run-if = ["os == 'linux'"]
 
 ["browser_interface_font.js"]
 
+["browser_low_memory.js"]
+support-files = ["form.html"]
+
 ["browser_motion.js"]
 
 ["browser_newtab.js"]
